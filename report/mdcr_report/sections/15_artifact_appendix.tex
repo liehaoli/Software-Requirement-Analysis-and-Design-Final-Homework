@@ -1,0 +1,152 @@
+﻿\section{Appendix: Selected Project Artifacts}
+\label{sec:artifact-appendix}
+
+The repository contains more artifacts than can reasonably be printed in full. An earlier draft included complete skill files, prompt templates, schemas, source files, and JSON reports, but that made the compiled report unnecessarily long. This appendix therefore summarizes the most important artifacts and includes only short representative excerpts. The complete files are preserved in the submitted repository and in the Overleaf archive under \codepath{artifacts/repo_files/}.
+
+\subsection{Artifact Inventory}
+
+\begin{longtable}{p{0.28\linewidth}p{0.23\linewidth}p{0.39\linewidth}}
+  \caption{Selected artifacts and their role in the project.}
+  \label{tab:artifact-inventory}\\
+  \toprule
+  Artifact group & Example path & Role \\
+  \midrule
+  Skills & \codepath{skills/*/SKILL.md} & Define model transformation rules, validation constraints, and failure handling. \\
+  Prompt templates & \codepath{prompts/*.md} & Render task-specific instructions while omitting empty fields and evaluation-only ground truth. \\
+  JSON schemas & \codepath{models/*.json} & Act as lightweight metamodels for canonical cases, review context, targets, findings, self-check, and traceability. \\
+  LangGraph workflow & \codepath{src/mdcr_agent/graph.py} & Builds separate model-driven and pure-LLM graphs. \\
+  Node implementation & \codepath{src/mdcr_agent/nodes.py} & Implements normalization, context building, target location, finding generation, repair, self-check, export, and traceability. \\
+  Harness & \codepath{src/mdcr_agent/harness.py} & Runs batches, persists prompts and outputs, continues after failures, and writes manifests. \\
+  Evaluators & \texttt{lightweight\_eval.py}, \texttt{laura\_judge\_eval.py} & Compute BLEU, location metrics, and LAURA-style LLM-as-judge reports. \\
+  Experiment reports & \codepath{experiments/eval_reports/*.json} & Store final metric values used in Section~\ref{sec:experiments}. \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Representative Skill Excerpt}
+
+Listing~\ref{lst:skill-excerpt} shows a short excerpt of the review target-location skill. This skill is central to the project because it turns review from direct comment generation into a two-step process: first identify where a comment should be anchored, then generate the comment content. The full skill file includes purpose, input model, transformation rule, output model, validation rules, and failure handling. The excerpt below captures the key design decision: the target-location step should produce comment anchors, not final review comments.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Excerpt: review target-location skill.},label={lst:skill-excerpt}]
+Purpose:
+Identify where a review comment should be anchored in the diff.
+
+Input Model:
+Review Context Model.
+
+Transformation Rule:
+Inspect changed hunks for review-worthy risks such as removed guards,
+behavioral changes, missing tests, compatibility concerns, and error
+handling gaps. Produce target locations, not final review comments.
+
+Output Model:
+Review Target Location Model.
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Representative Prompt Excerpt}
+
+Listing~\ref{lst:prompt-excerpt} shows the style of the target-location prompt. The prompt is intentionally phrased as a model transformation instruction rather than a general chat request. The actual rendered prompt is longer because it includes the filtered canonical case, the loaded skill text, and the previous context-model output. The important property is that the prompt asks for a bounded intermediate model. It tells the model not to write final comments yet, which keeps target selection separate from wording.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Excerpt: target-location prompt.},label={lst:prompt-excerpt}]
+You are transforming a Review Context Model into a Review Target
+Location Model.
+
+Return only valid JSON. Do not write final review comments yet.
+Identify concrete file/line/hunk anchors where a review comment would
+be useful. Prefer actionable behavioral risks over generic style notes.
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Representative Schema Excerpt}
+
+Listing~\ref{lst:schema-excerpt} shows a compact excerpt of the finding schema. The schema is the executable counterpart of the \findingmodel{} definition in the method section. It makes the expected review finding explicit: a finding must have an identifier, a location, a legal category, a problem statement, evidence, a suggested fix, and confidence. The full schema also defines severity values and additional constraints. This excerpt is included to show that the project uses schemas as runtime quality gates, not only as documentation.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Excerpt: Review Finding Model schema.},label={lst:schema-excerpt}]
+{
+  "type": "object",
+  "properties": {
+    "finding_id": {"type": "string"},
+    "target_id": {"type": ["string", "null"]},
+    "file": {"type": "string"},
+    "line": {"type": ["integer", "null"]},
+    "category": {"enum": [
+      "Functional Correctness", "Testing", "Robustness",
+      "Compatibility", "Documentation", "Design",
+      "Error Handling", "Maintainability", "Efficiency", "Security"
+    ]},
+    "problem": {"type": "string"},
+    "evidence": {"type": "string"},
+    "suggested_fix": {"type": "string"},
+    "confidence": {"type": "number"}
+  }
+}
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Representative Traceability Excerpt}
+
+Listing~\ref{lst:trace-excerpt} shows the essential traceability fields. The full traceability artifact records one link per exported finding. This record is the practical mechanism behind the report's auditability claim: a final \ccrab{} result can be traced back to the target id, finding id, validation status, self-check status, prompt keys, and raw-output keys. Without this artifact, the model-driven pipeline would be visible only in code, not in experiment outputs.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Excerpt: traceability link.},label={lst:trace-excerpt}]
+{
+  "trace_id": "TR001",
+  "case_id": "python-telegram-bot__python-telegram-bot-3514@d5c0a5c",
+  "target_id": "T001",
+  "finding_id": "F001",
+  "file": "telegram/_utils/markup.py",
+  "line": 44,
+  "validation_status": "passed",
+  "self_check_status": "accepted",
+  "prompt_keys": [
+    "review_context_prompt",
+    "target_location_prompt",
+    "finding_prompt",
+    "self_check_prompt"
+  ],
+  "raw_output_keys": [
+    "review_context",
+    "target_location",
+    "finding"
+  ]
+}
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Representative Evaluation Report Excerpt}
+
+Listing~\ref{lst:eval-excerpt} shows the compact form of the final metrics. The full JSON reports are available in the repository and contain per-case records, missing-result case ids, and judge rationales. The excerpt is enough to show the comparison reported in the main text: the pure-LLM baseline has slightly higher BLEU, while the model-driven agent has higher location precision, reference-location recall, LAURA relevance, LAURA operability, and IH-Score.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Excerpt: final evaluation metrics.},label={lst:eval-excerpt}]
+{
+  "model_driven": {
+    "cases": 55,
+    "predictions": 24,
+    "bleu": 0.0053,
+    "location_precision": 0.7500,
+    "reference_location_recall": 0.2586,
+    "laura_relevance": 2.0556,
+    "laura_operability": 2.1481,
+    "laura_ih_score": 0.2963
+  },
+  "pure_llm": {
+    "cases": 55,
+    "predictions": 22,
+    "bleu": 0.0074,
+    "location_precision": 0.6364,
+    "reference_location_recall": 0.2241,
+    "laura_relevance": 2.0185,
+    "laura_operability": 2.0741,
+    "laura_ih_score": 0.2778
+  }
+}
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{What Is Not Printed in Full}
+
+Several artifacts are intentionally not printed in full to keep the report readable: complete JSON evaluation reports with per-case records, full prompt templates, full JSON schemas, full Python source files, full skill files, and raw model outputs. These files are important for reproduction, but printing them would turn the appendix into a source-code dump and obscure the main research argument. They remain part of the submitted project repository and can be inspected directly when reproducing the work. This choice also keeps the report focused on method, architecture, and evaluation rather than on pages of unannotated artifacts.

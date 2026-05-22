@@ -1,0 +1,22 @@
+{
+  "bleu": 0.017924550831080112,
+  "line_tolerance": 5,
+  "location_accuracy": 1.0,
+  "metric_scope": "lightweight_reference_comment_eval",
+  "missing_result_case_ids": [],
+  "note": "BLEU and location_accuracy are proxy metrics, not official c-CRAB pass rate.",
+  "number_of_cases": 1,
+  "number_of_evaluated_cases": 1,
+  "per_case": [
+    {
+      "bleu": 0.017924550831080112,
+      "case_id": "zulip__zulip-18217@3c5b3da",
+      "location_accuracy": 1.0,
+      "location_correct": 1,
+      "num_predictions": 1,
+      "num_reference_comments": 1
+    }
+  ],
+  "total_location_correct": 1,
+  "total_predictions": 1
+}

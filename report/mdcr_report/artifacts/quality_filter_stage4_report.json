@@ -1,0 +1,4305 @@
+{
+  "case_reports": [
+    {
+      "case_id": "All-Hands-AI__OpenHands-8343@9d4e2af",
+      "case_reasons": [
+        "diff too large: 319029 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "openhands/core/logger.py",
+          "keep": false,
+          "line": 21,
+          "reason": "case rejected: diff too large: 319029 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        },
+        {
+          "comment_index": 1,
+          "file": "openhands/llm/llm.py",
+          "keep": false,
+          "line": 665,
+          "reason": "case rejected: diff too large: 319029 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "Avaiga__taipy-1042@a76a34b",
+      "case_reasons": [
+        "diff too large: 10475 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/core/test_taipy.py",
+          "keep": false,
+          "line": 441,
+          "reason": "case rejected: diff too large: 10475 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 41
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "Lightning-AI__pytorch-lightning-4654@89b962d",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pytorch_lightning/trainer/connectors/callback_connector.py",
+          "keep": true,
+          "line": 77,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical suggestion with concrete alternative implementation (using os.getenv('COLAB_GPU') instead of IS_COLAB). The comment is grounded in the diff, proposes a specific code change with clear rationale (consistency with existing codebase patterns), and has precise location information (file and line 77). The conversational follow-up adds context about runtime compatibility. While it includes discussion, the core suggestion is technically verifiable and suitable for proxy evaluation.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ManimCommunity__manim-1140@ed7dc3d",
+      "case_reasons": [
+        "diff too large: 48859 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "manim/grpc/impl/frame_server_impl.py",
+          "keep": false,
+          "line": 246,
+          "reason": "case rejected: diff too large: 48859 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 14
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ManimCommunity__manim-482@f2fd3e3",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/test_geometry.py",
+          "keep": false,
+          "line": 1,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational comment about file naming conventions rather than a technical issue with the code itself. While it identifies a valid organizational concern (file name conflict), it is not actionable as a code quality issue that can be evaluated via BLEU matching against technical review content. The comment includes back-and-forth dialogue ('Done') which makes it unsuitable as a clean evaluation target. Additionally, naming/organizational feedback is subjective and context-dependent rather than technically grounded in the diff content.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 28
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ManimCommunity__manim-509@1cbc24f",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "manim/mobject/value_tracker.py",
+          "keep": true,
+          "line": 61,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. Identifies a concrete bug: __iadd__ should mutate in-place and return self, not create a new instance. This violates Python's += semantics and causes reference/efficiency issues. The comment provides specific guidance (use increment_value, return self) and the author's response confirms it was a real issue that was fixed. Location is clear (line 61, the __iadd__ method). Suitable for proxy evaluation.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 55
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "OpenMined__PySyft-4522@776c2e8",
+      "case_reasons": [
+        "diff too large: 26653 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "syft/frameworks/torch/mpc/falcon/falcon_helper.py",
+          "keep": false,
+          "line": 102,
+          "reason": "case rejected: diff too large: 26653 chars | short text: 7 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PostHog__posthog-10293@7041fd3",
+      "case_reasons": [
+        "diff too large: 60412 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "posthog/models/team/team.py",
+          "keep": false,
+          "line": 114,
+          "reason": "case rejected: diff too large: 60412 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PostHog__posthog-4868@1372f68",
+      "case_reasons": [
+        "diff too large: 21387 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "ee/clickhouse/queries/funnels/funnel_event_query.py",
+          "keep": false,
+          "line": 9,
+          "reason": "case rejected: diff too large: 21387 chars | short text: 2 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        },
+        {
+          "comment_index": 1,
+          "file": "ee/clickhouse/queries/funnels/base.py",
+          "keep": false,
+          "line": 179,
+          "reason": "case rejected: diff too large: 21387 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 67
+        },
+        {
+          "comment_index": 2,
+          "file": "ee/clickhouse/queries/funnels/funnel_event_query.py",
+          "keep": false,
+          "line": 41,
+          "reason": "case rejected: diff too large: 21387 chars | short text: 2 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PostHog__posthog-7569@db32271",
+      "case_reasons": [
+        "diff too large: 85890 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "ee/clickhouse/views/cohort.py",
+          "keep": false,
+          "line": 55,
+          "reason": "case rejected: diff too large: 85890 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PostHog__posthog-8874@960dad4",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "ee/clickhouse/queries/trends/clickhouse_trends.py",
+          "keep": false,
+          "line": 78,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing implementation alternatives rather than a single actionable review comment. It contains back-and-forth dialogue ('How about this?', 'oh yep, nice') and references code changes that happened during the review process. The concern about calling _get_sql_for_entity twice is valid but was already addressed in the conversation, making it unsuitable as a standalone evaluation target. The comment lacks a clear, final actionable recommendation and is too context-dependent on the review discussion flow.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 34
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PrefectHQ__prefect-14313@d428713",
+      "case_reasons": [
+        "diff too large: 162327 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "docs/integrations/prefect-docker/index.mdx",
+          "keep": false,
+          "line": 34,
+          "reason": "case rejected: diff too large: 162327 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        },
+        {
+          "comment_index": 1,
+          "file": "docs/3.0rc/deploy/index.mdx",
+          "keep": false,
+          "line": 4,
+          "reason": "case rejected: diff too large: 162327 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "PrefectHQ__prefect-18444@1ffae47",
+      "case_reasons": [
+        "diff too large: 33523 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/_internal/test_websockets.py",
+          "keep": false,
+          "line": 211,
+          "reason": "case rejected: diff too large: 33523 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 40
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "RasaHQ__rasa-5341@d8b1c24",
+      "case_reasons": [
+        "diff too large: 11205 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "rasa/nlu/components.py",
+          "keep": false,
+          "line": 252,
+          "reason": "case rejected: diff too large: 11205 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "RasaHQ__rasa-7797@3d69847",
+      "case_reasons": [
+        "diff too large: 7632 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": ".github/workflows/continous-integration.yml",
+          "keep": false,
+          "line": 62,
+          "reason": "case rejected: diff too large: 7632 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-20646@f695114",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/amazon/rds.py",
+          "keep": false,
+          "line": null,
+          "llm_score": 1.0,
+          "reason": "heuristic: missing usable line number | llm: Actionable technical issue: the condition `in [True, False]` excludes non-boolean optional parameters like `iops`, `size`, and `license_model`, breaking their functionality. The suggested fix `is not None` is concrete and verifiable. File and line are clearly mapped to the changed hunk. This is a valid evaluation target for both BLEU and location accuracy.",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 25
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-27435@da1a331",
+      "case_reasons": [
+        "diff too large: 12247 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/amazon/elb_classic_lb_facts.py",
+          "keep": false,
+          "line": 220,
+          "reason": "case rejected: diff too large: 12247 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        },
+        {
+          "comment_index": 1,
+          "file": "lib/ansible/modules/cloud/amazon/elb_classic_lb_facts.py",
+          "keep": false,
+          "line": 228,
+          "reason": "case rejected: diff too large: 12247 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        },
+        {
+          "comment_index": 2,
+          "file": "lib/ansible/modules/cloud/amazon/elb_classic_lb_facts.py",
+          "keep": false,
+          "line": 211,
+          "reason": "case rejected: diff too large: 12247 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-33909@d516d5b",
+      "case_reasons": [
+        "diff too large: 51630 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/network/iosxr/iosxr_interface.py",
+          "keep": false,
+          "line": 43,
+          "reason": "case rejected: diff too large: 51630 chars | short text: 7 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-36996@4b45ffc",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/misc/terraform.py",
+          "keep": true,
+          "line": 221,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable, technically grounded issue. The comment correctly identifies that init_plugins() is called unconditionally but should respect the force_init parameter that was added in the same PR. The location (file and line 221) is precise and maps to the added code in the diff. The issue is verifiable: the force_init parameter exists but is not used to gate the init_plugins call. This is a concrete logic bug suitable for proxy evaluation.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 78
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-44951@91cfd5c",
+      "case_reasons": [
+        "diff too large: 20299 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/ovirt/ovirt_cluster.py",
+          "keep": false,
+          "line": 277,
+          "reason": "case rejected: diff too large: 20299 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-51415@fb988f5",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/network/meraki/meraki_admin.py",
+          "keep": true,
+          "line": 132,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable documentation issue: the comment identifies that the 'tags' parameter lacks structure documentation (tag/access keys) similar to what was added for 'networks'. The location (line 132, in the tags example) is mappable to the diff. The issue is technically groundedthe diff shows networks got documentation for 'id' and 'access' keys (lines 46-47) but tags did not receive equivalent documentation. This is a fair evaluation target for a code review agent.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-54268@403b068",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/module_utils/redfish_utils.py",
+          "keep": true,
+          "line": 516,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: hardcoded URI string should be parameterized to match existing patterns in the codebase. The comment identifies a concrete code smell (hardcoded value) with a specific improvement (pass as parameter). Location is precise (line 516, the exact line with the hardcoded string). The issue is verifiable in the diff and grounded in consistency with existing methods. Suitable for both BLEU and location-based evaluation.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-55379@060b0e9",
+      "case_reasons": [
+        "diff too large: 18246 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/ovirt/ovirt_template.py",
+          "keep": false,
+          "line": 326,
+          "reason": "case rejected: diff too large: 18246 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-56679@5e79e31",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/system/hostname.py",
+          "keep": true,
+          "line": 742,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable refactoring suggestion to eliminate code duplication by reusing the STRATS dictionary keys instead of hardcoding the choices list. Technically grounded in the diff (STRATS is defined earlier, choices list duplicates its keys), has clear file and line location, and represents a concrete improvement to maintainability.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 13
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-58383@531e457",
+      "case_reasons": [
+        "diff too large: 8816 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/windows/win_domain_user.ps1",
+          "keep": false,
+          "line": 79,
+          "reason": "case rejected: diff too large: 8816 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        },
+        {
+          "comment_index": 1,
+          "file": "lib/ansible/modules/windows/win_domain_user.ps1",
+          "keep": false,
+          "line": 228,
+          "reason": "case rejected: diff too large: 8816 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 37
+        },
+        {
+          "comment_index": 2,
+          "file": "lib/ansible/modules/windows/win_domain_user.ps1",
+          "keep": false,
+          "line": 222,
+          "reason": "case rejected: diff too large: 8816 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 69
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-59946@fbe8544",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/utils/display.py",
+          "keep": true,
+          "line": 113,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical concern about handling None values in addition to empty lists. The comment identifies a potential edge case where C.ANSIBLE_COW_WHITELIST could be None, which would cause any(None) to raise TypeError. File and line are clearly specified and map to the changed code. The conversational format reduces BLEU potential, but the core technical issue is concrete and verifiable.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-60622@19d2ad7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/modules/cloud/docker/docker_image_info.py",
+          "keep": true,
+          "line": 28,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: incorrect documentation markup O(pull) should be C(pull). The comment identifies a concrete error in Ansible's documentation formatting syntax, is grounded in the diff at line 28, has clear file/line location, and the author confirmed it as a valid typo. This is a fair evaluation target for both BLEU matching and location accuracy.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-62373@30950ec",
+      "case_reasons": [
+        "diff too large: 24254 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/plugins/action/__init__.py",
+          "keep": false,
+          "line": 183,
+          "reason": "case rejected: diff too large: 24254 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ansible__ansible-65021@f63c26e",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "test/integration/targets/elb_application_lb/tasks/test_modifying_alb_listeners.yml",
+          "keep": true,
+          "line": 122,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable request to remove debug statements that were added in the diff. The comment is technically grounded (debug statements are visible at lines 120-122, 133-134, 137-139, and 192-194 in the test file), has clear location information (file and line), and identifies a concrete improvement (removing debugging code before merge). The conversational exchange does not diminish the technical validity of the core issue.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 11
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ansible__ansible-71136@621cec5",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/ansible/executor/task_executor.py",
+          "keep": false,
+          "line": 511,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing implementation approaches and alternatives, not a single actionable review comment. It contains back-and-forth discussion between multiple reviewers exploring different solutions (combine_vars vs play_context vs set_options), debugging observations about winrm's remote_password vs password, and release scheduling questions. While technically grounded, it's not suitable as a gold label for BLEU evaluation because it's a multi-turn conversation rather than a discrete, actionable comment that an agent should reproduce.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 232
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "apache__airflow-16732@8ec4f26",
+      "case_reasons": [
+        "diff too large: 6797 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/dags/test_chain_xcomargs.py",
+          "keep": false,
+          "line": 1,
+          "reason": "case rejected: diff too large: 6797 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 28
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "apache__airflow-26766@cf0c9a6",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "airflow/providers/cncf/kubernetes/utils/xcom_sidecar.py",
+          "keep": true,
+          "line": 61,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable architectural issue: identifies that the kubernetes provider should not reference core config settings and suggests specific alternatives (airflow connection or operator param). The comment is technically grounded in the diff (the new conf.get call in the provider code) and has clear file/line location. While conversational, the core technical feedback is concrete and verifiable.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 83
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "apache__airflow-32366@52228da",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "Dockerfile",
+          "keep": false,
+          "line": 389,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread between reviewers discussing alternative approaches rather than a concrete, actionable review comment. It does not identify a specific issue in the diff that needs to be fixed, but rather discusses whether to remove something and mentions a workaround involving EAGER_UPGRADE_ADDITIONAL_REQUIREMENTS. The comment is too discursive and lacks a clear, verifiable technical issue or improvement that can be evaluated via BLEU matching.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 87
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "apache__airflow-8749@161c96c",
+      "case_reasons": [
+        "diff too large: 29003 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "airflow/providers/amazon/aws/operators/step_function_get_execution_output.py",
+          "keep": false,
+          "line": 60,
+          "reason": "case rejected: diff too large: 29003 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 28
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ccxt__ccxt-14582@83f50a7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "js/base/Exchange.js",
+          "keep": true,
+          "line": 2090,
+          "llm_score": 0.85,
+          "reason": "heuristic: short text: 5 tokens | llm: Actionable technical issue: points out that '!== null' is not transpilable, which is a concrete compatibility concern in a JavaScript codebase that likely targets older environments. The comment is grounded in the added null check on line 2090, has clear file and line location, and identifies a verifiable problem with the implementation approach.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ccxt__ccxt-14830@1d1701f",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "js/poloniex.js",
+          "keep": true,
+          "line": 1356,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: correctly identifies that the conditional logic has been inverted (from checking even indices `i % 2 === 0` to checking odd indices `i % 2`). This is a concrete, verifiable bug that contradicts the PR description's claim of only fixing a type comparison issue. The file and line location are clear and mappable to the diff. The conversational format does not diminish the technical validity of the observation.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "ccxt__ccxt-16729@284cdce",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "js/huobi.js",
+          "keep": false,
+          "line": 2945,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread between developers discussing the intent and correctness of the change, not a concrete review comment identifying a specific issue. It includes a test output showing an empty balance result, but does not provide actionable feedback like 'this logic is incorrect because...' or 'add validation for...'. The discussion is exploratory rather than prescriptive, making it unsuitable as a gold label for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 11
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "certbot__certbot-7270@65f464e",
+      "case_reasons": [
+        "diff too large: 22077 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "certbot/tests/util_test.py",
+          "keep": false,
+          "line": 66,
+          "reason": "case rejected: diff too large: 22077 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "certbot__certbot-9076@01f570d",
+      "case_reasons": [
+        "diff too large: 7466 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tools/finish_release.py",
+          "keep": false,
+          "line": 199,
+          "reason": "case rejected: diff too large: 7466 chars | line is not within the changed hunk tolerance",
+          "score": 0.7,
+          "structurally_eligible": false,
+          "text_tokens": 52
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "conan-io__conan-16942@e62c6eb",
+      "case_reasons": [
+        "diff too large: 7294 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "conans/client/migrations.py",
+          "keep": false,
+          "line": 57,
+          "reason": "case rejected: diff too large: 7294 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        },
+        {
+          "comment_index": 1,
+          "file": "conans/client/rest/remote_credentials.py",
+          "keep": false,
+          "line": 15,
+          "reason": "case rejected: diff too large: 7294 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "cvat-ai__cvat-4062@ff04d8f",
+      "case_reasons": [
+        "diff too large: 94542 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "cvat/apps/dataset_manager/formats/transformations.py",
+          "keep": false,
+          "line": 47,
+          "reason": "case rejected: diff too large: 94542 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "dask__dask-7974@88a13f7",
+      "case_reasons": [
+        "diff too large: 6088 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "dask/base.py",
+          "keep": false,
+          "line": 574,
+          "reason": "case rejected: diff too large: 6088 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 39
+        },
+        {
+          "comment_index": 1,
+          "file": "dask/base.py",
+          "keep": false,
+          "line": 581,
+          "reason": "case rejected: diff too large: 6088 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        },
+        {
+          "comment_index": 2,
+          "file": "dask/highlevelgraph.py",
+          "keep": false,
+          "line": 883,
+          "reason": "case rejected: diff too large: 6088 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        },
+        {
+          "comment_index": 3,
+          "file": "dask/base.py",
+          "keep": false,
+          "line": 594,
+          "reason": "case rejected: diff too large: 6088 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 46
+        }
+      ],
+      "keep": false,
+      "num_comments": 4,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "dbt-labs__dbt-core-7186@c6b5b12",
+      "case_reasons": [
+        "diff too large: 11522 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "core/dbt/contracts/graph/model_config.py",
+          "keep": false,
+          "line": 438,
+          "reason": "case rejected: diff too large: 11522 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 28
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "dbt-labs__dbt-core-7276@acfae95",
+      "case_reasons": [
+        "diff too large: 711759 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "core/dbt/contracts/publication.py",
+          "keep": false,
+          "line": 44,
+          "reason": "case rejected: diff too large: 711759 chars | short text: 4 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 4
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "dbt-labs__dbt-core-8743@fb6f32f",
+      "case_reasons": [
+        "diff too large: 16858 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "core/dbt/contracts/graph/unparsed.py",
+          "keep": false,
+          "line": 769,
+          "reason": "case rejected: diff too large: 16858 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 34
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "deepset-ai__haystack-1413@fc3b61a",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "test/test_pipeline.py",
+          "keep": true,
+          "line": 585,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 5 tokens | llm: Concrete, actionable issue: duplicate assertion on line 584-585. Technically verifiable in the diff, clear file and line location, and represents a real code quality problem that should be caught in review.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "deepset-ai__haystack-1604@78e9795",
+      "case_reasons": [
+        "diff too large: 17822 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/document_store/sql.py",
+          "keep": false,
+          "line": 568,
+          "reason": "case rejected: diff too large: 17822 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        },
+        {
+          "comment_index": 1,
+          "file": "haystack/document_store/elasticsearch.py",
+          "keep": false,
+          "line": 1036,
+          "reason": "case rejected: diff too large: 17822 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 72
+        },
+        {
+          "comment_index": 2,
+          "file": "haystack/document_store/elasticsearch.py",
+          "keep": false,
+          "line": 1043,
+          "reason": "case rejected: diff too large: 17822 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 48
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "deepset-ai__haystack-3488@e07a8b3",
+      "case_reasons": [
+        "diff too large: 8113 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/nodes/file_converter/parsr.py",
+          "keep": false,
+          "line": 202,
+          "reason": "case rejected: diff too large: 8113 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        },
+        {
+          "comment_index": 1,
+          "file": "haystack/nodes/file_converter/parsr.py",
+          "keep": false,
+          "line": 316,
+          "reason": "case rejected: diff too large: 8113 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 29
+        },
+        {
+          "comment_index": 2,
+          "file": "test/nodes/test_file_converter.py",
+          "keep": false,
+          "line": 242,
+          "reason": "case rejected: diff too large: 8113 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "deepset-ai__haystack-3546@a260299",
+      "case_reasons": [
+        "diff too large: 27219 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/nodes/retriever/multimodal/retriever.py",
+          "keep": false,
+          "line": 209,
+          "reason": "case rejected: diff too large: 27219 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 78
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "deepset-ai__haystack-5284@60a39ef",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/nodes/prompt/invocation_layer/hugging_face.py",
+          "keep": true,
+          "line": 53,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment identifies a concrete improvement to exception chaining using 'raise ... from e' which is a Python best practice for preserving exception context. The suggestion is verifiable against the diff, has clear file and line location (line 53 in hugging_face.py), and provides a specific code change. The conversational elements (author's response) are metadata and don't diminish the technical merit of the review comment itself.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "deepset-ai__haystack-8457@2dd3777",
+      "case_reasons": [
+        "diff too large: 23654 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/components/converters/docx.py",
+          "keep": false,
+          "line": 140,
+          "reason": "case rejected: diff too large: 23654 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 38
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "deepset-ai__haystack-92@accd8b1",
+      "case_reasons": [
+        "diff too large: 124719 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "haystack/database/elasticsearch.py",
+          "keep": false,
+          "line": 263,
+          "reason": "case rejected: diff too large: 124719 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 75
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "frappe__frappe-13065@dfc23eb",
+      "case_reasons": [
+        "diff too large: 24024 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "frappe/api.py",
+          "keep": false,
+          "line": 124,
+          "reason": "case rejected: diff too large: 24024 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 62
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "frappe__frappe-16877@e78a251",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "frappe/database/query.py",
+          "keep": true,
+          "line": 90,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable bug fix with concrete technical evidence. The comment identifies that the `func_is` function fails when `key` is a string rather than a Field object, provides a stack trace demonstrating the AttributeError, suggests a specific fix (wrapping with Field()), and includes reproducible test case. The location (file and line 90) is precise and maps to the new function in the diff. This is an excellent evaluation target: technically grounded, verifiable, and has clear location information.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 10
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "freqtrade__freqtrade-5846@da4344d",
+      "case_reasons": [
+        "diff too large: 23535 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "requirements.txt",
+          "keep": false,
+          "line": 46,
+          "reason": "case rejected: diff too large: 23535 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "geldata__gel-5130@2e5341f",
+      "case_reasons": [
+        "diff too large: 6195 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "edb/edgeql/compiler/stmt.py",
+          "keep": false,
+          "line": 137,
+          "reason": "case rejected: diff too large: 6195 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 53
+        },
+        {
+          "comment_index": 1,
+          "file": "edb/edgeql/compiler/context.py",
+          "keep": false,
+          "line": 540,
+          "reason": "case rejected: diff too large: 6195 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 21
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "geldata__gel-6352@24b4f19",
+      "case_reasons": [
+        "diff too large: 42022 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "edb/server/args.py",
+          "keep": false,
+          "line": 154,
+          "reason": "case rejected: diff too large: 42022 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 24
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "getmoto__moto-7406@26efd90",
+      "case_reasons": [
+        "diff too large: 46180 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "moto/route53domains/models.py",
+          "keep": false,
+          "line": 93,
+          "reason": "case rejected: diff too large: 46180 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "getsentry__sentry-71711@d1652c4",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/sentry/api/endpoints/organization_pinned_searches.py",
+          "keep": true,
+          "line": 58,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Identifies a concrete typo bug: 'organizaiton' instead of 'organization'. This is technically verifiable, actionable, and has clear file/line location. The conversational parts can be filtered during BLEU evaluation, but the core issue ('organization') is a valid technical finding.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        },
+        {
+          "comment_index": 1,
+          "file": "src/sentry/api/endpoints/organization_pinned_searches.py",
+          "keep": true,
+          "line": 64,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Identifies a potential logic error: position should be part of the selection criteria for create_or_update given the unique constraint on (org, user, position). This is technically grounded in database schema design and actionable. Has clear file/line location mapping to the position parameter.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": true,
+      "num_comments": 2,
+      "num_kept_comments": 2
+    },
+    {
+      "case_id": "getsentry__sentry-71942@a4f03f3",
+      "case_reasons": [
+        "diff too large: 9646 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/sentry/issues/endpoints/organization_group_search_views.py",
+          "keep": false,
+          "line": 49,
+          "reason": "case rejected: diff too large: 9646 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 35
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "goauthentik__authentik-12630@7fed46f",
+      "case_reasons": [
+        "diff too large: 135578 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "authentik/stages/authenticator_email/models.py",
+          "keep": false,
+          "line": 81,
+          "reason": "case rejected: diff too large: 135578 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 38
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "goauthentik__authentik-13602@50ea3f3",
+      "case_reasons": [
+        "diff too large: 15536 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "authentik/events/migrations/0009_remove_notificationtransport_webhook_mapping_and_more.py",
+          "keep": false,
+          "line": 17,
+          "reason": "case rejected: diff too large: 15536 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 11
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "gradio-app__gradio-3275@067f582",
+      "case_reasons": [
+        "diff too large: 6548 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "guides/05_tabular-data-science-and-plots/creating-a-dashboard-from-supabase-data.md",
+          "keep": false,
+          "line": 5,
+          "reason": "case rejected: diff too large: 6548 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        },
+        {
+          "comment_index": 1,
+          "file": "guides/05_tabular-data-science-and-plots/creating-a-dashboard-from-supabase-data.md",
+          "keep": false,
+          "line": 7,
+          "reason": "case rejected: diff too large: 6548 chars | short text: 6 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "home-assistant__core-110255@a9d173a",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "homeassistant/components/bmw_connected_drive/__init__.py",
+          "keep": true,
+          "line": 161,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue with concrete alternative implementation. The comment identifies a safety problem (direct device removal vs. config entry removal) and provides a specific code example showing the correct pattern. File and line location are valid and map to the added cleanup logic. The conversational acknowledgment at the end doesn't diminish the technical substance of the review.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 75
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "home-assistant__core-142977@fa60db7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "homeassistant/helpers/script.py",
+          "keep": false,
+          "line": 659,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing code placement and documentation style, not a single actionable review comment. It contains back-and-forth discussion about where to move the enabled check and how to format docstrings. While technically grounded, it's not suitable as a gold label for proxy evaluation because: (1) it's a multi-turn conversation rather than a discrete comment, (2) the actionable feedback evolves through the discussion rather than being stated upfront, and (3) BLEU scoring against this conversational text would not meaningfully measure whether an agent identified the underlying technical issue (check placement and documentation).",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 50
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "home-assistant__core-146453@71eab0c",
+      "case_reasons": [
+        "diff too large: 17436 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "homeassistant/components/hassio/__init__.py",
+          "keep": false,
+          "line": 606,
+          "reason": "case rejected: diff too large: 17436 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "hpcaitech__ColossalAI-4080@dc82ade",
+      "case_reasons": [
+        "diff too large: 54088 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "applications/Chat/coati/trainer/base.py",
+          "keep": false,
+          "line": 34,
+          "reason": "case rejected: diff too large: 54088 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 13
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "hpcaitech__ColossalAI-6059@802df11",
+      "case_reasons": [
+        "diff too large: 16733 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "colossalai/quantization/fp8.py",
+          "keep": false,
+          "line": 14,
+          "reason": "case rejected: diff too large: 16733 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        },
+        {
+          "comment_index": 1,
+          "file": "colossalai/zero/low_level/bookkeeping/tensor_bucket.py",
+          "keep": false,
+          "line": 72,
+          "reason": "case rejected: diff too large: 16733 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "huggingface__accelerate-255@12e4b18",
+      "case_reasons": [
+        "diff too large: 12095 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/accelerate/accelerator.py",
+          "keep": false,
+          "line": 662,
+          "reason": "case rejected: diff too large: 12095 chars | short text: 7 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "huggingface__datasets-586@034c1c0",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "datasets/text/text.py",
+          "keep": true,
+          "line": 14,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This comment identifies a concrete technical issue: using assert for input validation is inappropriate because asserts are disabled in optimized mode (-O flag), causing users to miss error messages. The comment provides a specific, actionable alternative (raise ValueError instead) with example code. The location (file and line 14) maps directly to the added assertion in the diff. While the comment includes conversational elements, the core technical feedback is grounded in the diff and provides a verifiable improvement that affects runtime behavior and user experience.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 108
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "huggingface__diffusers-4015@c63a53a",
+      "case_reasons": [
+        "diff too large: 10675 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl_img2img.py",
+          "keep": false,
+          "line": 641,
+          "reason": "case rejected: diff too large: 10675 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 19
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "huggingface__diffusers-792@90385bb",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/diffusers/pipelines/stable_diffusion/safety_checker.py",
+          "keep": false,
+          "line": 43,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This comment thread is conversational and exploratory rather than actionable. It questions whether the conditional check is necessary and discusses alternative approaches (.float() vs .half(), numpy dtype support), but does not provide a clear, technically grounded directive. The discussion shows uncertainty ('I don't think', 'I thought', 'I believe') rather than identifying a concrete issue. Not suitable as a gold label for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 68
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "hummingbot__hummingbot-4889@d8a242a",
+      "case_reasons": [
+        "diff too large: 203341 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "test/hummingbot/connector/exchange/mexc/test_mexc_api_order_book_data_source.py",
+          "keep": false,
+          "line": 148,
+          "reason": "case rejected: diff too large: 203341 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 67
+        },
+        {
+          "comment_index": 1,
+          "file": "test/hummingbot/connector/exchange/mexc/test_mexc_exchange.py",
+          "keep": false,
+          "line": 157,
+          "reason": "case rejected: diff too large: 203341 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 54
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "iterative__dvc-2596@37847e7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "scripts/completion/dvc.bash",
+          "keep": true,
+          "line": 100,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Identifies a concrete bug: the code applies replace_hyphen to COMP_WORDS[2] but not to COMP_WORDS[1] in the COMP_CWORD==3 branch, which will cause errors for commands like 'import-url' and 'get-url'. The issue is technically verifiable from the diff, actionable (apply replace_hyphen consistently), and has clear location information (line 100, the COMP_CWORD==3 block).",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 29
+        },
+        {
+          "comment_index": 1,
+          "file": "scripts/completion/dvc.bash",
+          "keep": false,
+          "line": 74,
+          "llm_score": 0.3,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Purely stylistic and subjective suggestion about function placement to avoid potential namespace collisions. The comment does not identify a concrete bug or technical issue grounded in the diffit's a defensive coding preference without evidence of actual collision risk. Not suitable as a gold label for proxy evaluation.",
+          "score": 0.3,
+          "structurally_eligible": true,
+          "text_tokens": 54
+        }
+      ],
+      "keep": true,
+      "num_comments": 2,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "jina-ai__serve-1256@2f495e3",
+      "case_reasons": [
+        "diff too large: 34956 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "jina/clients/python/grpc.py",
+          "keep": false,
+          "line": 33,
+          "reason": "case rejected: diff too large: 34956 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "keephq__keep-100@6a8be21",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "keep/parser/tests_for_parser/test_parser.py",
+          "keep": true,
+          "line": 9,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 3 tokens | llm: Actionable naming convention issue. The comment correctly identifies that 'self' is inappropriate variable naming outside a class method context. The suggested fix 'parser = Parser()' is technically correct and grounded in the diff at line 9. File and line location are clear and mappable.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 3
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "keephq__keep-1984@e524fe8",
+      "case_reasons": [
+        "diff too large: 22983 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "keep/api/routes/topology.py",
+          "keep": false,
+          "line": 69,
+          "reason": "case rejected: diff too large: 22983 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 8
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "keephq__keep-3054@2d23bf3",
+      "case_reasons": [
+        "diff too large: 28642 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/e2e_tests/docker-compose-e2e-postgres.yml",
+          "keep": false,
+          "line": 78,
+          "reason": "case rejected: diff too large: 28642 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        },
+        {
+          "comment_index": 1,
+          "file": "tests/e2e_tests/docker-compose-e2e-mysql.yml",
+          "keep": false,
+          "line": 83,
+          "reason": "case rejected: diff too large: 28642 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 11
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "keephq__keep-4568@aaa03de",
+      "case_reasons": [
+        "diff too large: 22989 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "keep/api/models/alert.py",
+          "keep": false,
+          "line": 372,
+          "reason": "case rejected: diff too large: 22989 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 50
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "langflow-ai__langflow-918@c710c1c",
+      "case_reasons": [
+        "diff too large: 6766 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/backend/langflow/services/database/models/user/crud.py",
+          "keep": false,
+          "line": null,
+          "reason": "case rejected: diff too large: 6766 chars | missing usable line number",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 32
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "marimo-team__marimo-4080@8a73f89",
+      "case_reasons": [
+        "diff too large: 34070 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "marimo/_runtime/runtime.py",
+          "keep": false,
+          "line": 1323,
+          "reason": "case rejected: diff too large: 34070 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 10
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "matplotlib__matplotlib-17892@cb25841",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/matplotlib/cbook/__init__.py",
+          "keep": true,
+          "line": 2245,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical suggestion to make _print_supported_values a keyword-only argument by adding * before it in the function signature. The location (file and line) is precise and maps to the changed function signature. The comment is grounded in Python best practices for API design. The conversational exchange format is common in code reviews and the core technical content is clear and verifiable.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "matplotlib__matplotlib-26151@c6a1bf5",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/matplotlib/_mathtext.py",
+          "keep": true,
+          "line": 31,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: identifies a concrete bug in version string comparison that could fail with version numbers >= 10.0.0. The comment provides a specific code suggestion to fix the problem by parsing version components as integers. File and line location are clearly specified and map to the diff. The issue is technically grounded in the added version check logic. While the comment includes some conversational elements, the core technical concern is valid and measurable.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 169
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "matplotlib__matplotlib-27172@9f80d55",
+      "case_reasons": [
+        "diff too large: 10602 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/matplotlib/axes/_axes.py",
+          "keep": false,
+          "line": 243,
+          "reason": "case rejected: diff too large: 10602 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 21
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "matplotlib__matplotlib-30199@b5dfb32",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "lib/matplotlib/pyplot.py",
+          "keep": false,
+          "line": 2104,
+          "llm_score": 0.0,
+          "reason": "heuristic: short text: 5 tokens | llm: Comment is conversational and lacks actionable technical content. The issue (incorrect autogeneration comment placement) was already acknowledged and fixed by the author. The comment text is primarily a back-and-forth exchange rather than a standalone technical review point suitable for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "microsoft__autogen-2225@9cf65ed",
+      "case_reasons": [
+        "diff too large: 30929 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "autogen/agentchat/contrib/capabilities/transforms.py",
+          "keep": false,
+          "line": 398,
+          "reason": "case rejected: diff too large: 30929 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "microsoft__autogen-4044@e5bddfc",
+      "case_reasons": [
+        "diff too large: 6220 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "dotnet/Directory.Build.props",
+          "keep": false,
+          "line": 18,
+          "reason": "case rejected: diff too large: 6220 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 29
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "microsoft__autogen-5843@e07fb7a",
+      "case_reasons": [
+        "diff too large: 161671 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_swarm_group_chat.py",
+          "keep": false,
+          "line": 208,
+          "reason": "case rejected: diff too large: 161671 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 27
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "mlflow__mlflow-1658@3f53b0b",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mlflow/store/local_artifact_repo.py",
+          "keep": false,
+          "line": 75,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This comment is a discussion thread about a workaround/hack that the author acknowledges is not the right solution. It describes a test failure and temporary fix rather than identifying a concrete issue with the proposed changes. The comment explicitly states 'adding list_dir is just a hack' and 'I just worked around this for now', indicating this is exploratory/conversational rather than an actionable review comment. Additionally, the threaded nature and context-dependent discussion make it unsuitable as a gold label for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 180
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "modin-project__modin-4215@69f9652",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "modin/experimental/core/execution/native/implementations/omnisci_on_native/test/test_dataframe.py",
+          "keep": true,
+          "line": 1727,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable bug identification: the comment identifies a concrete technical issue where column 'd' has only 2 elements while other columns have 4, causing the test to fail silently. The issue is directly grounded in the diff (the added line 1727), has clear location information (file and line), and includes a specific code suggestion to fix the problem. This is a fair evaluation target for both BLEU (substantive technical content) and location accuracy (precise file/line mapping).",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 105
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "netbox-community__netbox-10171@249b8b0",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "netbox/extras/tables/tables.py",
+          "keep": true,
+          "line": 196,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue with concrete fix. The comment identifies that the accessor should be 'changed_object' instead of 'object_repr' to enable proper prefetching, which is directly relevant to the PR's optimization goal. The location (file and line 196) is precise and mappable to the diff. The suggested code change is specific and verifiable against the diff context.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "netbox-community__netbox-13373@1d02196",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "netbox/netbox/authentication.py",
+          "keep": true,
+          "line": 392,
+          "llm_score": 0.8,
+          "reason": "heuristic: short text: 5 tokens | llm: Actionable and technically grounded. The comment identifies an unused exception class definition, which is a concrete code quality issue. The file and line location are clear and mappable to the diff. While conversational in tone, the core issue is verifiable: AuthFailed is defined but never raised or referenced.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        },
+        {
+          "comment_index": 1,
+          "file": "netbox/netbox/authentication.py",
+          "keep": true,
+          "line": 456,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 6 tokens | llm: Highly actionable and technically verifiable. Points out that 'logger' is used without being defined in scope, which would cause a NameError at runtime. The location is precise and the issue is concrete. This is an excellent evaluation target for both BLEU and location accuracy.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        },
+        {
+          "comment_index": 2,
+          "file": "netbox/netbox/authentication.py",
+          "keep": false,
+          "line": 401,
+          "llm_score": 0.7,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable design feedback grounded in the diff. The comment questions the necessity of the SOCIAL_AUTH_AZUREAD_MAP_GROUP_PERMS setting and suggests an alternative approach (pipeline inclusion/exclusion). While somewhat subjective, it addresses a concrete design decision with a technically valid alternative. Location is clear and mappable.",
+          "score": 0.7,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        }
+      ],
+      "keep": true,
+      "num_comments": 3,
+      "num_kept_comments": 2
+    },
+    {
+      "case_id": "netbox-community__netbox-14047@0ec158d",
+      "case_reasons": [
+        "diff too large: 6572 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "netbox/virtualization/forms/filtersets.py",
+          "keep": false,
+          "line": 161,
+          "reason": "case rejected: diff too large: 6572 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 64
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "netbox-community__netbox-17674@1507840",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "netbox/ipam/filtersets.py",
+          "keep": true,
+          "line": 1075,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 7 tokens | llm: Actionable bug: method name has incorrect 'test_' prefix instead of 'filter_' (inconsistent with filter_vminterface_id and the filter method naming convention). Technically verifiable from the diff, has clear file/line location, and the author confirmed it was an error.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "netbox-community__netbox-7662@7c147db",
+      "case_reasons": [
+        "diff too large: 63895 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "netbox/netbox/filtersets.py",
+          "keep": false,
+          "line": 156,
+          "reason": "case rejected: diff too large: 63895 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        },
+        {
+          "comment_index": 1,
+          "file": "netbox/dcim/forms/models.py",
+          "keep": false,
+          "line": 181,
+          "reason": "case rejected: diff too large: 63895 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 36
+        },
+        {
+          "comment_index": 2,
+          "file": "netbox/ipam/graphql/scalars.py",
+          "keep": false,
+          "line": 4,
+          "reason": "case rejected: diff too large: 63895 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        },
+        {
+          "comment_index": 3,
+          "file": "netbox/ipam/forms/bulk_import.py",
+          "keep": false,
+          "line": 87,
+          "reason": "case rejected: diff too large: 63895 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        },
+        {
+          "comment_index": 4,
+          "file": "netbox/dcim/forms/bulk_edit.py",
+          "keep": false,
+          "line": 113,
+          "reason": "case rejected: diff too large: 63895 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 5,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "networkx__networkx-4134@3b27fe2",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": ".circleci/config.yml",
+          "keep": true,
+          "line": 77,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment identifies a redundant operation (creating .nojekyll when one already exists in the parent directory). The file and line location (line 77 in .circleci/config.yml) map directly to the 'touch latest/.nojekyll' command in the diff. This is verifiable against the repository state and provides clear guidance to remove unnecessary code. Suitable for both BLEU matching and location-based evaluation.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "networkx__networkx-4602@b2da108",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "networkx/algorithms/centrality/betweenness.py",
+          "keep": true,
+          "line": 123,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: identifies that sorted() is inappropriate for general node types in production code (nodes may not be sortable), and provides concrete fix (use list() instead). Location is precise (file and line map to the diff hunk). The issue is grounded in the diff change and represents a real bug that would cause runtime errors with non-sortable node types.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 32
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "networkx__networkx-5305@072b960",
+      "case_reasons": [
+        "diff too large: 17277 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "networkx/algorithms/distance_measures.py",
+          "keep": false,
+          "line": 17,
+          "reason": "case rejected: diff too large: 17277 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 79
+        },
+        {
+          "comment_index": 1,
+          "file": "networkx/algorithms/tests/test_distance_measures.py",
+          "keep": false,
+          "line": 129,
+          "reason": "case rejected: diff too large: 17277 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 100
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "networkx__networkx-7159@7e65b7d",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "networkx/readwrite/tests/test_gml.py",
+          "keep": false,
+          "line": 558,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing the purpose and correctness of the test, not a concrete review comment identifying an issue with the diff. It explores whether the test should use different unicode representations and questions the GML parser behavior, but does not point to a specific actionable problem in the changed lines. The discussion is exploratory and educational rather than a targeted review finding suitable for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "numba__numba-4282@a062e23",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "numba/utils.py",
+          "keep": true,
+          "line": 92,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical suggestion to include the original exception message in the error handling wrapper. The comment identifies a concrete improvement (preserving the underlying ValueError message containing '.0' parameter name info) that is grounded in the diff's exception handling logic. File and line are mappable to the changed code. The conversational parts about Python 2 weirdness are secondary context but don't undermine the core actionable feedback.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 40
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "numpy__numpy-12123@1c2abd3",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "numpy/lib/type_check.py",
+          "keep": false,
+          "line": 496,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational exchange between reviewers discussing deprecation policy ('use version deprecated rather than version in which we intend to remove it') followed by a thank-you. It does not identify a concrete technical issue with the diff, provide actionable feedback that can be verified against the code, or specify what change should be made. The comment is too vague and subjective to serve as a gold label for BLEU-based proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 42
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "numpy__numpy-14924@6a7e3f1",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "numpy/random/_generator.pyx",
+          "keep": true,
+          "line": 4169,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable bug identification with concrete technical issue: incorrect accumulation logic using val_data[i+j] which already includes acc multiplication, causing wrong distribution. Includes specific fix (introduce temporary variable v). File and line are mappable to the diff hunk. Technically grounded and verifiable.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 116
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "numpy__numpy-15425@e603b5f",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "numpy/tests/test_public_api.py",
+          "keep": false,
+          "line": 102,
+          "llm_score": 0.0,
+          "reason": "heuristic: short text: 5 tokens | llm: This is a conversational thread discussing test design choices, not a concrete code review comment identifying a specific issue. The discussion covers why the subprocess call exists and suggests alternative approaches, but it's a back-and-forth dialogue rather than a single actionable review point. Additionally, the issues raised (subprocess unnecessary, line length) were already addressed by the author in subsequent iterations, making this unsuitable as a gold label for evaluating whether an agent can identify a current issue in the diff.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "numpy__numpy-22997@8c57716",
+      "case_reasons": [
+        "diff too large: 20753 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "numpy/__init__.cython-30.pxd",
+          "keep": false,
+          "line": 616,
+          "reason": "case rejected: diff too large: 20753 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 21
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "optuna__optuna-1087@4177569",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "optuna/integration/chainermn.py",
+          "keep": true,
+          "line": 199,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable bug: the `log` parameter is accepted but not forwarded to the delegate call. This is technically verifiable from the diff (line 199 shows `self.delegate.suggest_float(name, low, high)` missing the `log` argument). The location is precise and mappable to the changed hunk. This is a clear functional defect suitable for proxy evaluation.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "optuna__optuna-972@1f4813a",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "optuna/pruners/hyperband.py",
+          "keep": true,
+          "line": 63,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment identifies a concrete functional issue: the example code demonstrates a pruner but never calls the methods (trial.report/trial.should_prune) required to activate pruning behavior. This makes the example misleading. The comment provides a specific, verifiable fix (use the pattern from other pruner examples). File and line location are clear and mappable to the diff hunk. This is a valid evaluation target for both BLEU similarity and location accuracy.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-14737@8e4adbb",
+      "case_reasons": [
+        "diff too large: 8991 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tools/tile.py",
+          "keep": false,
+          "line": null,
+          "reason": "case rejected: diff too large: 8991 chars | missing usable line number",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 18
+        },
+        {
+          "comment_index": 1,
+          "file": "pandas/tools/tile.py",
+          "keep": false,
+          "line": null,
+          "reason": "case rejected: diff too large: 8991 chars | missing usable line number",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 18
+        },
+        {
+          "comment_index": 2,
+          "file": "pandas/tools/tile.py",
+          "keep": false,
+          "line": null,
+          "reason": "case rejected: diff too large: 8991 chars | missing usable line number",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 11
+        },
+        {
+          "comment_index": 3,
+          "file": "pandas/tools/tile.py",
+          "keep": false,
+          "line": 93,
+          "reason": "case rejected: diff too large: 8991 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 4,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-16744@b8a6007",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tests/series/test_datetime_values.py",
+          "keep": true,
+          "line": 418,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. Identifies a concrete logic error: the test will always pass because the assert statement is unreachable and evaluates a truthy string literal rather than checking exception behavior. Provides specific fix: assign result, construct expected series with concrete values, and use tm.assert_series_equal. Location (file and line 418) maps to the added test method in the diff. Suitable for proxy evaluation despite conversational framing.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 49
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-23141@1c22791",
+      "case_reasons": [
+        "diff too large: 8625 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tests/indexes/multi/test_constructor.py",
+          "keep": false,
+          "line": 516,
+          "reason": "case rejected: diff too large: 8625 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 10
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-23480@ab05b87",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tests/test_multilevel.py",
+          "keep": true,
+          "line": 225,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment identifies a concrete organizational issue: the test is placed in test_multilevel.py but should be in pandas/tests/series where other reindex tests are located. This is verifiable against the codebase structure and the test's purpose (testing Series.reindex, not MultiIndex behavior). The file and line location are clear and mappable to the diff hunk. While brief, it provides enough context for BLEU evaluation and represents a legitimate code review concern about test organization.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 10
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-23866@45e5f06",
+      "case_reasons": [
+        "diff too large: 9991 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "ci/azure/linux.yml",
+          "keep": false,
+          "line": 38,
+          "reason": "case rejected: diff too large: 9991 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        },
+        {
+          "comment_index": 1,
+          "file": "ci/incremental/setup_conda_environment.cmd",
+          "keep": false,
+          "line": 16,
+          "reason": "case rejected: diff too large: 9991 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 19
+        },
+        {
+          "comment_index": 2,
+          "file": "ci/incremental/setup_conda_environment.sh",
+          "keep": false,
+          "line": 23,
+          "reason": "case rejected: diff too large: 9991 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 27
+        },
+        {
+          "comment_index": 3,
+          "file": "ci/incremental/setup_conda_environment.sh",
+          "keep": false,
+          "line": 20,
+          "reason": "case rejected: diff too large: 9991 chars | short text: 6 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        }
+      ],
+      "keep": false,
+      "num_comments": 4,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-23886@d6a2d5b",
+      "case_reasons": [
+        "diff too large: 33158 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/io/formats/style.py",
+          "keep": false,
+          "line": 509,
+          "reason": "case rejected: diff too large: 33158 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 8
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-28802@33c889c",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tests/reshape/test_cut.py",
+          "keep": true,
+          "line": 593,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable suggestion to extend test coverage by adding 'list' as a box parameter. Technically grounded in the diff (the test is parameterized over different container types), has clear file and line location, and represents a concrete improvement to test completeness for the bool coercion feature being added.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-34933@de64663",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/core/frame.py",
+          "keep": true,
+          "line": 6899,
+          "llm_score": 0.85,
+          "reason": "heuristic: short text: 6 tokens | llm: Actionable and technically grounded: the comment identifies a missing type annotation for the new parameter 'ignore_index'. The location (file and line 6899) is precise and maps directly to the function signature in the diff. This is a concrete, verifiable issue suitable for proxy evaluation.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-35284@644bdf7",
+      "case_reasons": [
+        "diff too large: 6848 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/io/formats/latex.py",
+          "keep": false,
+          "line": 365,
+          "reason": "case rejected: diff too large: 6848 chars | short text: 3 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 3
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-35974@d0a8a68",
+      "case_reasons": [
+        "diff too large: 11496 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/io/excel/_xlrd.py",
+          "keep": false,
+          "line": 117,
+          "reason": "case rejected: diff too large: 11496 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-42186@62d46c4",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": ".pre-commit-config.yaml",
+          "keep": false,
+          "line": 112,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread about testing and debugging the pre-commit hook configuration, not a concrete code review issue. It discusses whether `.pxi.in` files are recognized and how to run the hook, but does not identify a specific technical problem that needs to be fixed in the final code. The conversation is exploratory and ultimately resolves itself ('Ok with the quotes it works now'), making it unsuitable as a gold label for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-42635@59d4145",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/tests/tools/test_to_datetime.py",
+          "keep": true,
+          "line": 2540,
+          "llm_score": 0.85,
+          "reason": "heuristic: short text: 7 tokens | llm: Actionable and technically grounded. The comment requests parameterization of the test over cache=True|False, which is a concrete, verifiable improvement to test coverage. The file and line (2540) are clearly mappable to the new test function in the diff. The conversational exchange format is typical of code review and contains sufficient technical content for BLEU evaluation.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pandas-dev__pandas-43930@fef88a7",
+      "case_reasons": [
+        "diff too large: 79803 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/core/indexes/base.py",
+          "keep": false,
+          "line": 386,
+          "reason": "case rejected: diff too large: 79803 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 47
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-50366@1e7613f",
+      "case_reasons": [
+        "diff too large: 14257 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "pandas/_libs/tslib.pyx",
+          "keep": false,
+          "line": 521,
+          "reason": "case rejected: diff too large: 14257 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pandas-dev__pandas-55938@b36d8d1",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "asv_bench/benchmarks/indexing.py",
+          "keep": true,
+          "line": 525,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable bug: the second assignment to self.df on line 525 overwrites the object dtype DataFrame created on line 524, making the benchmark test the wrong scenario. This is technically verifiable from the diff, has clear file/line location, and identifies a concrete issue that should be caught in review.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pwndbg__pwndbg-2075@3d3a319",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": ".github/workflows/lint.yml",
+          "keep": true,
+          "line": 44,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical comment grounded in the diff. Points out a specific configuration value ('warning' vs 'error') with clear rationale (matching previous behavior). File and line are mappable to the changed workflow file. Suitable for both BLEU and location-based evaluation.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pydantic__pydantic-11468@92c01bd",
+      "case_reasons": [
+        "diff too large: 78995 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "docs/migration.md",
+          "keep": false,
+          "line": 346,
+          "reason": "case rejected: diff too large: 78995 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 8
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pyg-team__pytorch_geometric-4635@498dbbf",
+      "case_reasons": [
+        "diff too large: 8859 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "torch_geometric/data/hetero_data.py",
+          "keep": false,
+          "line": 486,
+          "reason": "case rejected: diff too large: 8859 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python-poetry__poetry-4985@b350568",
+      "case_reasons": [
+        "diff too large: 135200 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/poetry/utils/env.py",
+          "keep": false,
+          "line": 491,
+          "reason": "case rejected: diff too large: 135200 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 38
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python-telegram-bot__python-telegram-bot-3514@d5c0a5c",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "telegram/_utils/markup.py",
+          "keep": true,
+          "line": 44,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical issue: identifies a potential IndexError when accessing keyboard[0][0] before validating that keyboard[0] is a sequence. The comment is grounded in the diff logic flow and provides a concrete test case ('check_keyboard_type([1])') that would trigger the bug. File and line location are clear and mappable to the changed hunk.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "python-telegram-bot__python-telegram-bot-4168@96ca73d",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "telegram/_update.py",
+          "keep": true,
+          "line": 463,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical suggestion grounded in the diff. The comment identifies that `message.sender_chat` should be included in the `effective_sender` property for channel_post and edited_channel_post cases, which is a concrete logic issue. The location (file and line 463) maps to the new property implementation. The suggestion is technically verifiable by examining the implementation logic where sender_chat is only checked for message/edited_message but not for channel posts.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 27
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "python__cpython-104029@f78e70e",
+      "case_reasons": [
+        "diff too large: 9719 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "Lib/test/test_dis.py",
+          "keep": false,
+          "line": 278,
+          "reason": "case rejected: diff too large: 9719 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        },
+        {
+          "comment_index": 1,
+          "file": "Tools/build/generate_opcode_h.py",
+          "keep": false,
+          "line": 198,
+          "reason": "case rejected: diff too large: 9719 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python__mypy-14517@78b0f55",
+      "case_reasons": [
+        "diff too large: 13657 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mypy/partially_defined.py",
+          "keep": false,
+          "line": 339,
+          "reason": "case rejected: diff too large: 13657 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python__mypy-15353@65efb01",
+      "case_reasons": [
+        "diff too large: 8959 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mypy/typeops.py",
+          "keep": false,
+          "line": 713,
+          "reason": "case rejected: diff too large: 8959 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 47
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python__mypy-6781@3a824fb",
+      "case_reasons": [
+        "diff too large: 6930 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mypy/moduleinfo.py",
+          "keep": false,
+          "line": 28,
+          "reason": "case rejected: diff too large: 6930 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 46
+        },
+        {
+          "comment_index": 1,
+          "file": "mypy/moduleinfo.py",
+          "keep": false,
+          "line": 53,
+          "reason": "case rejected: diff too large: 6930 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 21
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "python__mypy-6803@8e6a9b8",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mypy/checker.py",
+          "keep": true,
+          "line": 3586,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable code quality issue: identifies redundant conditional check. The comment correctly points out that checking 'if notes:' before iterating is unnecessary since an empty list will not execute the loop body. This is technically verifiable from the diff context and has clear file/line location.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        },
+        {
+          "comment_index": 1,
+          "file": "mypy/checker.py",
+          "keep": true,
+          "line": 3572,
+          "llm_score": 0.8,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical suggestion: recommends adding explicit type annotation for consistency with project style (note the existing '# type: List[str]' comment on line 3570). This is verifiable against the diff and has precise location information. The suggestion is grounded in mypy's own type-checking requirements.",
+          "score": 0.8,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": true,
+      "num_comments": 2,
+      "num_kept_comments": 2
+    },
+    {
+      "case_id": "python__mypy-9629@13dc4d2",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "mypy/checkexpr.py",
+          "keep": true,
+          "line": 1108,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This comment identifies a concrete technical issue: the use of `Any` in the type context causes false negatives where invalid kwargs types are not caught (demonstrated with a specific example). It is grounded in the diff at the exact location where `AnyType(TypeOfAny.special_form)` is introduced. The comment proposes an alternative approach (`Mapping[str, <nothing>]`) and discusses tradeoffs. File and line information are present and mappable to the changed hunk. This is actionable feedback suitable for proxy evaluation.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 58
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "pytorch__vision-2596@8859151",
+      "case_reasons": [
+        "diff too large: 13802 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "packaging/pkg_helpers.bash",
+          "keep": false,
+          "line": 312,
+          "reason": "case rejected: diff too large: 13802 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pytorch__vision-2988@7ea166d",
+      "case_reasons": [
+        "diff too large: 23528 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "test/test_image.py",
+          "keep": false,
+          "line": 175,
+          "reason": "case rejected: diff too large: 23528 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 119
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pytorch__vision-4457@231054c",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "torchvision/transforms/autoaugment.py",
+          "keep": false,
+          "line": 337,
+          "llm_score": 0.0,
+          "reason": "heuristic: short text: 2 tokens | llm: This is a conversational thread discussing whether to support grayscale ('L' mode) images. It contains back-and-forth discussion, code snippets for testing, and deliberation about future options rather than a concrete, actionable review comment about the actual diff. The diff updates documentation to remove '1 or 3' and specify only '3' channels, but this comment thread debates whether that change is correct and discusses alternative approaches. It is not suitable as a gold label for proxy evaluation because it lacks a clear, singular actionable point and is primarily a discussion artifact rather than a technical review comment that can be matched via BLEU or location accuracy.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "pytorch__vision-8316@92ec2fb",
+      "case_reasons": [
+        "diff too large: 11009 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "torchvision/transforms/v2/functional/_augment.py",
+          "keep": false,
+          "line": 63,
+          "reason": "case rejected: diff too large: 11009 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 19
+        },
+        {
+          "comment_index": 1,
+          "file": "torchvision/transforms/v2/functional/_augment.py",
+          "keep": false,
+          "line": 75,
+          "reason": "case rejected: diff too large: 11009 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "qutebrowser__qutebrowser-3590@872cff2",
+      "case_reasons": [
+        "diff too large: 9167 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "qutebrowser/mainwindow/tabbedbrowser.py",
+          "keep": false,
+          "line": 641,
+          "reason": "case rejected: diff too large: 9167 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "qutebrowser__qutebrowser-7003@3656345",
+      "case_reasons": [
+        "diff too large: 6074 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/end2end/features/test_downloads_bdd.py",
+          "keep": false,
+          "line": 173,
+          "reason": "case rejected: diff too large: 6074 chars | short text: 6 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "ray-project__ray-49918@04cf1ee",
+      "case_reasons": [
+        "diff too large: 14381 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "python/ray/tests/test_actor_failures.py",
+          "keep": false,
+          "line": 1010,
+          "reason": "case rejected: diff too large: 14381 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "run-llama__llama_index-13413@63620ed",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "llama-index-packs/llama-index-packs-rag-fusion-query-pipeline/llama_index/packs/rag_fusion_query_pipeline/base.py",
+          "keep": true,
+          "line": 83,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical comment identifying deprecated API usage with concrete alternative implementation. The comment points to a specific code pattern (ServiceContext) that should be replaced, provides exact replacement code, and is confirmed by the author as valid (ServiceContext is deprecated). File and line location are clear and mappable to the diff. This is a fair evaluation target for both BLEU (sufficient technical content) and location accuracy.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "saleor__saleor-4617@9c2907b",
+      "case_reasons": [
+        "diff too large: 24707 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "saleor/graphql/account/mutations/base.py",
+          "keep": false,
+          "line": 117,
+          "reason": "case rejected: diff too large: 24707 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 39
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "saleor__saleor-5085@f8ed729",
+      "case_reasons": [
+        "diff too large: 26538 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": ".pre-commit-config.yaml",
+          "keep": false,
+          "line": 6,
+          "reason": "case rejected: diff too large: 26538 chars | short text: 2 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "saleor__saleor-5611@a2d5871",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "saleor/warehouse/migrations/0003_warehouse_slug.py",
+          "keep": false,
+          "line": 35,
+          "llm_score": 0.7,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable refactoring suggestion with clear technical rationale: the parameter is constant and could be module-level. File and line are mappable to the diff. While this is a code quality improvement rather than a bug fix, it is technically grounded, verifiable, and provides enough text for BLEU evaluation.",
+          "score": 0.7,
+          "structurally_eligible": true,
+          "text_tokens": 24
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-12822@c451532",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sklearn/feature_extraction/text.py",
+          "keep": false,
+          "line": 1443,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational comment explaining why the CI is failing and providing guidance on documentation structure. It does not identify a concrete technical issue in the diff itself that can be verified through BLEU or location matching. The comment is about documentation formatting conventions (misplaced parameter-like entries) rather than a specific code defect, and includes back-and-forth discussion between reviewers and author, making it unsuitable as a gold label for proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 102
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-15277@594e3a6",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "azure-pipelines.yml",
+          "keep": false,
+          "line": 16,
+          "llm_score": 0.3,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing a potential refactoring (combining two lint scripts into one). While it suggests a concrete improvement, it is not a defect identification and the discussion format makes it unsuitable for BLEU evaluation. The comment is more of a design suggestion that requires back-and-forth discussion rather than a clear, actionable review point that can be evaluated against agent output.",
+          "score": 0.3,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-23548@cc5e175",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sklearn/metrics/tests/test_ranking.py",
+          "keep": true,
+          "line": 1574,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. Identifies a concrete bug in the test implementation: the pytest.raises context manager will exit after the first assertion fails, so the subsequent lines are unreachable. The suggestion to use pytest.mark.parametrize is a standard testing pattern fix. File and line location are clear and map to the added test function in the diff.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 33
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-29401@819e167",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sklearn/compose/_column_transformer.py",
+          "keep": false,
+          "line": 353,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a lengthy conversational thread discussing the semantics of `transform=None` in the docstring. While technically grounded, it is not a concrete, actionable review comment about a specific issue in the diff. The discussion concludes with reverting the documentation change, making it unsuitable as a gold label for proxy evaluation. The comment is more of a design discussion than a targeted review finding.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 31
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-29442@3a19575",
+      "case_reasons": [
+        "diff too large: 10110 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sklearn/linear_model/_coordinate_descent.py",
+          "keep": false,
+          "line": 137,
+          "reason": "case rejected: diff too large: 10110 chars | short text: 2 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-9802@5c7da54",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sklearn/linear_model/stochastic_gradient.py",
+          "keep": true,
+          "line": 53,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable architectural feedback: suggests moving set_future_warning from constructor parameter to _validate_params parameter. Technically grounded in the diff (the parameter is added to __init__ signature at line 53). Has clear file and line location. The conversational exchange format is typical of PR reviews, and the core technical point is concrete and verifiable.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 19
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "scipy__scipy-13893@4fcbd8b",
+      "case_reasons": [
+        "diff too large: 11060 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "scipy/optimize/tests/test_linprog.py",
+          "keep": false,
+          "line": 1739,
+          "reason": "case rejected: diff too large: 11060 chars | short text: 7 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scipy__scipy-20393@c92a476",
+      "case_reasons": [
+        "diff too large: 101766 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "scipy/special/_add_newdocs.py",
+          "keep": false,
+          "line": 12665,
+          "reason": "case rejected: diff too large: 101766 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "scrapy__scrapy-2456@c7bb2fa",
+      "case_reasons": [
+        "diff too large: 14923 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/test_feedexport.py",
+          "keep": false,
+          "line": 614,
+          "reason": "case rejected: diff too large: 14923 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 20
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-1144@36893af",
+      "case_reasons": [
+        "diff too large: 13524 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sky/backends/wheel_utils.py",
+          "keep": false,
+          "line": 35,
+          "reason": "case rejected: diff too large: 13524 chars | short text: 6 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-1427@b01cb79",
+      "case_reasons": [
+        "diff too large: 18904 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sky/authentication.py",
+          "keep": false,
+          "line": 74,
+          "reason": "case rejected: diff too large: 18904 chars | short style-prefixed review text",
+          "score": 0.8,
+          "structurally_eligible": true,
+          "text_tokens": 8
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-1489@1430d74",
+      "case_reasons": [
+        "diff too large: 86659 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sky/skylet/providers/aws/config_v2.py",
+          "keep": false,
+          "line": 366,
+          "reason": "case rejected: diff too large: 86659 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        },
+        {
+          "comment_index": 1,
+          "file": "sky/skylet/providers/aws/config_v2.py",
+          "keep": false,
+          "line": 1,
+          "reason": "case rejected: diff too large: 86659 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 70
+        },
+        {
+          "comment_index": 2,
+          "file": "sky/skylet/providers/aws/config_v2.py",
+          "keep": false,
+          "line": 273,
+          "reason": "case rejected: diff too large: 86659 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 13
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-3017@1f526ee",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "llm/mixtral/serve.yaml",
+          "keep": false,
+          "line": 38,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread with multiple back-and-forth exchanges, not a single actionable review comment. It contains questions ('What is this file for?', 'Should we add it in azure-ray.yml.j2 instead?') and responses ('Fixed. PTAL.') rather than a concrete technical issue statement. The thread discusses moving the fix to a different file, which suggests the code at this location may have been changed or removed. This format is unsuitable for BLEU-based proxy evaluation as it lacks a single clear technical statement to match against.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 29
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-4067@ff528a5",
+      "case_reasons": [
+        "diff too large: 19486 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "examples/dag/diamond.yml",
+          "keep": false,
+          "line": null,
+          "reason": "case rejected: diff too large: 19486 chars | missing usable line number",
+          "score": 0.55,
+          "structurally_eligible": false,
+          "text_tokens": 44
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-5435@50d9632",
+      "case_reasons": [
+        "diff too large: 11109 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "tests/smoke_tests/smoke_tests_utils.py",
+          "keep": false,
+          "line": 364,
+          "reason": "case rejected: diff too large: 11109 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 30
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-569@1c4deb7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sky/setup_files/setup.py",
+          "keep": true,
+          "line": 41,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 7 tokens | llm: Actionable technical error: the warning message incorrectly states '>=1.15' when it should be '>=10.15' to match the version comparison logic. The file and line are clearly specified and map to the diff. This is a concrete, verifiable bug suitable for proxy evaluation.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 7
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "skypilot-org__skypilot-614@ac824f0",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sky/clouds/gcp.py",
+          "keep": false,
+          "line": 189,
+          "llm_score": 0.0,
+          "reason": "heuristic: short text: 4 tokens | llm: This is a conversational clarification question about whether 'common-cpu' corresponds to Ubuntu 20.04, followed by an acknowledgment of a correction. It does not identify a concrete technical issue or actionable improvement in the code itself. The comment is too subjective and discussion-oriented to serve as a fair evaluation target for BLEU or location-based proxy metrics.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 4
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "skypilot-org__skypilot-727@4fca3da",
+      "case_reasons": [
+        "diff too large: 8543 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "docs/source/getting-started/quickstart.rst",
+          "keep": false,
+          "line": 106,
+          "reason": "case rejected: diff too large: 8543 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 15
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sqlfluff__sqlfluff-2121@d0d52a4",
+      "case_reasons": [
+        "diff too large: 46268 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/sqlfluff/dialects/dialect_redshift.py",
+          "keep": false,
+          "line": 73,
+          "reason": "case rejected: diff too large: 46268 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 13
+        },
+        {
+          "comment_index": 1,
+          "file": "src/sqlfluff/dialects/dialect_postgres_keywords.py~",
+          "keep": false,
+          "line": 1,
+          "reason": "case rejected: diff too large: 46268 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 27
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sqlfluff__sqlfluff-494@554c74a",
+      "case_reasons": [
+        "diff too large: 16135 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/sqlfluff/rules/std.py",
+          "keep": false,
+          "line": 2253,
+          "reason": "case rejected: diff too large: 16135 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 32
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sqlfluff__sqlfluff-541@c5a16c3",
+      "case_reasons": [
+        "diff too large: 18421 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "src/sqlfluff/core/templaters/base.py",
+          "keep": false,
+          "line": 50,
+          "reason": "case rejected: diff too large: 18421 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 12
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sqlfluff__sqlfluff-865@9e69af8",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "test/fixtures/parser/ansi/update.yml",
+          "keep": true,
+          "line": 6,
+          "llm_score": 0.8,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical concern about nested structure. The comment identifies a concrete structural issue: the introduction of a nested 'table_reference' within 'table_reference' in the YAML test fixture. This is technically grounded in the diff (line 6 shows the nesting), has clear location information (file and line are mappable), and raises a legitimate question about whether this nested structure is intentional or a mistake. The casual tone ('doesn't look quite right ') does not diminish the technical validity of the observation. This is a fair evaluation target for a code review agent that should notice structural anomalies in test fixtures.",
+          "score": 0.8,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-11818@ab1bcd5",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/sets/fancysets.py",
+          "keep": false,
+          "line": null,
+          "llm_score": 0.0,
+          "reason": "heuristic: missing usable line number | llm: This is a design discussion about code organization and API design (whether to convert 'other' to ComplexRegion first, and how to encapsulate internal representation). It is not a concrete, technically verifiable issue with the implementation. The comment is subjective ('makes logic clearer'), focuses on architectural preferences rather than correctness, and does not identify a bug or actionable defect that can be objectively evaluated via BLEU or location matching.",
+          "score": 0.0,
+          "structurally_eligible": false,
+          "text_tokens": 17
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sympy__sympy-15346@99fe375",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/simplify/tests/test_trigsimp.py",
+          "keep": true,
+          "line": 367,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment identifies two concrete improvements: (1) use `trigsimp(r1)` instead of `r1.simplify()` for more targeted testing, and (2) use `S(1)/50` instead of `1/50` for explicit SymPy rational construction. Both are verifiable best practices in SymPy testing. The file and line location are clear and map to the added test code. The parenthetical about release notes is secondary but does not detract from the main technical point. This is a fair evaluation target for a code review agent.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 44
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-18605@a356458",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/tensor/indexed.py",
+          "keep": true,
+          "line": 666,
+          "llm_score": 0.85,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical improvement with clear location. The comment identifies a concrete optimization: 'range is S.Infinity' returns a regular bool, so fuzzy_not is unnecessary for that check. The suggested alternative is more efficient and semantically clearer. File and line are mappable to the diff hunk. This is a fair evaluation target for both BLEU (specific technical phrasing) and location accuracy.",
+          "score": 0.85,
+          "structurally_eligible": true,
+          "text_tokens": 26
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-18630@9ca7e3a",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/functions/special/hyper.py",
+          "keep": false,
+          "line": 246,
+          "llm_score": 0.3,
+          "reason": "heuristic: short text: 2 tokens | llm: This comment suggests a purely stylistic change (removing spaces around division operator and renaming 'x' to 'arg'). The suggestion is not technically grounded in a bug or functional issue - both versions are semantically equivalent. The variable name 'x' matches the parameter name in the function signature, making it appropriate. This is too subjective and stylistic to serve as a fair evaluation target for proxy metrics.",
+          "score": 0.3,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sympy__sympy-19254@8adfdbe",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/polys/factortools.py",
+          "keep": true,
+          "line": 140,
+          "llm_score": 0.85,
+          "reason": "heuristic: short text: 5 tokens | llm: Actionable technical issue: identifies that `binomial` is not imported/defined, causing an ImportError. The comment is grounded in the diff (line 140 uses `binomial` without importing it), has clear location information (file and line), and points to a concrete bug that must be fixed. The conversational follow-up provides context but the core issue is verifiable and suitable for proxy evaluation.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-19913@d466e06",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/printing/tests/test_pycode.py",
+          "keep": true,
+          "line": 79,
+          "llm_score": 1.0,
+          "reason": "heuristic: short text: 2 tokens | llm: Actionable technical issue: the test assertion expects 'mpmath.lgamma(x)' but the comment suggests it should be 'mpmath.loggamma(x)'. This is verifiable against mpmath's actual API. The file and line location (sympy/printing/tests/test_pycode.py:79) are precise and map directly to the added line in the diff. This is a concrete, technically grounded suggestion suitable for proxy evaluation.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-22369@6eb7e6a",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/geometry/util.py",
+          "keep": false,
+          "line": 30,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This comment is conversational and advisory ('I recommend against') rather than identifying a concrete bug or technical issue. It raises a hypothetical concern about an edge case ('2*y + 1') but does not demonstrate that the current implementation actually fails on this case or explain the technical consequence. The comment is too subjective and lacks actionable technical grounding to serve as a fair gold-label evaluation target for BLEU or location-based proxy metrics.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sympy__sympy-22426@05cec82",
+      "case_reasons": [
+        "diff too large: 12256 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "bin/coverage_doctest.py",
+          "keep": false,
+          "line": 444,
+          "reason": "case rejected: diff too large: 12256 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 9
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sympy__sympy-24666@7d194c7",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/functions/elementary/tests/test_piecewise.py",
+          "keep": true,
+          "line": 1361,
+          "llm_score": 0.75,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable technical feedback grounded in the diff. The comment identifies two concrete issues: (1) unnecessary use of SymPy's Tuple instead of Python tuple, and (2) use of float 0.5 instead of S.Half, which is inconsistent with SymPy conventions used elsewhere in the test. Both issues have clear location (line 1361, the variable v definition) and are verifiable improvements for code quality and consistency.",
+          "score": 0.75,
+          "structurally_eligible": true,
+          "text_tokens": 21
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "sympy__sympy-26515@2c01ca9",
+      "case_reasons": [
+        "diff too large: 46164 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/polys/sqfreetools.py",
+          "keep": false,
+          "line": 285,
+          "reason": "case rejected: diff too large: 46164 chars | short text: 3 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 3
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "sympy__sympy-27352@b3187d6",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sympy/polys/matrices/domainmatrix.py",
+          "keep": true,
+          "line": 3270,
+          "llm_score": 1.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: Actionable and technically grounded. The comment correctly identifies redundant conditional logic where both branches execute identical code. The file and line location (domainmatrix.py:3270) maps directly to the conditional block in the diff. This is a concrete code quality issue suitable for proxy evaluation.",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "tobymao__sqlglot-2096@1794bf3",
+      "case_reasons": [
+        "diff too large: 23019 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sqlglot/expressions.py",
+          "keep": false,
+          "line": 3571,
+          "reason": "case rejected: diff too large: 23019 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 17
+        },
+        {
+          "comment_index": 1,
+          "file": "sqlglot/expressions.py",
+          "keep": false,
+          "line": 3567,
+          "reason": "case rejected: diff too large: 23019 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 14
+        }
+      ],
+      "keep": false,
+      "num_comments": 2,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "tobymao__sqlglot-5284@3f57fcd",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "sqlglot/dialects/databricks.py",
+          "keep": true,
+          "line": 91,
+          "llm_score": 0.85,
+          "reason": "heuristic: short text: 2 tokens | llm: Actionable refactoring suggestion with clear technical merit. The comment correctly identifies that the lambda wrapper is unnecessary since groupconcat_sql already has the correct signature (self, e). The suggestion is grounded in the diff, has precise file/line location, and the author's 'right' response confirms it's valid. This is a fair evaluation target for both BLEU (specific code suggestion) and location accuracy.",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        }
+      ],
+      "keep": true,
+      "num_comments": 1,
+      "num_kept_comments": 1
+    },
+    {
+      "case_id": "voxel51__fiftyone-4236@2af48de",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "fiftyone/__init__.py",
+          "keep": false,
+          "line": 32,
+          "llm_score": 0.0,
+          "reason": "heuristic: passes structural proxy-eval checks | llm: This is a conversational thread discussing implementation approaches and troubleshooting, not a concrete review comment identifying a specific issue. It contains back-and-forth dialogue about why `_FIFTYONE_FORCE_DB_CONNECT_ON_IMPORT` is needed and explores alternative solutions. While technically grounded, it's not actionable as a single review targetit's a discussion that led to a solution rather than a discrete issue to fix. Not suitable for BLEU-based proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": true,
+          "text_tokens": 24
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "xorbitsai__inference-1168@f3ada96",
+      "case_reasons": [
+        "diff too large: 15387 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "xinference/client/restful/restful_client.py",
+          "keep": false,
+          "line": 659,
+          "reason": "case rejected: diff too large: 15387 chars | short text: 2 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 2
+        },
+        {
+          "comment_index": 1,
+          "file": "xinference/api/oauth2/auth_service.py",
+          "keep": false,
+          "line": 91,
+          "reason": "case rejected: diff too large: 15387 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 11
+        },
+        {
+          "comment_index": 2,
+          "file": "xinference/api/oauth2/auth_service.py",
+          "keep": false,
+          "line": 61,
+          "reason": "case rejected: diff too large: 15387 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 25
+        },
+        {
+          "comment_index": 3,
+          "file": "xinference/api/oauth2/auth_service.py",
+          "keep": false,
+          "line": 57,
+          "reason": "case rejected: diff too large: 15387 chars | short text: 6 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 6
+        },
+        {
+          "comment_index": 4,
+          "file": "xinference/deploy/cmdline.py",
+          "keep": false,
+          "line": 398,
+          "reason": "case rejected: diff too large: 15387 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 10
+        }
+      ],
+      "keep": false,
+      "num_comments": 5,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "xorbitsai__inference-2079@5ae18b2",
+      "case_reasons": [
+        "diff too large: 68373 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "xinference/model/llm/vllm/core.py",
+          "keep": false,
+          "line": 32,
+          "reason": "case rejected: diff too large: 68373 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 16
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "zulip__zulip-22583@37ae377",
+      "case_reasons": [],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "static/styles/app_components.css",
+          "keep": false,
+          "line": 566,
+          "llm_score": 0.0,
+          "reason": "heuristic: comment file is not in the changed diff files; line is not within the changed hunk tolerance | llm: The comment references file 'static/styles/app_components.css' and line 566, but the provided diff only contains changes to 'static/js/unread.js'. The comment's location cannot be mapped to the changed files in this diff, making it unsuitable for location-based proxy evaluation.",
+          "score": 0.0,
+          "structurally_eligible": false,
+          "text_tokens": 23
+        }
+      ],
+      "keep": false,
+      "num_comments": 1,
+      "num_kept_comments": 0
+    },
+    {
+      "case_id": "zulip__zulip-25349@67de2a4",
+      "case_reasons": [
+        "diff too large: 21275 chars"
+      ],
+      "comments": [
+        {
+          "comment_index": 0,
+          "file": "web/src/scheduled_messages.js",
+          "keep": false,
+          "line": 56,
+          "reason": "case rejected: diff too large: 21275 chars | line is not within the changed hunk tolerance",
+          "score": 0.7,
+          "structurally_eligible": false,
+          "text_tokens": 39
+        },
+        {
+          "comment_index": 1,
+          "file": "web/src/scheduled_messages.js",
+          "keep": false,
+          "line": 108,
+          "reason": "case rejected: diff too large: 21275 chars | short text: 5 tokens",
+          "score": 0.65,
+          "structurally_eligible": true,
+          "text_tokens": 5
+        },
+        {
+          "comment_index": 2,
+          "file": "web/src/scheduled_messages_overlay_ui.js",
+          "keep": false,
+          "line": 74,
+          "reason": "case rejected: diff too large: 21275 chars | passes structural proxy-eval checks",
+          "score": 1.0,
+          "structurally_eligible": true,
+          "text_tokens": 22
+        }
+      ],
+      "keep": false,
+      "num_comments": 3,
+      "num_kept_comments": 0
+    }
+  ],
+  "input_comments": 234,
+  "judge_mode": "hybrid",
+  "kept_cases": 55,
+  "kept_comments": 58,
+  "line_tolerance": 5,
+  "max_diff_chars": 6000,
+  "min_score": 0.75,
+  "min_text_tokens": 8,
+  "number_of_cases": 184,
+  "output_path": "benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl",
+  "require_line_in_diff": true,
+  "source_path": "benchmark/ccrab_dataset/results_pipeline_funnel/stage4_agent_resolved.jsonl"
+}
+

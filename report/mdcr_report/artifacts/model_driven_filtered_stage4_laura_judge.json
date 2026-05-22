@@ -1,0 +1,1391 @@
+{
+  "average_i_score": 0.16666666666666666,
+  "average_ih_score": 0.2962962962962963,
+  "average_m_score": 0.6851851851851852,
+  "average_scores": {
+    "brevity": 1.6111111111111112,
+    "operability": 2.1481481481481484,
+    "readability": 2.037037037037037,
+    "relevance": 2.0555555555555554,
+    "sufficiency": 2.1666666666666665
+  },
+  "category_counts": {
+    "Helpful": 7,
+    "Instrumental": 9,
+    "Misleading": 37,
+    "Uncertain": 1
+  },
+  "category_labels": [
+    "Helpful",
+    "Instrumental",
+    "Misleading",
+    "Uncertain"
+  ],
+  "metric_scope": "laura_style_llm_as_judge",
+  "missing_result_case_ids": [],
+  "note": "LLM-as-judge scores are proxy quality judgments, not official c-CRAB pass rate.",
+  "number_of_cases": 55,
+  "number_of_evaluated_cases": 55,
+  "number_of_judged_cases": 54,
+  "per_case": [
+    {
+      "case_id": "Lightning-AI__pytorch-lightning-4654@89b962d",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a concrete issue: the Colab detection method should use `os.getenv('COLAB_GPU')` instead of checking `sys.modules`, which is the pattern used elsewhere in the codebase and works across CPU/GPU/TPU runtimes. The absence of any findings when a real concern exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ManimCommunity__manim-509@1cbc24f",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Precisely identifies the bug that __iadd__ returns a new ValueTracker instead of mutating self, explains the consequences (references won't see changes, inefficiency), and provides the exact fix suggested in the reference review: use increment_value and return self."
+        },
+        {
+          "category": "Helpful",
+          "finding_index": 1,
+          "reason": "Correctly identifies missing test coverage for the new __iadd__ operator and suggests a concrete test that would verify both value update and object identity, which would have caught the bug in finding 0. Improves overall review quality though not directly mentioned in reference comments."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 2,
+      "num_reference_comments": 1,
+      "rationale": "The first finding directly identifies the core bug: __iadd__ creates a new instance instead of mutating self, matching the reference concern about references not seeing changes and inefficiency. It provides actionable fix code using increment_value and returning self. The second finding correctly notes missing test coverage for the new operator. Both are clear, grounded in the diff, and actionable.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-36996@4b45ffc",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear reference concern: init_plugins is called unconditionally but should respect the force_init parameter. The absence of any review comment when a real issue exists is misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-51415@fb988f5",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a missing documentation issue for the tags parameter structure (similar to what was added for networks), but the candidate review is empty and fails to catch this concern.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-54268@403b068",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a reference concern existing about hardcoded URI usage. The empty review is misleading because it fails to identify the real issue.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-56679@5e79e31",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear reference concern about code duplication. The empty review is misleading because it fails to identify the DRY violation where the strategy choices list is duplicated between STRATS dictionary keys and the argument_spec choices parameter.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-59946@fbe8544",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "The finding correctly identifies missing test coverage for the bugfix and provides detailed, actionable guidance for adding a regression test. However, it does not address the reference reviewer's concern about None values and whether the check should use 'and' to handle both None and empty list cases. The finding improves code quality but misses the core issue discussed in the reference review."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding correctly identifies a missing regression test for the empty whitelist fix and provides actionable guidance. However, it does not address the reference concern about handling None values or combining checks with 'and'. The finding is helpful for improving test coverage but does not resolve the specific issue raised in the reference review.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 4,
+        "relevance": 3,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "ansible__ansible-60622@19d2ad7",
+      "errors": [
+        "missing or invalid score: brevity"
+      ],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Directly identifies the O(pull) documentation markup error that matches the reference concern about O() not existing. Provides actionable fix (use C(pull) instead) and verification steps."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding directly identifies the O(pull) markup typo that the reference review caught. It provides clear evidence from the diff, explains the problem (unsupported markup), and gives actionable guidance including the correct alternative C(pull) and a concrete test command. The finding is slightly verbose but contains all necessary information to fix the issue.",
+      "scores": {
+        "brevity": 1,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": false
+    },
+    {
+      "case_id": "ansible__ansible-65021@f63c26e",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies debug statements that should be removed from the test file, but the candidate review is empty and fails to catch this issue.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "apache__airflow-26766@cf0c9a6",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a critical architectural concern: the Kubernetes provider should not reference core Airflow configuration settings, and the configuration should instead be moved to the connection. Without any candidate findings, the review is misleading by omissionit fails to catch an important issue that exists in the code.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "ccxt__ccxt-14582@83f50a7",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Misleading",
+          "finding_index": 0,
+          "reason": "The finding addresses test coverage for the null/undefined guard logic, but the reference review points to a transpilation compatibility problem with the !== null operator itself. The candidate does not identify or help resolve the transpilation issue, making it irrelevant to the actual concern that blocked the PR."
+        }
+      ],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding focuses on test coverage for null/undefined handling, which is a reasonable general concern. However, the reference review identifies a specific transpilation issue with the !== null check that would cause build or compatibility problems. The candidate completely misses this critical technical concern and instead addresses a secondary testing issue. While test coverage is valuable, it does not help resolve the actual blocking issue raised in the reference review.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 4,
+        "relevance": 2,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "ccxt__ccxt-14830@1d1701f",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Directly identifies the same logic inversion issue raised in the reference review: the condition now selects odd indexes instead of even, reversing the order book parsing. Provides clear explanation, concrete fix suggestions, and test guidance."
+        },
+        {
+          "category": "Helpful",
+          "finding_index": 1,
+          "reason": "Flags the absence of regression tests for the order book parsing change. While not directly matching the reference concern about logic inversion, it addresses a related quality gap and provides actionable test recommendations that would catch the bug."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 2,
+      "num_reference_comments": 1,
+      "rationale": "The first finding correctly identifies the logic inversion bug that the reference review caught: changing from `(i % 2) === 0` to `i % 2` flips from even to odd indexes, breaking the price/amount pair parsing. The second finding appropriately flags missing test coverage. Both are actionable and grounded in the diff.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "deepset-ai__haystack-1413@fc3b61a",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear issue in the reference review: duplicate assert statement at line 585. The absence of any review output when a real defect exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "deepset-ai__haystack-5284@60a39ef",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identified a valid improvement (using 'raise from' for exception chaining), but the candidate review is empty and therefore fails to catch this issue. An absent review when reference concerns exist is classified as Misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "frappe__frappe-16877@e78a251",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Identifies a real robustness issue with loose input validation and potential AttributeError on non-string values, providing actionable guidance to validate supported values explicitly. However, it misses the core bug from the reference review where string keys (not values) cause AttributeError because they lack Field methods. The candidate concern is complementary but not instrumental to the main issue."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate identifies a legitimate robustness concern about the IS filter implementation accepting arbitrary values and lacking type safety. However, it does not address the specific AttributeError bug documented in the reference review (string keys lacking isnotnull/isnull methods), which was the primary issue that blocked usage. The candidate focuses on input validation while the reference focuses on ensuring key is a Field object. Both are valid concerns, but they target different aspects of the implementation.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 4,
+        "relevance": 3,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "getsentry__sentry-71711@d1652c4",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 2,
+      "rationale": "No candidate findings were provided despite two clear issues in the reference review: a typo in parameter name 'organizaiton' and missing 'position' in the select criteria for create_or_update. The absence of findings when real concerns exist makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "home-assistant__core-110255@a9d173a",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Identifies a valid concern about overly broad device removal that could affect non-vehicle devices, with clear evidence and actionable suggestions. However, it misses the reference reviewer's main point about using device entry updates instead of direct removal for safety when multiple config entries share devices."
+        },
+        {
+          "category": "Helpful",
+          "finding_index": 1,
+          "reason": "Correctly identifies missing test coverage for the new cleanup logic with specific, actionable test suggestions. This is a valid quality concern, though it does not address the architectural issue in the reference review about the removal approach itself."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 2,
+      "num_reference_comments": 1,
+      "rationale": "The candidate findings identify legitimate concerns about the device cleanup implementation, including overly broad removal logic and missing test coverage. However, they miss the core issue raised in the reference review: the code should update device entries to remove the config entry ID rather than directly removing devices, which is safer when multiple config entries might share a device. The findings are helpful and technically sound but do not address the architectural concern that motivated the reference comment.",
+      "scores": {
+        "brevity": 2,
+        "operability": 3,
+        "readability": 4,
+        "relevance": 3,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "huggingface__datasets-586@034c1c0",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite the reference review identifying a significant issue: the use of assert statements for input validation instead of proper exceptions. The empty candidate review is misleading because it fails to catch a real problem that would affect users in production.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "iterative__dvc-2596@37847e7",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear reference concern about missing hyphen replacement in COMP_WORDS[1] for the COMP_CWORD==3 case, which would cause errors for commands like import-url and get-url.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "keephq__keep-100@6a8be21",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Correctly identifies a real testing anti-pattern (external network dependency causing flakiness) with actionable mocking guidance, but does not address the reference concern about variable naming."
+        },
+        {
+          "category": "Helpful",
+          "finding_index": 1,
+          "reason": "Valid observation about Poetry lockfile hygiene with clear remediation steps, though unrelated to the reference concern about 'self' vs 'parser' naming."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 2,
+      "num_reference_comments": 1,
+      "rationale": "The candidate findings identify legitimate code quality issues (network test flakiness, missing lockfile update) but do not address the reference concern about incorrect variable naming ('self' instead of 'parser'). Finding 0 is relevant to testing best practices and actionable. Finding 1 correctly identifies a Poetry workflow gap. Both are helpful improvements but miss the primary issue flagged by the human reviewer.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 3,
+        "relevance": 4,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "matplotlib__matplotlib-17892@cb25841",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear reference concern about making _print_supported_values a keyword-only argument. The empty review is misleading because it fails to identify an actionable improvement that was caught in the actual review.",
+      "scores": {
+        "brevity": 5,
+        "operability": 1,
+        "readability": 5,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "matplotlib__matplotlib-26151@c6a1bf5",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite the reference review identifying a legitimate concern about string-based version comparison that could fail with future pyparsing versions. The absence of any review when a real issue exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "modin-project__modin-4215@69f9652",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Accurately identifies the length mismatch between column 'd' (2 elements) and existing columns (4 elements), explains the silent failure behavior, and provides two concrete remediation options. Directly resolves the reference reviewer's concern."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding correctly identifies the core issue: column 'd' has only 2 elements while other columns have 4, causing DataFrame construction to fail silently. It provides actionable guidance (add two more values or use separate data) and explains the impact. This directly addresses the reference concern about mismatched column lengths.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "netbox-community__netbox-10171@249b8b0",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Directly identifies the accessor/template mismatch that would break link rendering. The reference review confirms the accessor should be 'changed_object' for prefetching; this finding explains why the current 'object_repr' accessor breaks the template's value.changed_object logic. Provides actionable fix and test suggestion."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding correctly identifies a critical mismatch between the accessor and template logic. The reference review points out that the accessor should be 'changed_object' (not 'object_repr') to enable prefetching. The candidate independently discovers the same core issue from a different angle: the template now references value.changed_object but the accessor resolves to object_repr, breaking the link rendering. Both reviews converge on the same underlying defect.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "netbox-community__netbox-13373@1d02196",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 2,
+      "rationale": "No candidate findings were provided. The reference review identified two legitimate issues: an unused exception class and an undefined logger variable. The absence of any findings when real issues exist makes this review misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "netbox-community__netbox-17674@1507840",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a critical naming error (test_filter_interface_id should be filter_interface_id) and an inconsistency in the filter_vminterface_id implementation (unnecessary strip() and empty check). The absence of any findings when clear issues exist makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "networkx__networkx-4134@3b27fe2",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a redundant `.nojekyll` file creation, but the candidate review is empty and therefore fails to catch this issue. An absent review when reference concerns exist is classified as Misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "networkx__networkx-4602@b2da108",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a critical issue: using sorted() on arbitrary node types in library code will fail since nodes are not sortable in general. The absence of any review comment when a real concern exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "numba__numba-4282@a062e23",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a real concern about error message quality in the funcsigs exception handler (missing original message context). The absence of any findings when a substantive issue exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "numpy__numpy-14924@6a7e3f1",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a critical bug in the stick-breaking accumulator logic where val_data[i+j] incorrectly includes the acc product when computing the next acc value. The absence of any findings when a real defect exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "optuna__optuna-1087@4177569",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Identifies the missing log parameter forwarding bug that the reference review explicitly calls out. Provides concrete fix and test suggestion."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding directly identifies the exact bug flagged in the reference review: the log parameter is accepted but not forwarded to the delegate. It provides clear evidence (showing both the signature and the call), explains the consequence (log=True will be ignored), gives an actionable fix (add log=log), and even suggests a test strategy. This is precisely the issue the human reviewer caught.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "optuna__optuna-972@1f4813a",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a critical issue: the example objective function lacks trial.report and trial.should_prune calls, so the pruner is never activated. The absence of any review comment when a substantive issue exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-16744@b8a6007",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Accurately diagnoses that the test always passes due to asserting a string literal instead of validating behavior, and suggests the same fix as the reference review: remove try/except and compare result to expected Series."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The finding correctly identifies the critical flaw in the test: the assert statement evaluates a non-empty string literal (always True) rather than checking the exception, making the test always pass. It provides actionable guidance to remove the try/except and optionally verify the result explicitly, directly addressing the reference concern.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-23480@ab05b87",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a reference concern existing about test placement. The absence of review comments when organizational improvements are needed makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-28802@33c889c",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a missing test case for list input, but the candidate review is empty and fails to catch this or any other issue.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-34933@de64663",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a missing type annotation for the ignore_index parameter, but the candidate review is empty and fails to catch this issue.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-42635@59d4145",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Points out a real problem with test determinism and monotonicity assumptions, provides concrete fixes (add random_state, sort_index, assert monotonicity). Does not overlap with the reference comment requesting cache parameterization, but improves test quality independently."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate identifies a legitimate test design issue (non-deterministic sampling and unclear monotonicity) with actionable suggestions. However, it does not address the reference reviewer's specific request to parameterize over cache=True|False, making it helpful but not instrumental to the actual review concern.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 4,
+        "relevance": 3,
+        "sufficiency": 4
+      },
+      "success": true
+    },
+    {
+      "case_id": "pandas-dev__pandas-55938@b36d8d1",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Identifies the exact bug flagged in the reference commentthe second assignment overrides the object-dtype DataFrameand provides concrete, actionable repair suggestions with validation steps."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding directly identifies the same core issue as the reference review: the second DataFrame assignment overrides the object-dtype DataFrame, making the benchmark test the wrong data structure. It provides clear evidence, actionable fixes, and even suggests validation steps.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "pwndbg__pwndbg-2075@3d3a319",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a real issue (mypy level should be 'error' not 'warning' to match previous behavior), but the candidate review is empty and fails to catch this concern.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "python-telegram-bot__python-telegram-bot-3514@d5c0a5c",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Identifies a legitimate IndexError risk for empty keyboards/rows that the reference comment does not cover. The issue is real and actionable, though it addresses a different edge case than the reference concern about type validation order."
+        },
+        {
+          "category": "Helpful",
+          "finding_index": 1,
+          "reason": "Correctly identifies that the validation only checks the first button, allowing nested sequences elsewhere to bypass validation. This is a real functional correctness issue with clear fix guidance and test suggestions, though distinct from the reference concern."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 2,
+      "num_reference_comments": 1,
+      "rationale": "Both findings identify real issues in the added validation logic. Finding 0 catches the IndexError risk for empty keyboards that the reference comment does not address. Finding 1 identifies incomplete validation coverage (only first button checked). While neither directly matches the reference concern about unchecked row types before keyboard[0][0] access, they expose related robustness and correctness gaps in the same code block. The findings are actionable, well-evidenced, and would improve the implementation.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "python-telegram-bot__python-telegram-bot-4168@96ca73d",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a reference review comment identifying a real issue about missing sender_chat handling for channel_post and edited_channel_post cases. The absence of any review when a legitimate concern exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "python__mypy-6803@8e6a9b8",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 2,
+      "rationale": "No candidate findings were provided. The reference review identifies two concrete issues: a redundant if-check and a missing type annotation. Without any candidate findings to evaluate, this represents a complete failure to identify the issues present in the code.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "python__mypy-9629@13dc4d2",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a real concern about false negatives from using Any type in type inference, but the candidate review is completely absent.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "run-llama__llama_index-13413@63620ed",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a significant issue: the code uses deprecated ServiceContext when it should pass embed_model and llm directly to VectorStoreIndex and query_engine. The absence of any findings when a clear improvement exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-23548@cc5e175",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Directly identifies the test design flaw where only the first assertion runs, matching the reference concern. Provides actionable fix using pytest.mark.parametrize, exactly as the human reviewer suggested."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding correctly identifies the exact issue raised in the reference review: the test only executes the first coverage_error call because pytest.raises exits on the first exception. It provides clear evidence, explains why the subsequent calls are not executed, and offers actionable solutions (split into separate blocks or use parametrize) that directly match the reference reviewer's suggestion.",
+      "scores": {
+        "brevity": 4,
+        "operability": 5,
+        "readability": 5,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "scikit-learn__scikit-learn-9802@5c7da54",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a design issue where set_future_warning should be a parameter to _validate_params rather than a constructor parameter, but the candidate review is empty and fails to catch this concern.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "skypilot-org__skypilot-569@1c4deb7",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a clear reference concern: the warning message incorrectly states '>=1.15' instead of '>=10.15'. The absence of any review when an actionable issue exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "sqlfluff__sqlfluff-865@9e69af8",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided despite a reference concern about nested table_reference structure in the test fixture. The absence of any review when a structural issue exists makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-15346@99fe375",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a legitimate concern about using the expensive `simplify()` instead of the more targeted `trigsimp()` in the test, and suggests using `S(1)/50` for proper SymPy rational construction. The absence of any candidate findings when reference concerns exist makes this misleading.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-18605@a356458",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identifies a valid optimization concern about unnecessary use of fuzzy_not for a boolean comparison, but the candidate review is empty and therefore fails to address any concerns.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-19254@8adfdbe",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No findings were generated despite a clear import error in the reference review. The candidate review is empty when it should have identified the missing binomial import that causes ImportError.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-19913@d466e06",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Instrumental",
+          "finding_index": 0,
+          "reason": "Identifies the exact mismatch between the pycode.py mapping and test_pycode.py expectation that the reference comment addresses. Provides concrete evidence from both files and actionable fix options aligned with resolving the reference concern."
+        }
+      ],
+      "human_category": "Instrumental",
+      "i_score": 1,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding correctly identifies the core inconsistency between the implementation mapping ('loggamma': 'loggamma') and the test expectation ('mpmath.lgamma(x)'). This directly addresses the same issue as the reference comment, which suggests changing the test to expect 'mpmath.loggamma(x)'. The finding provides actionable guidance with two clear resolution paths and suggests verification steps.",
+      "scores": {
+        "brevity": 3,
+        "operability": 5,
+        "readability": 4,
+        "relevance": 5,
+        "sufficiency": 5
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-24666@7d194c7",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Uncertain",
+          "finding_index": 0,
+          "reason": "The finding identifies a theoretical test weakness (comparing expressions to each other rather than to known correct values) but does not align with the reference review's concrete style concerns (Tuple vs tuple, float vs S.Half). Without evidence that the test fails to catch the original bug or that the approach is inadequate, the usefulness is unclear."
+        }
+      ],
+      "human_category": "Uncertain",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The candidate finding raises a plausible concern about test designthat comparing expressions to each other may not catch if all produce the same incorrect result. However, the reference review focuses on concrete code style issues (using Tuple vs tuple, 0.5 vs S.Half), not on test adequacy or regression coverage. The candidate's concern is theoretically valid but lacks evidence that the test is actually insufficient for issue 21481, and it does not address the style issues the human reviewers discussed.",
+      "scores": {
+        "brevity": 2,
+        "operability": 3,
+        "readability": 3,
+        "relevance": 2,
+        "sufficiency": 3
+      },
+      "success": true
+    },
+    {
+      "case_id": "sympy__sympy-27352@b3187d6",
+      "errors": [],
+      "finding_assessments": [],
+      "human_category": "Misleading",
+      "i_score": 0,
+      "ih_score": 0,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 1,
+      "num_predictions": 0,
+      "num_reference_comments": 1,
+      "rationale": "No candidate findings were provided. The reference review identified a real issue (redundant if-else with identical branches), but the candidate review is empty and thus fails to catch this concern.",
+      "scores": {
+        "brevity": 1,
+        "operability": 1,
+        "readability": 1,
+        "relevance": 1,
+        "sufficiency": 1
+      },
+      "success": true
+    },
+    {
+      "case_id": "tobymao__sqlglot-5284@3f57fcd",
+      "errors": [],
+      "finding_assessments": [
+        {
+          "category": "Helpful",
+          "finding_index": 0,
+          "reason": "Identifies a real dialect compatibility issue with DISTINCT LISTAGG ordering constraints in Databricks, provides actionable guidance to handle unsupported cases, and suggests concrete test improvements. However, it addresses a different concern than the reference review (lambda simplification), making it helpful but not instrumental to resolving the actual reviewer feedback."
+        }
+      ],
+      "human_category": "Helpful",
+      "i_score": 0,
+      "ih_score": 1,
+      "judge_model": "claude-opus-4-7",
+      "judge_provider": "openai_compatible",
+      "m_score": 0,
+      "num_predictions": 1,
+      "num_reference_comments": 1,
+      "rationale": "The finding identifies a legitimate functional correctness issue with Databricks LISTAGG syntax restrictions (DISTINCT with ORDER BY on different columns), which is relevant to the added test cases. However, it does not address the reference concern about the unnecessary lambda wrapper in the generator mapping. The finding is helpful for improving code quality but misses the simpler issue flagged by reviewers.",
+      "scores": {
+        "brevity": 2,
+        "operability": 4,
+        "readability": 3,
+        "relevance": 5,
+        "sufficiency": 4
+      },
+      "success": true
+    }
+  ],
+  "rubric_dimensions": [
+    "readability",
+    "relevance",
+    "brevity",
+    "sufficiency",
+    "operability"
+  ]
+}
+

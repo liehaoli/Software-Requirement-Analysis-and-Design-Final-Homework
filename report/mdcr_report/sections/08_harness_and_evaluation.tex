@@ -1,0 +1,130 @@
+﻿\section{Harness and Evaluation Design}
+\label{sec:harness}
+
+\subsection{Harness Responsibilities}
+
+The harness turns the agent into an experimental tool. It loads JSONL cases, runs model-driven or pure-LLM mode, chooses a model profile, saves artifacts, continues after per-case failures, and writes a manifest. Its output directory is deliberately richer than a single result file. The \texttt{manifest.json} records the run identity, model profile, generation settings, input and output formats, prompt files, skill files, and artifact directories. The \codepath{rendered_prompts/} directory stores the exact prompts sent to the model after empty-field omission and reference-leakage filtering. The \codepath{raw_outputs/} and \codepath{parsed_outputs/} directories separate what the model produced from what the parser could recover. The \codepath{validation_results/}, \codepath{self_check_results/}, and \codepath{traceability_results/} directories record the internal quality gates and model-transformation links. The \codepath{ccrab_tool_results/} directory contains the final benchmark-compatible \texttt{result.json} files. Finally, \texttt{errors.jsonl} records per-case failures without terminating the whole batch.
+
+Figure~\ref{fig:evaluation-design} shows the evaluation flow. The same filtered input set and output adapter are used for both modes, so the comparison focuses on the internal review method rather than on different data handling.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/evaluation_design.pdf}
+  \caption{Experimental evaluation design for model-driven and pure-LLM modes.}
+  \Description{An evaluation-flow diagram showing Stage 4 c-CRAB input, hybrid quality filtering, model-driven and pure-LLM runs, common c-CRAB output, and proxy metrics.}
+  \label{fig:evaluation-design}
+\end{figure}
+
+The harness is also responsible for failure isolation. A single malformed case or failed API call should not stop the entire batch. Instead, the harness writes an entry to \texttt{errors.jsonl} and continues. This behavior is important in real benchmark runs because repository-level cases vary widely in size and structure. The harness therefore turns a fragile sequence of manual calls into a repeatable experiment.
+
+This harness design is necessary because LLM-based experiments have more hidden degrees of freedom than conventional deterministic programs. A result can change because of a different model name, model provider, prompt template, temperature, token limit, retry budget, or even a small parsing rule. Without an artifact trail, it is difficult to tell whether a result is a methodological finding or a logging accident. The harness therefore plays the same role as an experimental protocol in empirical software engineering: it defines how cases are selected, how runs are configured, how failures are recorded, and how outputs are made available for later inspection.
+
+\subsection{Evaluation Scope}
+
+The official \ccrab{} evaluation is test-based and more meaningful than text overlap. It converts human review comments into executable tests, asks a downstream coding agent to act on tool findings, and reports whether the resulting patch passes those tests~\cite{ccrab2026}. That pass rate is the strongest available signal because it measures downstream utility, i.e., whether a review comment helps produce behaviorally correct code. The course experiment uses a lighter evaluation path because rebuilding historical Docker environments and running downstream agent resolution would shift the project away from the review-agent architecture.
+
+The lightweight evaluator answers weaker but still informative questions: does the finding overlap with human review text, is it placed near the reference location, and does an LLM judge consider it readable, relevant, sufficient, and actionable? These proxy metrics are appropriate for rapid iteration and for comparing two agent architectures under the same input and output boundaries.
+
+This scope matches the purpose of the report. The course requirement asks for a comparison between an intelligent model-driven method and a pure LLM tool method. The lightweight evaluation keeps that comparison focused on the agent design while still using \ccrab{}-style data and compatible outputs.
+
+\subsection{Evaluation Metrics Overview}
+
+Table~\ref{tab:metric-overview} summarizes the metrics used in the experiment. The table appears before the experimental results because the same numeric value can be misleading without its measurement target. BLEU measures lexical similarity, i.e., whether generated text reuses the same n-grams as reference text. Location metrics measure anchoring quality, i.e., whether a generated finding points to the file and line region where a human reviewer commented. LLM-as-judge measures rubric-based perceived usefulness, i.e., whether a strong evaluator model rates a finding as readable, relevant, sufficient, and actionable.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Proxy evaluation metrics used in this report.}
+  \label{tab:metric-overview}
+  \begin{tabular}{p{0.20\linewidth}p{0.31\linewidth}p{0.35\linewidth}}
+    \toprule
+    Metric & What it measures & Why it is included \\
+    \midrule
+    BLEU & N-gram overlap between generated finding descriptions and human reference comments. & It is a standard, easy-to-reproduce text-generation metric, but only meaningful here as a weak lexical signal. \\
+    Location precision & Fraction of exported findings whose file and line match at least one reference comment within tolerance. & Code review comments must be attached to useful locations; this metric measures whether generated comments are well anchored. \\
+    Reference-location recall & Fraction of reference comments whose file and line are matched by at least one exported finding. & A conservative agent may have high precision but miss many human-flagged locations; recall makes that coverage visible. \\
+    LLM-as-judge & Rubric-based quality judgment by a separate model after generation. & It captures readability, relevance, sufficiency, and operability that BLEU and line matching cannot measure. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The metrics are intentionally complementary. BLEU can reward wording similarity even when a comment is poorly located. Location precision can reward a good anchor even when the generated explanation is vague. LLM-as-judge can recognize semantic usefulness, but it may introduce evaluator bias. Reporting all three reduces the risk of drawing a conclusion from a single incomplete measurement.
+
+\subsection{Quality-Filtered Proxy Dataset}
+
+The lightweight evaluator assumes that reference comments are suitable for text and location comparison. The project therefore adds a separate \ccrab{} quality-filtering command before running the main experiment. The filter first applies structural checks: a comment must have review text, a path, a usable line number, and a location near a changed hunk. It also bounds diff length to keep real-model calls affordable and comparable. In hybrid mode, an LLM judge then scores whether the comment is specific, code-grounded, actionable, and appropriate for lightweight BLEU and location evaluation.
+
+For the final experiment, the source file is \codepath{results_pipeline_funnel/stage4_agent_resolved.jsonl}. This stage is closer to the official \ccrab{} evaluation target than the preprocessed file because the comments have passed later funnel stages. Table~\ref{tab:quality-filter-stages} reports the cumulative filtering process. The hybrid quality filter reduces 184 Stage 4 cases with 234 reference comments to 55 cases with 58 reference comments. The judge is used only to construct the proxy evaluation set; it is not part of either agent under comparison.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Cumulative construction of the filtered proxy evaluation set.}
+  \label{tab:quality-filter-stages}
+  \begin{tabular}{p{0.24\linewidth}p{0.44\linewidth}rr}
+    \toprule
+    Stage & Filtering rule & Cases & Comments \\
+    \midrule
+    Raw Stage 4 input & No local filtering; use \codepath{stage4_agent_resolved.jsonl}. & 184 & 234 \\
+    Canonicalizable cases & Normalize to the Canonical Review Case Model and require a diff. & 184 & 234 \\
+    Diff budget & Keep cases with diff length at most 6000 characters. & 81 & 86 \\
+    Structural checks & Require review text, changed file/path, usable line, and line proximity to a changed hunk. & 78 & 83 \\
+    Heuristic quality threshold & Keep comments with heuristic score at least 0.75 after short-text, low-signal, and style-only penalties. & 63 & 66 \\
+    Hybrid LLM judge & Keep structurally eligible comments whose LLM judge decision is positive with score at least 0.75. & 55 & 58 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Filtering is necessary because not every reference comment is equally suitable for BLEU or line-based comparison. Some comments may be too short, conversational, style-oriented, or attached to locations that are difficult to recover from the diff alone. A comment such as ``please fix this'' may be acceptable in a real review thread because the surrounding conversation supplies context, but it is a poor reference for automatic text-overlap evaluation. Similarly, a comment attached to a broad file-level discussion may not have a stable line anchor. The official \ccrab{} funnel is designed for test-based evaluation, not necessarily for lexical metrics. The local filter therefore creates a smaller proxy set whose references are more appropriate for the metrics used in this report.
+
+The table also explains why case counts and comment counts do not move in lockstep. \ccrab{} is case-oriented, but a pull request can contain more than one reference review comment. A case is kept if at least one of its comments survives the filter; comments that fail the filter are removed from the case before proxy evaluation. The final dataset therefore contains 55 cases and 58 comments rather than one comment per case. The denominator differs by metric: location precision is prediction-level, reference-location recall is comment-level, and the harness still runs once per case.
+
+The filter is outside the compared agents. Both modes receive the same filtered cases, and neither sees the reference comments during generation. In other words, filtering constructs the proxy dataset; it is not part of either review workflow.
+
+\subsection{BLEU Metric}
+
+BLEU was originally proposed for automatic machine translation evaluation~\cite{papineni2002bleu}. It computes modified n-gram precision between a candidate and one or more references, with a brevity penalty that discourages extremely short outputs. In this project, BLEU is used at the sentence level: for each predicted finding description, the evaluator computes smoothed BLEU against the reference review comments for the same case and then averages the prediction scores. This makes BLEU a lexical metric, i.e., a measure of surface overlap rather than semantic correctness.
+
+BLEU has appeared in code review generation research because review comments are natural-language outputs. CodeReviewer, for example, evaluates code review activities with automatic text-generation metrics including BLEU~\cite{li2022codereviewer}. However, recent work argues that lexical metrics can underestimate useful generated reviews whose wording differs from the human reference. GradedReviews reports that metrics such as BLEU rely heavily on lexical similarity and can correlate poorly with human assessment, while semantic and LLM-based metrics improve alignment~\cite{jiang2025gradedreviews}. CRScore makes a related point from a reference-free perspective: code review is a one-to-many task, i.e., a diff can have multiple valid review comments, so reference overlap alone is an incomplete measure~\cite{naik2025crscore}.
+
+This report therefore uses BLEU as a comparative lexical signal, not as a correctness metric. A low score may mean that the generated comment uses different wording from the reference; a higher score may reflect shared tokens without actionable insight. Work on commit-message evaluation similarly warns that surface metrics depend strongly on ground-truth quality~\cite{tian2022goodcommit,zeng2025commitllmeval}. For this reason, BLEU is reported only after filtering the \ccrab{} references into a higher-quality proxy set, and it is interpreted together with location metrics and LLM-as-judge scores.
+
+The implementation uses smoothed sentence-level BLEU. Smoothing prevents all scores from collapsing to zero when higher-order n-grams do not overlap. This is useful for short review comments, but it also means BLEU values should be interpreted comparatively rather than absolutely. A low BLEU score is expected in this task because a correct review can use different wording from the human reference.
+
+\subsection{Location Metrics}
+
+Location metrics measure whether predicted findings point to the same file and approximately the same line as reference comments. They are specific to code review because a review comment is not merely text; it is text attached to a code region. Recent pull-request review benchmarks emphasize this anchoring problem. \ccrab{} requires tool findings to be exported with file and line information so that downstream resolution can use them~\cite{ccrab2026}. SWE-PRBench similarly evaluates whether AI reviewers detect human-flagged pull-request issues rather than only generating plausible prose~\cite{sweprbench2026}. In this report, location is treated as a proxy for whether a generated comment is attached to the same review-relevant region as the human comment.
+
+A prediction is considered location-correct if:
+
+\begin{equation}
+\texttt{pred.file} = \texttt{ref.path}
+\end{equation}
+
+and either one line number is unavailable or:
+
+\begin{equation}
+|\texttt{pred.line} - \texttt{ref.line}| \leq \tau
+\end{equation}
+
+where \(\tau\) is the line tolerance, set to 5 by default.
+
+The report uses two related metrics. \textbf{Location precision} is prediction-level, i.e., it asks what fraction of exported findings are placed near at least one human reference comment. \textbf{Reference-location recall} is reference-level, i.e., it asks what fraction of human reference comments are covered by at least one exported finding. The recall denominator deduplicates multiple predictions that point to the same reference comment, which avoids overstating coverage.
+
+These two metrics answer different questions. Location precision asks whether the agent's exported findings are well anchored. Reference-location recall asks how much of the reference review space the agent covers. A conservative agent can have high precision and low recall. A noisy agent can have higher recall but low precision. Reporting both makes this tradeoff visible.
+
+\subsection{LAURA-Style LLM-as-Judge Metric}
+
+BLEU and location metrics are useful but incomplete. BLEU can penalize semantically correct comments with different wording, and location precision does not measure whether a comment is understandable or actionable. The project therefore adds an optional LLM-as-judge command. LLM-as-judge means using a strong language model as an evaluator, i.e., giving it the task input, reference information, candidate output, and a rubric, then asking it to score the candidate. This evaluation style has become common in LLM research. MT-Bench studies the use of GPT-4 as a judge for multi-turn model responses~\cite{zheng2023llmjudge}; G-Eval uses GPT-4 with structured criteria for natural-language generation evaluation and reports stronger alignment with human judgments than several conventional metrics~\cite{liu2023geval}. These works also warn that model judges can have biases, so judge scores should be treated as supplementary evidence.
+
+The rubric in this project is inspired by LAURA~\cite{zhang2025laura}. LAURA evaluates review quality with five 1--5 dimensions: readability, relevance, brevity, sufficiency, and operability. It also groups review usefulness into Instrumental, Helpful, Uncertain, and Misleading categories and reports derived I-Score, IH-Score, and M-Score. These dimensions are appropriate for code review because a useful comment must be understandable, related to the changed code, concise enough for review workflow, detailed enough to justify action, and operationally useful for a developer.
+
+In this project, the LAURA-style judge is deliberately separated from the review agent. It reads completed \ccrab{} result JSON files and reference comments, then writes an evaluation report. This prevents the judge from influencing generation and makes it a post-hoc quality lens rather than part of the agent workflow. For the course experiment, a strong judge model such as \texttt{claude-opus-4-7} can be used through the same OpenAI-compatible model profile.
+
+Judge models can be biased, inconsistent, or sensitive to wording. The project reduces this risk by using temperature 0, a fixed rubric, fixed input cases, and the same judge model for both compared agents. The judge results are treated as supplementary evidence.
+
+\subsection{Comparison Design}
+
+The evaluation compares two modes. In the \textbf{pure-LLM baseline}, the model receives the canonical case and directly emits findings. This represents a common tool-building pattern: normalize the input, ask a strong model for JSON, parse the result, and export it. In the \textbf{model-driven agent}, the same model family follows the full pipeline with skills, intermediate models, validation, repair, self-check, and traceability. This represents the intelligent model-driven method proposed by the project: the LLM is still important, but it is embedded inside an explicit software engineering process.
+
+Both modes use the same input cases, model profile, generation parameters, output adapter, and lightweight evaluator. This isolates the effect of the model-driven architecture.
+
+The comparison is still not a perfect controlled experiment because the model-driven path uses more model calls than the pure-LLM path. This is part of the method: the model-driven agent spends additional calls to construct intermediate models. The results should therefore be interpreted as a comparison between two engineering designs, not as a pure prompt ablation with identical token cost.

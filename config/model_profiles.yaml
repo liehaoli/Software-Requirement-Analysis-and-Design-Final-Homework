@@ -1,0 +1,21 @@
+profiles:
+  mock:
+    provider: mock
+    model: mock-reviewer
+
+  openai_compatible:
+    provider: openai_compatible
+    model: gpt-5.4-nano
+    base_url_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+
+  anthropic_compatible:
+    provider: anthropic_compatible
+    model: claude-sonnet-4-5
+    base_url_env: ANTHROPIC_BASE_URL
+    api_key_env: ANTHROPIC_AUTH_TOKEN
+
+defaults:
+  temperature: 0
+  max_tokens: 2048
+  timeout_seconds: 120

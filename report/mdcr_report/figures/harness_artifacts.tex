@@ -1,0 +1,13 @@
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+\textbf{Artifact group} & \textbf{Purpose in the experiment} \\
+\midrule
+\texttt{rendered\_prompts/} & Records the exact prompt sent to the model for each transformation. \\
+\texttt{raw\_outputs/} & Preserves unmodified model responses for debugging and reproducibility. \\
+\texttt{parsed\_outputs/} & Stores extracted JSON model instances after parser normalization. \\
+\texttt{validation\_results/} & Shows schema errors, repair attempts, and failure modes. \\
+\texttt{self\_check\_results/} & Explains why weak findings were accepted, repaired, or dropped. \\
+\texttt{traceability\_results/} & Links canonical cases, targets, findings, exported results, prompts, and raw outputs. \\
+\texttt{ccrab\_tool\_results/} & Provides the final \ccrab{}-compatible \texttt{result.json} files. \\
+\bottomrule
+\end{tabular}

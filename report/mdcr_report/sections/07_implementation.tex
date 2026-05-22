@@ -1,0 +1,64 @@
+﻿\section{Implementation Details}
+\label{sec:implementation}
+
+\subsection{Defensive \ccrab{} Adapter}
+
+\ccrab{} files may vary across pipeline stages. The adapter therefore uses aliases for case id, repository, pull request id, title, body, diff, reference comments, and tests. For example, diff may appear as \texttt{diff}, \texttt{patch}, \texttt{pr\_diff}, \texttt{pull\_request\_diff}, or \codepath{commit_to_review.patch_to_review}. Unknown fields are preserved in \texttt{metadata.original\_case}. If no case id exists, a stable hash is generated. If no diff exists, normalization fails with a clear error.
+
+The adapter is intentionally the only component that understands raw \ccrab{} field aliases. Downstream workflow nodes receive the canonical model and do not inspect raw fields. This decision keeps the LangGraph workflow stable even when benchmark stage files differ. It also makes testing easier: adapter tests can focus on field aliases and metadata preservation, while graph tests can focus on model transformations.
+
+The implementation avoids silently dropping information. If a raw field is not mapped into a canonical field, it is retained in metadata. This gave the later quality filter and evaluation scripts room to reuse fields such as base commits, nested patches, and reference-comment metadata without changing the graph.
+
+\subsection{Prompt Rendering}
+
+The prompt manager loads templates from \codepath{prompts/}. Before rendering, it filters empty values: \texttt{None}, empty strings, empty lists, and empty dictionaries are omitted. This avoids misleading prompt sections. For example, if the pull request description is missing, the prompt does not include a section that says ``Pull Request Description: None''.
+
+Prompt rendering also protects experimental validity. The canonical case may contain reference comments and available tests because those fields are needed for evaluation, but review-generation prompts exclude them. Persisted rendered prompts show what the model saw and make leakage checks possible.
+
+\subsection{Output Parsing}
+
+The parser extracts JSON from raw text, Markdown code blocks, or direct JSON. It supports safe aliases such as \texttt{type} to \texttt{category}, \texttt{fix} to \texttt{suggested\_fix}, and \texttt{test} to \texttt{suggested\_test}. It also recovers line numbers and hunk headers from diff evidence when the model includes a hunk such as \texttt{@@ -1272,7 +1272,7 @@}.
+
+The parser is deliberately conservative about semantic fields. It does not invent missing problems, evidence, fixes, or tests. It also does not map arbitrary category names into allowed categories unless the mapping is safe. This follows the same principle as repair: structural normalization is allowed, semantic fabrication is not.
+
+\subsection{Schema Validation}
+
+Schemas are stored under \codepath{models/}. The implementation uses JSON Schema validation. Strict schemas are useful because real LLM output may contain extra fields, informal categories, or missing locations. However, the system distinguishes between critical and non-critical validation. For example, context-model schema warnings should not necessarily prevent a valid final finding from being exported.
+
+The schemas act as lightweight metamodels. They define which fields are expected, which fields are required, and which enumerations are legal. In a traditional MDE system, metamodel conformance is a central quality check. Here, JSON Schema plays that role. This gives the project a concrete way to connect MDE concepts to executable Python code.
+
+\subsection{Mock Model}
+
+The deterministic mock LLM supports offline tests. It returns fixed JSON for context, target location, findings, pure review, and repair. This makes tests stable and prevents accidental API calls.
+
+The mock model is not intended to simulate real model quality. It exercises workflow logic: graph execution, prompt rendering, parsing, validation, self-check, and artifact persistence. Unit tests verify system behavior; real-model experiments evaluate model behavior.
+
+\subsection{Real Model Integration}
+
+The OpenAI-compatible client sends chat-completion requests to a configurable base URL and model. The model name can be overridden from the CLI. API keys are read only from environment variables. In pilot and batch runs, the project used OpenAI-compatible endpoints with models such as \texttt{gpt-5.4-nano}, \texttt{gpt-5.5}, and a Claude-family judge model for dataset filtering; the code remains provider-agnostic at the profile level.
+
+The real client redacts key-like strings from error bodies before raising exceptions because API providers may include request details in error responses. The project also avoids printing base credentials in manifests. The manifest records provider, model, temperature, maximum token budget, and run mode, but not secret values.
+
+\subsection{Output Adapter}
+
+The \ccrab{} output adapter converts internal findings into the tool-result JSON structure expected by the benchmark. Each exported finding contains file, line, type, and a natural-language description. The description combines problem, evidence, suggested fix, and suggested test into one field because the \ccrab{} tool-result format expects a comment-like description rather than the full internal model.
+
+This is a one-way boundary transformation. The internal \findingmodel{} is richer than the exported result, and the traceability model preserves the connection between the compact exported field and the richer internal fields.
+
+\subsection{Quality Filter and Evaluators}
+
+The quality filter is implemented separately from the agent. It reads raw \ccrab{} cases and selects reference comments that are suitable for proxy evaluation. In heuristic mode, it checks structural properties such as text, file, line, changed-file grounding, and hunk proximity. In hybrid mode, it adds an LLM judge that scores whether a reference comment is specific and actionable enough for BLEU and location comparison.
+
+The lightweight evaluator computes BLEU and location metrics. The LAURA-style evaluator uses an LLM judge to score readability, relevance, brevity, sufficiency, operability, and usefulness categories. Both evaluators consume completed result JSON files; neither affects generation.
+
+\subsection{Traceability Artifacts}
+
+After result conversion, the traceability builder creates a \tracemodel{}. It records the transformation sequence and links findings to source targets and exported result entries. This artifact is persisted in \codepath{traceability_results/}. It makes the model-driven claim observable in experiment outputs.
+
+Traceability is a debugging mechanism. If a final \ccrab{} result is wrong, the artifact identifies the prompts, raw outputs, target model, finding model, validation status, and self-check status associated with that result. In the real-model runs, this made target-location parsing failures much easier to diagnose.
+
+\subsection{Testing}
+
+The test suite covers skill loading, schema loading, config loading, prompt rendering, \ccrab{} normalization, output parsing, retry logic, self-check, graph execution, harness persistence, quality filtering, lightweight evaluation, LAURA-style LLM-as-judge evaluation, and traceability. At the time of writing, the test suite contains 50 passing tests.
+
+The tests are intentionally offline. They do not require API keys, network access, Docker, or the official \ccrab{} evaluation pipeline. This makes the repository suitable for continuous integration and classroom submission. Real-model experiments are run manually through CLI commands and recorded as artifacts.

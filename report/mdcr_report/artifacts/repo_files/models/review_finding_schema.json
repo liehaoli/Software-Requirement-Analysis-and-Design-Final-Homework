@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review Finding Model",
+  "type": "object",
+  "required": ["findings"],
+  "additionalProperties": false,
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "target_id",
+          "file",
+          "category",
+          "severity",
+          "problem",
+          "evidence",
+          "suggested_fix",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {"type": "string", "minLength": 1},
+          "target_id": {"type": ["string", "null"]},
+          "file": {"type": "string", "minLength": 1},
+          "line": {"type": ["integer", "null"], "minimum": 1},
+          "hunk_header": {"type": ["string", "null"]},
+          "category": {
+            "type": "string",
+            "enum": [
+              "Functional Correctness",
+              "Testing",
+              "Robustness",
+              "Compatibility",
+              "Documentation",
+              "Design",
+              "Error Handling",
+              "Maintainability",
+              "Efficiency",
+              "Security"
+            ]
+          },
+          "severity": {"type": "string"},
+          "problem": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "suggested_fix": {"type": "string", "minLength": 1},
+          "suggested_test": {"type": ["string", "null"]},
+          "confidence": {"type": ["number", "integer"], "minimum": 0, "maximum": 1}
+        },
+        "anyOf": [
+          {"required": ["line"]},
+          {"required": ["hunk_header"]}
+        ]
+      }
+    }
+  }
+}
+

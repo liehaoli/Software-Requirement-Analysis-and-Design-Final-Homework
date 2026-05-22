@@ -1,0 +1,13 @@
+\begin{tabular}{c}
+\fbox{\parbox{0.84\linewidth}{\centering \textbf{Stage 4 \ccrab{} Cases}\\ 184 cases, 234 reference comments}}\\[0.45em]
+\(\downarrow\) hybrid quality filter\\[0.45em]
+\fbox{\parbox{0.84\linewidth}{\centering \textbf{Proxy Evaluation Set}\\ 55 cases, 58 high-quality reference comments}}\\[0.45em]
+\(\swarrow\)\hspace{5em}\(\searrow\)\\[-0.1em]
+\fbox{\parbox{0.36\linewidth}{\centering \textbf{Model-Driven Agent}\\ context model\\ target model\\ finding model}}%
+\hspace{1em}
+\fbox{\parbox{0.36\linewidth}{\centering \textbf{Pure-LLM Baseline}\\ single review prompt\\ direct findings}}\\[0.65em]
+\(\searrow\)\hspace{5em}\(\swarrow\)\\[-0.1em]
+\fbox{\parbox{0.84\linewidth}{\centering \textbf{Common Output Format}\\ \ccrab{}-compatible result.json}}\\[0.45em]
+\(\downarrow\) common evaluators\\[0.45em]
+\fbox{\parbox{0.84\linewidth}{\centering \textbf{Metrics}\\ BLEU, location precision, reference-location recall, LAURA-style LLM-as-judge}}
+\end{tabular}

@@ -1,0 +1,39 @@
+﻿\section{Threats to Validity}
+
+\subsection{Construct Validity}
+
+BLEU, location precision, and reference-location recall are proxy metrics. They do not measure whether a review comment helps a downstream coding agent pass tests. BLEU is especially weak for code review because semantically equivalent comments may share few n-grams.
+
+The LAURA-style judge adds semantic assessment, but it remains an evaluator model rather than human or test-based ground truth. The best interpretation is triangulation: if BLEU, location metrics, and judge scores point in similar directions, the evidence is stronger than any single metric alone.
+
+\subsection{Internal Validity}
+
+Differences between model-driven and pure-LLM modes may be affected by prompt wording, number of model calls, output parsing, and repair behavior. The evaluation controls input cases and model profiles, but the two workflows are not identical in cost or interaction structure.
+
+Parsing fairness is a particular concern because the baseline has one direct findings output, while the model-driven path has several intermediate outputs. The implementation uses the same JSON extraction, alias normalization, schema validation style, and final output adapter for both modes wherever their outputs have the same shape. Parse failures are therefore treated as part of each complete system design rather than as hand-labeled mistakes.
+
+The proxy evaluation set is selected by a hybrid heuristic and LLM judge. This improves data quality for lightweight metrics, but it may introduce judge-model bias. The judge is not used by either compared agent, yet its filtering decisions still shape the final benchmark subset.
+
+Another internal threat is the conservative self-check policy. The model-driven agent may drop findings that a human would consider useful. This can reduce recall and judge scores. Conversely, the pure-LLM baseline may export findings that are less strictly filtered. The comparison therefore reflects the complete system designs, not only the review-generation prompts.
+
+\subsection{External Validity}
+
+The first version supports only \ccrab{}-style input. Results on \ccrab{} may not generalize to internal company reviews, security audits, or design reviews. Future adapters are needed for other datasets and real repositories.
+
+The filtered Stage 4 proxy set contains 55 cases. This is sufficient for a course-scale experiment but not enough for broad claims about automated code review. The cases also come from open-source repositories and benchmark artifacts. Industrial code review may involve proprietary context, internal APIs, larger design discussions, and team-specific conventions.
+
+\subsection{Reliability}
+
+LLM outputs can vary. The project uses temperature 0 and persists prompts and raw outputs, but provider behavior may still change over time. The deterministic mock model supports regression testing but does not represent real model quality.
+
+LLM-as-judge reliability is also a concern. The judge produced one malformed output per mode by omitting a required \texttt{brevity} score. The evaluator excluded those cases from the mean. This is a small example of why judge outputs must be parsed and validated rather than trusted blindly.
+
+\subsection{Evaluation Scope}
+
+The project does not implement Docker environment construction, test generation, or downstream coding-agent resolution. This limits the strength of empirical claims and leaves official \ccrab{} pass-rate evaluation to future work.
+
+The project also does not measure latency or monetary cost in detail. The model-driven workflow uses more calls than the pure-LLM baseline, so a production deployment would need to weigh quality gains against cost. The harness records elapsed seconds for result entries, but the report focuses on quality metrics rather than performance benchmarking.
+
+\subsection{Mitigations}
+
+The project mitigates these threats by using the same filtered cases, generation model, and parameters for both modes; excluding reference comments from generation prompts; and persisting prompts, raw outputs, parsed outputs, and evaluation reports. These choices do not remove the threats, but they make the experiment easier to audit.

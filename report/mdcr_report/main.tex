@@ -1,0 +1,117 @@
+\documentclass[acmlarge,screen,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\raggedbottom
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{needspace}
+
+\lstdefinestyle{mdcr}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  backgroundcolor=\color{black!3},
+  aboveskip=0.45\baselineskip,
+  belowskip=0.45\baselineskip
+}
+\lstdefinelanguage{json}{
+  morestring=[b]",
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morekeywords={true,false,null},
+  sensitive=false
+}
+\lstset{style=mdcr}
+\newenvironment{mdcrlistingblock}{%
+  \par\addvspace{0.35\baselineskip}%
+  \Needspace{6\baselineskip}%
+}{%
+  \par\addvspace{0.35\baselineskip}%
+}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\newcommand{\projectname}{Model-Driven Code Review Agent}
+\newcommand{\ccrab}{c-CRAB}
+\newcommand{\mdcr}{MDCR}
+\newcommand{\canonmodel}{Canonical Review Case Model}
+\newcommand{\contextmodel}{Review Context Model}
+\newcommand{\targetmodel}{Review Target Location Model}
+\newcommand{\findingmodel}{Review Finding Model}
+\newcommand{\tracemodel}{Review Traceability Model}
+\urlstyle{tt}
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\:}
+\newcommand{\codepath}[1]{\path{#1}}
+
+\begin{document}
+
+\title{Model-Driven Code Review Agent: A LangGraph-Based Study of Intelligent Model-Driven Code Review}
+
+\author{Liehao Li}
+\affiliation{%
+  \institution{Beihang University}
+  \city{Beijing}
+  \country{China}
+}
+\renewcommand{\shortauthors}{Li}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\keywords{code review, large language model agents, model-driven engineering, LangGraph, c-CRAB, software engineering education}
+
+\maketitle
+
+\input{sections/01_introduction}
+\FloatBarrier
+\input{sections/02_background}
+\FloatBarrier
+\input{sections/03_problem_and_requirements}
+\FloatBarrier
+\input{sections/04_method}
+\FloatBarrier
+\input{sections/05_architecture}
+\FloatBarrier
+\input{sections/06_skills}
+\FloatBarrier
+\input{sections/07_implementation}
+\FloatBarrier
+\input{sections/08_harness_and_evaluation}
+\FloatBarrier
+\input{sections/09_experiments}
+\FloatBarrier
+\input{sections/10_discussion}
+\FloatBarrier
+\input{sections/11_related_work}
+\FloatBarrier
+\input{sections/12_threats}
+\FloatBarrier
+\input{sections/13_conclusion}
+\FloatBarrier
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\clearpage
+
+\input{sections/14_appendix}
+\FloatBarrier
+\input{sections/15_artifact_appendix}
+\FloatBarrier
+
+\end{document}

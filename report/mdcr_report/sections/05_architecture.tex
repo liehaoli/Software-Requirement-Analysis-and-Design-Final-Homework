@@ -1,0 +1,112 @@
+﻿\section{System Architecture}
+\label{sec:architecture}
+
+\subsection{Repository Structure}
+
+The implementation is organized as a Python package under \codepath{src/mdcr_agent}. Configuration files are stored under \codepath{config/}, schemas under \codepath{models/}, prompts under \codepath{prompts/}, skills under \codepath{skills/}, benchmark samples under \codepath{benchmark/}, and experiment outputs under \codepath{experiments/}. Tests are written with \texttt{pytest}.
+
+Figure~\ref{fig:system-architecture} summarizes the LangGraph-based agent architecture at the node level. It shows the common input boundary, the model-driven graph, the pure-LLM baseline graph, retry and repair transitions, shared configuration inputs, and unified outputs. The figure is more detailed than a module diagram because the method depends on workflow structure: review context, target locations, findings, validation, self-check, export, and traceability are distinct graph steps.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/system_architecture.pdf}
+  \caption{LangGraph agent architecture with key nodes, state transfers, and transition conditions.}
+  \Description{A node-level architecture diagram of the LangGraph code review agent showing shared input and configuration, model-driven graph nodes, pure-LLM baseline nodes, retry and repair conditions, and unified outputs.}
+  \label{fig:system-architecture}
+\end{figure}
+\FloatBarrier
+
+The figure should be read from left to right and from top to bottom. Region 1 contains shared input and configuration: raw \ccrab{} data is normalized into the \canonmodel{}, while model profiles, prompt templates, skills, schemas, and the mock or real LLM client are provided as auxiliary inputs. Region 2 is the model-driven LangGraph path. Its solid arrows are execution transitions, and the labels under nodes name the state fields produced by each step, such as \texttt{context\_model}, \texttt{target\_location\_model}, \texttt{findings}, \texttt{repair\_result}, and \texttt{self\_check\_result}. The orange arrows show conditional control flow: parsing or schema errors trigger repair while the retry budget remains, and weak or ungrounded findings trigger repair or dropping. Region 3 is the pure-LLM baseline path. It uses the same canonical input and final export boundary, but it omits skills, context modeling, and target-location modeling. Region 4 shows the unified outputs: both paths produce \ccrab{}-compatible \texttt{result.json}, traceability records, and harness artifacts for reproducibility.
+
+The comparison is between two graph structures that share data normalization, output conversion, and artifact persistence. The model-driven path spends additional steps to expose semantic review models; the baseline asks the model to produce findings directly. When the two modes differ in location precision or judge-rated usefulness, the difference can be related back to the context, target-location, validation, and self-check nodes shown in the figure.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Major implementation modules.}
+  \label{tab:modules}
+  \begin{tabular}{p{0.28\linewidth}p{0.62\linewidth}}
+    \toprule
+    Module & Responsibility \\
+    \midrule
+    \texttt{ccrab\_adapter.py} & Defensive parsing from \ccrab{}-style raw cases to the canonical model. \\
+    \texttt{case\_normalizer.py} & JSONL loading, case selection, and schema-validated normalization. \\
+    \texttt{skill\_loader.py} & Loads local \texttt{SKILL.md} files and validates YAML frontmatter. \\
+    \texttt{prompt\_manager.py} & Renders prompts while omitting empty fields. \\
+    \texttt{llm\_client.py} & Mock and OpenAI-compatible client implementations. \\
+    \texttt{model\_router.py} & Selects the LLM client from model profiles. \\
+    \texttt{graph.py} and \texttt{nodes.py} & LangGraph workflow and node implementations. \\
+    \texttt{output\_parser.py} & JSON extraction, parsing, and safe alias normalization. \\
+    \texttt{retry.py} & Schema validation, retry decisions, and repair prompt generation. \\
+    \texttt{self\_check.py} & Internal quality gate for findings. \\
+    \texttt{traceability.py} & Builds the Review Traceability Model. \\
+    \texttt{harness.py} & Batch execution and artifact persistence. \\
+    \texttt{lightweight\_eval.py} & BLEU, location precision, and reference-location recall evaluation. \\
+    \texttt{laura\_judge\_eval.py} & LAURA-style LLM-as-judge quality evaluation. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The structure follows a boundary-oriented design. Files that understand external formats are separated from files that implement internal transformations. Files that call LLMs are separated from files that parse or validate outputs. Experiment-running code is separated from graph logic. This separation reduces the risk that a later extension, such as supporting a different benchmark, will require changes throughout the system.
+
+The most important architectural reason for this separation is that the project has two different kinds of uncertainty. The first is \textbf{data uncertainty}: \ccrab{} artifacts appear in multiple pipeline stages, and their raw field names are not guaranteed to be identical. The second is \textbf{model-output uncertainty}: real LLMs may return invalid JSON, omit locations, invent informal categories, or produce comments that sound plausible but are not grounded in code. Putting adapters, graph nodes, parsers, validators, and evaluators behind separate boundaries prevents these uncertainties from spreading through the whole implementation. A raw-field change should be handled in the adapter; an output-format problem should be handled in the parser or repair node; an evaluation change should be handled in the harness or evaluator.
+
+The repository also separates research assets from executable code. Skills, prompts, schemas, and configuration files are stored as first-class artifacts, so a reader can inspect the transformation rules and schemas without reading Python code.
+
+\subsection{LangGraph Workflow}
+
+LangGraph is used to express the agent as a graph of state transformations. The model-driven path loads skills, normalizes the \ccrab{} case, builds context, locates targets, generates findings, validates and repairs outputs, self-checks findings, exports \ccrab{} result JSON, and builds traceability. The pure-LLM path normalizes the same case, directly asks for findings, exports the same result format, and builds traceability.
+
+LangGraph is useful here because the agent is naturally stateful. Each node reads and writes named fields in the shared state. For example, the context node reads \texttt{canonical\_case}, \texttt{skills}, and model configuration, then writes \texttt{review\_context\_model}, raw output, parsed output, and rendered prompt. Later nodes consume those fields. This is more disciplined than passing a sequence of ad hoc strings between functions.
+
+The graph form also makes the system easier to reason about as a software engineering artifact. A node has an expected input model, output model, failure mode, and persisted side effects. The pure-LLM path is a separate graph rather than a flag inside the model-driven path, so skills and intermediate models cannot accidentally leak into the baseline.
+
+\subsection{Node Responsibilities}
+
+Table~\ref{tab:node-responsibilities} summarizes the major node responsibilities.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{LangGraph node responsibilities.}
+  \label{tab:node-responsibilities}
+  \begin{tabular}{p{0.30\linewidth}p{0.60\linewidth}}
+    \toprule
+    Node & Responsibility \\
+    \midrule
+    \texttt{load\_skills} & Load local skills and expose them to model-driven prompt rendering. \\
+    \texttt{normalize\_ccrab\_case} & Convert raw benchmark input into the canonical model. \\
+    \codepath{build_review_context_model} & Build a traceable summary of the change and review goal. \\
+    \texttt{locate\_review\_targets} & Identify candidate file/line/hunk anchors for review comments. \\
+    \texttt{generate\_review\_findings} & Convert targets into actionable review findings. \\
+    \texttt{validate\_and\_repair} & Validate schema conformance and repair structural output issues. \\
+    \texttt{self\_check\_findings} & Drop or mark weak findings before export. \\
+    \codepath{convert_to_ccrab_tool_result} & Produce \ccrab{}-compatible \texttt{result.json}. \\
+    \texttt{build\_traceability\_model} & Link final output to intermediate artifacts. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{State Design}
+
+The shared state includes raw case, canonical case, case id, diff, metadata, skills, intermediate models, validation results, self-check results, traceability model, c-CRAB result, raw outputs, rendered prompts, errors, warnings, retry count, run mode, model profile, and generation config. This state is intentionally verbose because research artifacts must be inspectable.
+
+The state separates \textbf{review knowledge} from \textbf{execution evidence}. Review knowledge includes the canonical case, context model, target model, and finding model. Execution evidence includes rendered prompts, raw outputs, parsed outputs, validation results, errors, and traceability links. In our runs, this helped identify whether a failure came from target selection, finding generation, parser recovery, or self-check.
+
+Figure~\ref{fig:harness-artifacts} lists the persisted artifacts. These files are not incidental logs; they are part of the research design because they make the model-driven transformations auditable.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/harness_artifacts.pdf}
+  \caption{Harness artifacts persisted for each experiment run.}
+  \Description{A workflow-style artifact diagram showing manifest, rendered prompts, raw outputs, parsed outputs, validation results, self-check results, traceability results, and final c-CRAB result files.}
+  \label{fig:harness-artifacts}
+\end{figure}
+
+The state design favors explicitness over minimalism because intermediate artifacts are useful experimental evidence. \texttt{rendered\_prompts} shows what the model saw, \texttt{raw\_outputs} exposes parser failures, and \texttt{self\_check\_result} explains why findings were exported or removed.
+
+\subsection{Model Profiles and API Safety}
+
+Model profiles are configured in \codepath{config/model_profiles.yaml}. The mock profile is used by tests. Real providers read API keys from environment variables only. The code does not store or print credentials. This is both an engineering best practice and a requirement for reproducible course evaluation.
+
+The model router supports two styles of execution. In mock mode, the deterministic client returns fixed JSON so that tests are stable and offline. In real mode, the OpenAI-compatible client sends chat-completion requests to the configured base URL and model. CLI arguments can override model name, temperature, maximum tokens, and retry budget. This allows the same codebase to run small offline tests, smoke tests with cheap models, and final experiments with stronger models.
+
+Credential handling is deliberately conservative. API keys are read from environment variables such as \texttt{OPENAI\_API\_KEY}; they are not written into configuration files, prompts, manifests, or reports. Error messages redact key-like strings. Because the harness persists many artifacts, credential hygiene is part of the reproducibility design.

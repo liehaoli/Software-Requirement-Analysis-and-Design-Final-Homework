@@ -1,0 +1,49 @@
+﻿\section{Discussion}
+
+\subsection{Why This Is Model-Driven}
+
+The project is model-driven because models are explicit runtime artifacts. The workflow defines schemas, transforms between them, validates them, repairs them, and records trace links. The LLM is used as an intelligent transformation engine, but the process is controlled by software engineering models. This follows the spirit of MDE work that treats models and transformations as organizing principles for complex software activity~\cite{schmidt2006mde,selic2003pragmatics,sendall2003transformation}.
+
+\subsection{Benefits}
+
+The main benefit of the architecture is inspectability. Intermediate models reveal how the agent understood a case before it wrote a final comment. This improves debugging: if a result is wrong, the artifacts indicate whether the error came from context understanding, target selection, finding generation, validation, or export. The architecture also improves comparability because the model-driven and pure-LLM modes share input and output boundaries. Finally, it supports extension: a new dataset can be added by writing a new adapter into the canonical model, while the downstream review workflow can remain largely unchanged.
+
+\subsection{Costs}
+
+The approach also has costs. It requires more prompts, schemas, and tests than a pure prompt. Errors can accumulate across stages. If early models are poor, later transformations may inherit their mistakes. The pipeline also uses more model calls, which increases latency and cost in real runs. These tradeoffs mirror longstanding MDE concerns: explicit models can improve traceability and automation, but they must justify the overhead they introduce~\cite{hailpern2006mdd,whittle2014practice}.
+
+A model-driven agent also requires more design work. The developer must decide which intermediate models exist, which fields are required, how strict schemas should be, what repair is allowed to do, and how self-check should balance precision and recall. These are software engineering decisions, not prompt-tuning details.
+
+\subsection{Design Iterations}
+
+The final architecture was not the first shape of the project. The earliest version was close to a conventional prompt wrapper: normalize a case, ask for findings, parse JSON, and export a result. It was easy to run, but it was hard to debug. When a result was empty or misplaced, there was no artifact showing whether the model had misunderstood the PR, failed to choose a target, or simply produced malformed output. That failure mode led to the explicit separation between context, target-location, finding, self-check, and traceability models.
+
+The data pipeline also changed after looking at real \ccrab{} artifacts. The minimal sample case in the assignment was clean, but the released dataset contains stage-specific field shapes, nested commit objects, missing line aliases, and multiple reference comments per case. This is why raw fields are isolated in the adapter and why unknown fields are preserved in metadata. The same lesson appeared during evaluation: Stage 4 is closer to the official agent-resolution setting, but not every Stage 4 comment is a good reference for BLEU or line matching. The quality filter was added after inspecting cases whose comments were too short, conversational, or poorly anchored for the lightweight metrics.
+
+The real-model runs exposed a more interesting failure. In \codepath{optuna-972}, the pure-LLM baseline directly found the missing pruning calls, while the model-driven path failed because the target-location output could not be parsed. This was uncomfortable but useful: it showed that a model-driven workflow has more observable failure points, and those failure points need targeted repair. The traceability and parsed-output folders made the diagnosis quick. Without them, the failure would have looked like a generic ``no finding'' case.
+
+These iterations changed the project goal slightly. I no longer view the model-driven design as a way to make the LLM always better. It is a way to make the review process inspectable enough that failures can be located and improved. The experimental results match that interpretation: the model-driven agent is better grounded on average, but it still loses individual cases when an early transformation fails.
+
+\subsection{Interpreting BLEU}
+
+BLEU is included as a simple lexical signal, but the experiment shows why it cannot stand alone. Human review comments often include repository-specific shorthand, while exported findings combine problem, evidence, fix, and test into one description. The low BLEU values are therefore expected; the more interesting contrast is that the model-driven agent improves location grounding while the pure-LLM baseline has slightly higher text overlap.
+
+\subsection{Interpreting the Experimental Tradeoff}
+
+The filtered Stage 4 experiment shows a useful tradeoff. The pure-LLM baseline has slightly higher BLEU, while the model-driven agent has higher location precision and reference-location recall. The LAURA-style LLM judge also gives the model-driven agent slightly higher relevance, sufficiency, operability, and IH-Score, while judging fewer cases as Misleading. This suggests that the model-driven pipeline is not merely a formatting wrapper. Its explicit target-location model helps the agent place comments more accurately, even when the final natural-language wording differs from the human reference comment. \textbf{The model-driven benefit is better inspectable grounding, not a guarantee of higher lexical similarity.} For a code review agent, this is an important distinction: a review that identifies the right file and hunk is easier for a developer or downstream coding agent to use than a textually similar but poorly anchored comment.
+
+At the same time, both systems remain weak in absolute judge scores. Most cases are judged Misleading, largely because both agents produce many zero-finding cases. The model-driven agent is conservative: it emits findings for only about one third of the filtered cases. The current skills and self-check rules prefer precision over recall. This is defensible for an early code-review prototype, but a stronger version should improve target recall without reintroducing generic comments.
+
+This tradeoff suggests a concrete improvement path: improve target-location recall first, then tune self-check so that good but concise findings are not dropped. Simply asking the model to generate more findings would likely increase review noise.
+
+\subsection{Role of Skills}
+
+Skills are the most research-relevant part of the system. They encode review knowledge, model transformation rules, and failure behavior. Improving skills is analogous to improving model transformations in MDE. Future versions can make skills more formal by adding preconditions, postconditions, examples, and regression fixtures.
+
+The current experiment indirectly shows why skills matter. The model-driven agent's advantage is not in text overlap; it is in location grounding and judge-rated usefulness. Those are precisely the aspects that the target-location and self-check skills try to control. This does not prove that the skills are optimal, but it suggests that making review knowledge explicit can shape behavior in a measurable direction.
+
+\subsection{Lessons Learned}
+
+Several engineering lessons emerged from the project. Defensive adapters are not optional when benchmark files come from different stages. Prompt logs are research data because they prove what the model did and did not see. Empty fields matter more than they first appear: rendering \texttt{None} or empty lists can confuse prompts and make artifacts look unprofessional. Repair must be bounded; structural repair is useful, but semantic invention would undermine trust. Finally, conservatism has a cost. Strict self-check reduces noisy comments, but it also creates many zero-finding cases.
+
+The broader lesson is that LLM software engineering agents need ordinary software engineering discipline around the model call. The model supplies judgment; the surrounding system supplies boundaries, artifacts, checks, and memory of what happened. In this project, the model-driven formulation is the organizing device for that discipline.

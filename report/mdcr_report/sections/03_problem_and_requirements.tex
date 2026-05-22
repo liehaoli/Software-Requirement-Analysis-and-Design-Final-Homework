@@ -1,0 +1,69 @@
+﻿\section{Problem Statement and Requirements}
+\label{sec:problem}
+
+\subsection{Selected Topic}
+
+The selected topic is automated code review under the \ccrab{} benchmark setting. The project is named \projectname{}. After adopting that benchmark boundary, the first implementation operates on \ccrab{}-style pull-request cases: it reads a case, identifies review-worthy code locations, generates structured review findings, validates them, self-checks them, and exports \ccrab{}-compatible tool results.
+
+The topic is suitable for a graduate software engineering course for three reasons. First, code review is a central software engineering practice. Second, current LLM agents are strong enough to make code review automation plausible but not reliable enough to trust without structure. Third, \ccrab{} provides a realistic benchmark framing in which review comments are connected to executable tests, even though the full evaluation pipeline is too heavy for a course project.
+
+\subsection{Research Problem}
+
+The research problem is:
+
+\begin{quote}
+How can an LLM-based code review agent be designed so that review is performed through explicit, auditable, and validated model transformations rather than through a single unstructured prompt?
+\end{quote}
+
+This problem has both engineering and research dimensions. Engineering-wise, the system must parse real benchmark data, handle field variation, call or mock models, validate outputs, and export results. Research-wise, it must show that the architecture embodies an intelligent model-driven method and enables comparison against a pure-LLM baseline.
+
+\subsection{Research Questions}
+
+The project is organized around three research questions. RQ1 asks whether a code review task can be represented as a sequence of explicit software engineering models rather than as a single prompt. RQ2 asks whether the model-driven workflow improves code-review-specific proxy signals, especially target-location quality, compared with a pure-LLM baseline. RQ3 asks what artifacts are needed to make LLM-based code review experiments reproducible, inspectable, and safe to run offline.
+
+These questions are answered in different parts of the project. RQ1 is addressed by the architecture: the system defines a canonical case model, context model, target-location model, finding model, validation and self-check results, \ccrab{} output, and traceability model. RQ2 is addressed through the filtered Stage 4 experiment comparing model-driven and pure-LLM modes. RQ3 is addressed through the harness design, mock model, prompt persistence, raw-output persistence, and manifest files.
+
+The questions are scoped around method and evidence. The report asks whether the model-driven formulation gives a useful structure for automated review, and whether a first implementation shows measurable differences from a pure-LLM tool under the same input and output boundary.
+
+\subsection{Functional Requirements}
+
+Functionally, the system must load local \texttt{SKILL.md} files, read \ccrab{}-style JSONL cases, normalize raw cases into the \canonmodel{}, run both the model-driven LangGraph workflow and the pure-LLM baseline workflow, and export \ccrab{}-compatible \texttt{result.json} files. It must support deterministic mock execution for tests as well as OpenAI-compatible and Anthropic-compatible real-model profiles through environment variables. The harness must persist rendered prompts, raw outputs, parsed outputs, validation results, self-check results, traceability records, and result JSON. For evaluation, the system must provide lightweight BLEU and location metrics and an optional LAURA-style LLM-as-judge command.
+
+\subsection{Non-Functional Requirements}
+
+The non-functional requirements are equally important. Unit tests must be offline and deterministic, so they cannot depend on real API calls. API keys must be read from environment variables and must not be stored in prompts, manifests, or repository files. Each exported finding should be traceable to intermediate artifacts, and the canonical case model should remain extensible enough to support future datasets. The implementation scope is the review agent and \ccrab{}-compatible result export; full Docker-based \ccrab{} evaluation is treated as future infrastructure.
+
+\subsection{Design Constraints}
+
+Several constraints protect the research validity of the comparison. Raw benchmark fields must not leak into workflow nodes; only the adapter and normalizer may understand \ccrab{} field aliases. Reference comments must be retained for evaluation but excluded from generation prompts, otherwise the agent would be allowed to see ground truth. Mock execution must be first-class so the repository can pass tests without credentials or network access. Repair must be conservative: it may restore structure, but it must not fabricate review evidence or create findings from nothing. Evaluation is reported as proxy evidence unless the official test-based pipeline is run.
+
+These constraints are as important as feature requirements. If reference comments appeared in prompts, the model-driven agent could appear artificially strong. If raw field parsing were scattered across nodes, the architecture would no longer have a clean canonical boundary. If repair invented missing content, the system would be harder to trust.
+
+\subsection{Acceptance Mapping}
+
+Table~\ref{tab:requirements-mapping} maps the course requirements to implementation artifacts. This makes the project easier to audit.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Mapping from requirements to implementation artifacts.}
+  \label{tab:requirements-mapping}
+  \begin{tabular}{p{0.34\linewidth}p{0.56\linewidth}}
+    \toprule
+    Requirement & Implementation artifact \\
+    \midrule
+    Use a model-driven method & Canonical, context, target-location, finding, self-check, and traceability models. \\
+    Use LangGraph & \texttt{graph.py} and \texttt{nodes.py} implement separate model-driven and pure-LLM graphs. \\
+    Load local skills & \texttt{skill\_loader.py} reads \texttt{SKILL.md} directories with YAML frontmatter. \\
+    Support \ccrab{} input & \texttt{ccrab\_adapter.py} and \texttt{case\_normalizer.py}. \\
+    Export \ccrab{} results & \texttt{ccrab\_output\_adapter.py}. \\
+    Compare with pure LLM & Separate pure-LLM graph and common harness. \\
+    Offline deterministic tests & \texttt{MockLLMClient} and pytest suite. \\
+    Persist experiment artifacts & \texttt{harness.py} output directories and manifest. \\
+    Evaluate results & \texttt{lightweight\_eval.py} and \texttt{laura\_judge\_eval.py}. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Baseline Boundary}
+
+The pure-LLM baseline is kept as a real comparison, not as a strawman. It receives the same canonical case and exports through the same \ccrab{} adapter. The difference is the middle of the workflow: the baseline writes findings directly, while the model-driven path exposes context, target-location, finding, validation, and self-check artifacts. In our runs, this boundary made failures easier to locate: an empty result could be traced to target selection, finding generation, parsing, or self-check rather than being treated as one opaque model response.

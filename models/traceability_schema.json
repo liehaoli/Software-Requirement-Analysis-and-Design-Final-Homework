@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review Traceability Model",
+  "type": "object",
+  "required": [
+    "case_id",
+    "source_format",
+    "task_type",
+    "run_mode",
+    "transformations",
+    "links",
+    "warnings",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "source_format": {"type": "string"},
+    "task_type": {"type": "string"},
+    "run_mode": {"type": "string"},
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "input_model", "output_model", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "input_model": {"type": "string"},
+          "output_model": {"type": "string"},
+          "status": {"type": "string"},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "errors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "trace_id",
+          "case_id",
+          "file",
+          "category",
+          "exported",
+          "self_check_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "trace_id": {"type": "string"},
+          "case_id": {"type": "string"},
+          "target_id": {"type": ["string", "null"]},
+          "finding_id": {"type": ["string", "null"]},
+          "file": {"type": "string"},
+          "line": {"type": ["integer", "null"]},
+          "hunk_header": {"type": ["string", "null"]},
+          "category": {"type": "string"},
+          "problem": {"type": ["string", "null"]},
+          "evidence": {"type": ["string", "null"]},
+          "source_target": {"type": ["object", "null"]},
+          "exported": {"type": "boolean"},
+          "exported_index": {"type": ["integer", "null"]},
+          "self_check_status": {"type": "string"},
+          "validation_status": {"type": "string"},
+          "prompt_keys": {"type": "array", "items": {"type": "string"}},
+          "raw_output_keys": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "dropped_findings": {"type": "array"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

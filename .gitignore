@@ -1,0 +1,12 @@
+.pytest_cache/
+.tmp/
+__pycache__/
+*.pyc
+.venv/
+venv/
+experiments/harness_runs/*/
+experiments/ccrab_tool_results/
+experiments/eval_reports/
+benchmark/ccrab_dataset/
+benchmark/ccrab_official_*.jsonl
+benchmark/ccrab_proxy_eval_filtered_*.jsonl

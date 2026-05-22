@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical Review Case Model",
+  "type": "object",
+  "required": ["case_id", "source_format", "task_type", "diff", "metadata"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "source_format": {"const": "ccrab"},
+    "task_type": {"const": "agent_review"},
+    "repository": {"type": ["string", "null"]},
+    "pull_request_id": {"type": ["string", "integer", "null"]},
+    "pull_request_title": {"type": ["string", "null"]},
+    "pull_request_description": {"type": ["string", "null"]},
+    "diff": {"type": "string", "minLength": 1},
+    "changed_files": {"type": ["array", "null"], "items": {"type": "string"}},
+    "reference_comments": {"type": ["array", "null"]},
+    "available_tests": {"type": ["array", "null"]},
+    "metadata": {
+      "type": "object",
+      "required": ["original_case"],
+      "properties": {
+        "original_case": {"type": "object"},
+        "recognized_fields": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
+

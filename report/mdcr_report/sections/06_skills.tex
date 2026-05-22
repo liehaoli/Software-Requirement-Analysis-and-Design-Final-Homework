@@ -1,0 +1,86 @@
+﻿\section{Skills as Model Transformation Specifications}
+\label{sec:skills}
+
+\subsection{Why Skills Matter}
+
+In many LLM projects, a skill is merely a reusable prompt paragraph. In this project, skills are more important: they encode the transformation rules between software engineering models. A skill states what model it consumes, what model it produces, what evidence it may use, what it must preserve, how it should validate output, and how it fails safely.
+
+This design supports the report's central research claim. The agent is not just a prompt wrapper. It is a model-driven workflow whose transformations are partly implemented by LLM calls and partly governed by local skill specifications.
+
+Skills serve three roles. First, they are \textbf{domain knowledge}: they describe what matters in code review, such as behavioral risk, missing tests, and review noise. Second, they are \textbf{transformation contracts}: they specify how one model should be converted into another. Third, they are \textbf{failure policies}: they state what the agent should do when evidence is missing, output is invalid, or a finding is too generic. This combination is what makes skills more substantial than ordinary prompt snippets.
+
+The skill design also makes the system easier to teach and inspect. A course evaluator can read a skill file and see the intended model transformation without tracing Python code. This is useful for a software engineering project because the method is expressed as maintainable project artifacts, not only as hidden prompt strings.
+
+\subsection{Skill File Structure}
+
+Each skill directory contains \texttt{SKILL.md} with YAML frontmatter:
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language={},caption={Skill frontmatter format.}]
+---
+name: review-context-understanding
+description: Transform a canonical review case into a traceable review context model.
+---
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The body includes \textit{Purpose}, \textit{Input Model}, \textit{Transformation Rule}, \textit{Output Model}, \textit{Validation Rules}, and \textit{Failure Handling}. This structure mirrors a small model-transformation specification. The \textit{Purpose} section explains why the skill exists and when it should be used. The \textit{Input Model} section names the source model and the evidence the transformation may inspect. The \textit{Transformation Rule} section describes how source fields should be interpreted and what reasoning discipline the model should follow. The \textit{Output Model} section names the target model and expected shape. The \textit{Validation Rules} section lists local constraints that should hold before the output is accepted. The \textit{Failure Handling} section defines safe behavior when the transformation cannot be completed.
+
+Table~\ref{tab:skill-summary} summarizes the first-version skills.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Skill responsibilities in the model-driven workflow.}
+  \label{tab:skill-summary}
+  \begin{tabular}{p{0.28\linewidth}p{0.30\linewidth}p{0.32\linewidth}}
+    \toprule
+    Skill & Transformation & Main quality concern \\
+    \midrule
+    Context understanding & Canonical case to context model & Faithful interpretation of the diff. \\
+    Target location & Context model to target model & Precise, review-worthy comment anchors. \\
+    Suggestion generation & Target model to finding model & Actionable and evidence-based review findings. \\
+    Validation and repair & Invalid output to valid model or safe failure & Structural conformance without fabrication. \\
+    Self-check & Candidate findings to accepted findings & Rejecting generic, ungrounded, or unexportable comments. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Review Context Understanding Skill}
+
+This skill transforms the \canonmodel{} into the \contextmodel{}. It preserves identity fields, parses changed files and hunks, summarizes the behavioral meaning of the diff, infers a review goal, and records missing context. It explicitly separates facts from inferences. This reflects code review practice: before writing a comment, a reviewer must understand what changed and what context is unavailable.
+
+The skill asks the model to avoid overstating knowledge. For example, if a diff shows a changed function but not its callers, the context model should record caller behavior as unavailable rather than inventing it. If the pull request title is missing, the prompt should omit the section rather than printing a placeholder. These rules matter because early context hallucinations can propagate into later target selection.
+
+The output of this skill is useful even when the final review finding is wrong. If the context summary is correct but the target is wrong, the problem lies in target selection. If the context summary is already wrong, the workflow failed earlier. This is the debugging value of an explicit context model.
+
+\subsection{Review Target Location Skill}
+
+This skill transforms context into target locations. It asks the model to scan changed hunks for risk signals such as removed guards, changed API options, missing tests, dependency updates, and behavioral changes. It also defines category mapping rules. For example, informal labels such as ``nit'' must be mapped to \texttt{Maintainability} only if a real maintainability concern exists.
+
+The target-location skill is deliberately not called a bug-localization skill. A review comment location is a communication anchor, not necessarily the root cause of a defect. A comment may be placed on the changed line, a nearby guard, a test assertion, or a hunk header. This distinction is important for code review benchmarks because human comments often attach to the most useful discussion point rather than the exact semantic origin of a bug.
+
+The skill also prioritizes review-worthy targets. It should not mark every changed line as a target. It should prefer places where a developer could act: a missing boundary check, a changed API parameter, a removed validation branch, an untested behavioral change, or a compatibility concern. This helps control review noise.
+
+\subsection{Review Suggestion Generation Skill}
+
+This skill transforms targets into findings. It enforces actionability: every finding should have a concrete problem, code evidence, suggested fix, optional suggested test, and confidence. It also regulates tone. A review comment should be direct and technical, not vague or performative.
+
+The skill uses the target model as a source of discipline. The generated finding should preserve the target id, file, line or hunk, and category unless there is a clear reason to drop the finding. It should not wander into unrelated files or invent a larger design critique that was not supported by the target evidence. This is one of the main advantages of separating target selection from finding generation: the finding is grounded in a prior model instance.
+
+The suggested test field is optional but valuable. Many review comments are easier to evaluate when they identify missing behavior that can be tested. This aligns with \ccrab{}'s broader philosophy of connecting review comments to executable tests, even though this project does not generate tests.
+
+\subsection{Validation and Repair Skill}
+
+The repair skill is structural, not creative. It may normalize aliases, remove extra fields, map obvious categories, and recover line numbers from diff hunk headers. It may not invent new review content. This distinction is crucial: repair should improve model conformance, not silently manufacture evidence.
+
+This skill is also a guard against over-reliance on model obedience. Real LLMs may return Markdown fences, explanatory text, extra fields, or informal labels. The parser and repair logic accept common harmless variations, but the skill makes clear that semantic invention is not allowed. The result is a fail-safe behavior: if the system cannot recover a valid finding, it exports no finding and records the failure.
+
+\subsection{Self-Check Skill}
+
+The self-check skill rejects weak findings before export. It checks location, evidence, problem specificity, fix specificity, category validity, exportability, and confidence. It prefers fewer high-quality findings over many weak comments, matching modern code review guidance that review noise can harm developer trust.
+
+Self-check is the place where the agent applies an internal quality threshold. A finding such as ``consider improving this code'' should be rejected because it is generic. A finding without a file or hunk should be rejected because it cannot be exported to a useful review location. A finding that lacks a specific fix may be downgraded or dropped. These rules make the first-version agent conservative, which is visible in the experiment results. The design choice is intentional: a code review agent that produces too much noise can be worse than one that stays silent.
+
+\subsection{Skill Evolution}
+
+The current skills were improved after reviewing LLM prompting guidance, code review best practices, and model-driven engineering principles. The most useful next step is modest: add a few skill-specific fixtures with positive and negative examples, so changes to target-location and self-check behavior can be tested before another real-model batch run.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Self-Check Model",
+  "type": "object",
+  "required": ["passed", "accepted_findings", "rejected_findings", "errors"],
+  "additionalProperties": false,
+  "properties": {
+    "passed": {"type": "boolean"},
+    "accepted_findings": {"type": "array"},
+    "rejected_findings": {"type": "array"},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

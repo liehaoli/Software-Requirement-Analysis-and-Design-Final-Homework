@@ -1,0 +1,225 @@
+﻿\appendix
+
+\section{Appendix: Core Schemas}
+
+This appendix collects material that is useful for reproduction but would interrupt the main argument if placed in the body of the report. The first group of artifacts is the schema set. These schemas are not decorative documentation; they are the lightweight metamodels of the project. They define what counts as a valid canonical case, review context, target location, finding, self-check result, and traceability record. In other words, they specify the shape of the runtime models that make the system model-driven rather than merely prompt-driven.
+
+The project defines JSON schemas for six model families: the Canonical Review Case Model, the Review Context Model, the Review Target Location Model, the Review Finding Model, the Self-Check Model, and the Review Traceability Model. Together, these schemas cover the entire path from benchmark input to exported review finding. The canonical schema protects the workflow from raw dataset variation; the context, target, and finding schemas define the semantic review pipeline; the self-check schema records internal quality decisions; and the traceability schema links final results back to the transformations that produced them.
+
+Table~\ref{tab:schema-purpose} summarizes why each schema exists. The table is intentionally written at the level of responsibility rather than field-by-field detail. The full schema files are part of the repository, while the report uses this table to explain how each schema contributes to the method.
+
+\begin{longtable}{p{0.28\linewidth}p{0.62\linewidth}}
+  \caption{Schema purposes.}
+  \label{tab:schema-purpose}\\
+  \toprule
+  Schema & Purpose \\
+  \midrule
+  Canonical Review Case Model & Defines the stable input boundary after raw \ccrab{} normalization. \\
+  Review Context Model & Captures the agent's interpretation of the change and unavailable context. \\
+  Review Target Location Model & Represents candidate comment anchors before final wording is generated. \\
+  Review Finding Model & Represents actionable review comments with evidence, fix, test, and confidence fields. \\
+  Self-Check Model & Records internal quality-gate decisions. \\
+  Review Traceability Model & Links cases, intermediate models, exported findings, prompts, and raw outputs. \\
+  \bottomrule
+\end{longtable}
+
+\section{Appendix: Important CLI Commands}
+
+The commands in this appendix are the exact command shapes used to run the final experiment. They are included for reproducibility and for presentation preparation. The commands are not meant to introduce new methodology beyond Sections~\ref{sec:harness} and~\ref{sec:experiments}; rather, they show how the method is operationalized from the command line. All real-model commands assume that API credentials are provided through environment variables, not through configuration files or LaTeX artifacts.
+
+\subsection{Hybrid Quality Filtering}
+
+The quality-filtering command constructs the proxy evaluation set from the \ccrab{} Stage 4 artifact. It first applies structural checks and then, in hybrid mode, asks a judge model whether each reference comment is specific, code-grounded, actionable, and suitable for BLEU and location evaluation. The command writes both a filtered JSONL file and a detailed JSON report, allowing the filtering process to be audited later.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli filter-ccrab-quality \
+  --source benchmark/ccrab_dataset/results_pipeline_funnel/stage4_agent_resolved.jsonl \
+  --output benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --report experiments/eval_reports/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7_report.json \
+  --judge-mode hybrid \
+  --model-profile openai_compatible \
+  --model claude-opus-4-7 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1 \
+  --min-score 0.75 \
+  --min-text-tokens 8 \
+  --line-tolerance 5 \
+  --max-diff-chars 6000
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Batch Pure-LLM Run}
+
+The pure-LLM batch command runs the baseline on the filtered cases. This baseline uses the same canonical input model and the same \ccrab{} output adapter as the model-driven agent, but it skips skills, context modeling, target-location modeling, and finding-model transformations. Keeping the same output boundary is essential because the later evaluator should compare review methods, not file formats.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli batch \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --mode pure-llm \
+  --tool-name pure-llm-gpt-5.5-filtered-stage4 \
+  --output-dir experiments/harness_runs \
+  --model-profile openai_compatible \
+  --model gpt-5.5 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Single Case Model-Driven Run}
+
+The single-case command is useful as a smoke test. It runs the model-driven graph on one selected case with the deterministic mock model. This checks whether normalization, skill loading, graph execution, parsing, validation, self-check, and output conversion work end to end without spending real model tokens. It is the command a new user should try before running a full batch.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli run \
+  --mode model-driven \
+  --case-id sample-001 \
+  --case-file benchmark/sample_ccrab_cases.jsonl \
+  --tool-name model-driven \
+  --output experiments/ccrab_tool_results/model-driven/sample-001/result.json \
+  --model-profile mock \
+  --mock
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Batch Model-Driven Run}
+
+The model-driven batch command runs the full graph over a JSONL file. In mock mode it is mainly a regression test for the harness and graph; in real-model mode it is the experimental condition reported in the main evaluation. The important point is that the batch command persists rendered prompts, raw outputs, parsed model instances, validation results, self-check results, traceability records, and final \ccrab{} result JSON for every case.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli batch \
+  --cases benchmark/sample_ccrab_cases.jsonl \
+  --mode model-driven \
+  --tool-name model-driven \
+  --output-dir experiments/harness_runs \
+  --model-profile mock \
+  --mock \
+  --max-retries 2
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{Lightweight Evaluation}
+
+The lightweight evaluation command reads completed \ccrab{} result files and computes BLEU, location precision, and reference-location recall. It does not call the generation model and does not modify results. This separation makes the experiment easier to audit: once result JSON files are produced, the evaluator can be rerun with the same tolerance setting to reproduce the reported proxy metrics.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli eval-lightweight \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --results experiments/harness_runs/merged_model-driven-gpt-5.5-filtered-stage4_20260515 \
+  --tool-name model-driven-gpt-5.5-filtered-stage4 \
+  --output experiments/eval_reports/model-driven-gpt-5.5-filtered-stage4_merged_eval.json \
+  --line-tolerance 5
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\subsection{LAURA-Style LLM-as-Judge Evaluation}
+
+The LAURA-style judge command provides a second evaluation lens. It reads the same completed result directories as the lightweight evaluator but asks a separate judge model to score readability, relevance, brevity, sufficiency, operability, and usefulness category. Because the judge is post-hoc, it cannot improve or repair the agent outputs; it only provides an additional quality assessment for the report.
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash]
+python -m mdcr_agent.cli judge-laura \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --results experiments/harness_runs/merged_model-driven-gpt-5.5-filtered-stage4_20260515 \
+  --tool-name model-driven-gpt-5.5-filtered-stage4 \
+  --output experiments/eval_reports/model-driven-gpt-5.5-filtered-stage4_laura_judge_claude-opus-4-7.json \
+  --model-profile openai_compatible \
+  --model claude-opus-4-7 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1 \
+  --max-diff-chars 6000
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+\section{Appendix: Reproducibility Checklist}
+
+The following checklist summarizes how to reproduce the final experiment from a fresh checkout. It is written as a practical workflow rather than a conceptual description. The most important reproducibility principle is to keep generation, filtering, evaluation, and report generation separate. This prevents accidental leakage of reference comments into prompts and makes it possible to rerun only the stage that changed.
+
+\begin{longtable}{p{0.24\linewidth}p{0.66\linewidth}}
+  \caption{Reproducibility workflow.}
+  \label{tab:repro-workflow}\\
+  \toprule
+  Step & Purpose \\
+  \midrule
+  Install dependencies & Install Python dependencies with \codepath{pip install -r requirements.txt}. This prepares LangGraph, JSON Schema, PyYAML, pytest, and evaluation libraries. \\
+  Prepare \ccrab{} data & Clone or place the \ccrab{} dataset under \codepath{benchmark/ccrab_dataset/}. The final experiment uses the Stage 4 agent-resolved file. \\
+  Configure credentials & Set environment variables for the OpenAI-compatible endpoint and API key. Credentials should not be written into config files, prompts, reports, or manifests. \\
+  Build proxy dataset & Run the hybrid quality filter on Stage 4 \ccrab{} cases. This creates the fixed filtered JSONL file used by both compared methods. \\
+  Run model-driven mode & Run the model-driven batch on the filtered file. This produces intermediate semantic models, validation results, self-check results, traces, and final \ccrab{} result JSON. \\
+  Run pure-LLM mode & Run the pure-LLM batch on the same filtered file. This keeps the input and output boundaries identical while removing the model-driven intermediate transformations. \\
+  Merge partial runs & Merge partial run directories if API quota requires multiple runs. The merged directory should contain one result directory for each filtered case. \\
+  Run lightweight evaluation & Run \texttt{eval-lightweight} for both result directories. This computes BLEU, location precision, and reference-location recall. \\
+  Run judge evaluation & Run \texttt{judge-laura} for both result directories. This produces readability, relevance, brevity, sufficiency, operability, and usefulness-category scores. \\
+  Update report artifacts & Copy final evaluation JSON files into \codepath{report/mdcr_report/artifacts/} and regenerate PDF figures with \codepath{python report/mdcr_report/figures_src/generate_pdf_figures.py}. \\
+  Compile report & Compile the LaTeX report on Overleaf or a local TeX installation. The Overleaf archive includes the figures and selected repository artifacts needed for compilation. \\
+  \bottomrule
+\end{longtable}
+
+\section{Appendix: Metric Interpretation Guide}
+
+Table~\ref{tab:metric-guide} is a compact interpretation guide for the metrics used in the report. It complements the fuller discussion in Section~\ref{sec:harness}. The table is useful when reading the result tables because each metric has a different denominator and failure mode. For example, location precision is computed over predictions, while reference-location recall is computed over human reference comments; comparing the two without this distinction can lead to misleading conclusions.
+
+\begin{longtable}{p{0.22\linewidth}p{0.30\linewidth}p{0.34\linewidth}}
+  \caption{Interpretation of reported metrics.}
+  \label{tab:metric-guide}\\
+  \toprule
+  Metric & What it measures & Main limitation \\
+  \midrule
+  BLEU & Lexical overlap between generated finding descriptions and reference comments. & Penalizes semantically equivalent wording. \\
+  Location precision & Fraction of exported findings located near a reference comment. & Does not measure whether missing references were covered. \\
+  Reference-location recall & Fraction of reference locations matched by at least one finding. & Does not measure text quality or fix usefulness. \\
+  Readability & Judge-rated clarity of the generated review. & Depends on judge model behavior. \\
+  Relevance & Judge-rated alignment with changed code and reference concern. & May be affected by prompt wording and judge bias. \\
+  Brevity & Judge-rated conciseness. & A very brief comment can still be insufficient. \\
+  Sufficiency & Judge-rated completeness of the explanation. & Does not prove a downstream patch would pass tests. \\
+  Operability & Judge-rated actionability for a developer or repair agent. & Still only a proxy for actual repair success. \\
+  I-Score & Fraction of judged cases classified as Instrumental. & Coarse category; ignores partial usefulness. \\
+  IH-Score & Fraction classified as Instrumental or Helpful. & May reward weak but related comments. \\
+  M-Score & Fraction classified as Misleading. & Includes zero-output cases and irrelevant outputs. \\
+  \bottomrule
+\end{longtable}
+
+\section{Appendix: Mapping to Course Report Requirements}
+
+Table~\ref{tab:course-coverage} maps the report back to the course requirements. This appendix exists because the report is written in a research-paper style, while the course deliverable also needs to show explicit coverage of required items. The table therefore acts as a reader's guide: it tells the instructor where to find the topic motivation, intelligent model-driven method, technical details, evaluation comparison, and innovation points.
+
+\begin{longtable}{p{0.24\linewidth}p{0.66\linewidth}}
+  \caption{Course requirement coverage.}
+  \label{tab:course-coverage}\\
+  \toprule
+  Requirement & Coverage in this report \\
+  \midrule
+  Topic selection & Sections~\ref{sec:background} and~\ref{sec:problem} explain why code review and \ccrab{} are suitable for a graduate software engineering project. \\
+  Intelligent model-driven method & Sections~\ref{sec:method},~\ref{sec:architecture}, and~\ref{sec:skills} define the model sequence, transformations, skills, schemas, validation, self-check, and traceability. \\
+  Technical implementation details & Section~\ref{sec:implementation} describes adapters, prompt rendering, parsers, schemas, model routing, mock execution, output adapters, evaluators, and tests. \\
+  Experimental evaluation & Sections~\ref{sec:harness} and~\ref{sec:experiments} describe data filtering, batch execution, BLEU, location metrics, LAURA-style judge scores, and comparison with the pure-LLM baseline. \\
+  Innovation or improvement & The report proposes skills as model transformation specifications and adds traceability, validation, repair, self-check, and a reproducible harness around LLM-based code review. \\
+  \bottomrule
+\end{longtable}
+
+\section{Appendix: Course Presentation Checklist}
+
+The PPT can reuse the following structure. The presentation should not attempt to repeat every implementation detail in the report. A clearer strategy is to tell one story: code review is hard to automate with a single prompt; the project converts review into explicit software engineering models; LangGraph executes the transformations; the harness makes the experiment reproducible; and the evaluation compares the model-driven process with a pure-LLM baseline.
+
+\begin{longtable}{p{0.26\linewidth}p{0.64\linewidth}}
+  \caption{Suggested presentation flow.}
+  \label{tab:ppt-flow}\\
+  \toprule
+  Slide block & Main message \\
+  \midrule
+  Topic and motivation & Explain why code review is a meaningful software engineering activity and why \ccrab{} gives the project a realistic benchmark setting. The audience should understand that the task is not generic text generation but PR-level review. \\
+  Problem statement & Show why pure prompt review is opaque and unstable. A single output JSON can hide mistakes in context understanding, target selection, and actionability. \\
+  Proposed method & Present the intelligent model-driven pipeline from canonical case to context, target locations, findings, validation, self-check, export, and traceability. \\
+  Architecture & Use the system architecture figure to explain LangGraph nodes, schemas, skills, model routing, and the harness. Emphasize boundaries rather than implementation trivia. \\
+  Main contribution & Highlight skills as model transformation specifications and the traceability model as the mechanism that makes review outputs auditable. \\
+  Experimental comparison & Report model-driven versus pure-LLM results using BLEU, location metrics, and LAURA-style judge scores. Use one case study to make the process difference concrete. \\
+  Limitations and future work & State the proxy-evaluation boundary and describe future work on stronger target recall, better repair, and full test-based evaluation. \\
+  \bottomrule
+\end{longtable}

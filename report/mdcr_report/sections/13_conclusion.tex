@@ -1,0 +1,9 @@
+﻿\section{Conclusion}
+
+This report presented \projectname{}, a LangGraph-based code review agent that applies an intelligent model-driven method to \ccrab{}-style review tasks. The project treats code review as a sequence of explicit software engineering models rather than a single LLM prompt. Raw benchmark data is normalized into a canonical model, transformed into context, target, and finding models, validated, repaired, self-checked, exported, and recorded in a traceability model.
+
+The main value of the project is architectural. It shows how MDE concepts such as model transformation, validation, and traceability can organize LLM-based software engineering agents. The pure-LLM baseline remains important for comparison, but the model-driven workflow provides richer artifacts and stronger debugging support. In the filtered Stage 4 proxy experiment, the model-driven agent improves location precision, reference-location recall, and LAURA-style relevance and operability over the pure-LLM baseline, although the baseline obtains slightly higher BLEU.
+
+The empirical results should be interpreted carefully. They do not show that the first-version agent is a strong code reviewer in absolute terms. Both modes produce many zero-finding cases and low judge scores. What the results do show is more specific: under the same input and output boundaries, the model-driven formulation shifts quality toward better location grounding and slightly better judge-rated usefulness. This is aligned with the design goal.
+
+Future work should focus on three items: reducing zero-finding cases through better target recall and repair, running the official \ccrab{} Docker evaluation when infrastructure permits, and adding ablations for target-location modeling, self-check, and skill variants. These follow-ups would test which parts of the architecture contribute most to review quality without expanding the project in too many directions.

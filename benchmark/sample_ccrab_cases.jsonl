@@ -1,0 +1,2 @@
+{"case_id":"sample-001","instance_id":"reviewbench/demo__repo-001","repo":"demo/repo","pull_request":{"title":"Fix item parser","body":"This PR changes item access behavior."},"patch":"diff --git a/src/foo.py b/src/foo.py\n@@ -1,4 +1,6 @@\n def first_item(items):\n+    value = items[0]\n+    return value\n-    return items[0]\n","reference_review_comments":[{"body":"This still does not handle empty lists.","path":"src/foo.py","line":2}],"tests":[{"test_id":"T001","test_type":"behavioral"}]}
+

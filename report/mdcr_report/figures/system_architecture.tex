@@ -1,0 +1,16 @@
+\begin{tabular}{ccc}
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Benchmark Input}\\ \ccrab{} JSONL\\ stage files}}&
+\(\longrightarrow\)&
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Input Boundary}\\ CCRABAdapter\\ Canonical Model}}\\[0.8em]
+&& \(\downarrow\)\\[-0.1em]
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Local Knowledge}\\ SKILL.md\\ schemas\\ prompts}}&
+\(\longrightarrow\)&
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{LangGraph Agent}\\ model-driven path\\ pure-LLM path}}\\[0.8em]
+&& \(\downarrow\)\\[-0.1em]
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Experiment Harness}\\ prompts\\ raw outputs\\ parsed models}}&
+\(\longleftarrow\)&
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Output Boundary}\\ \ccrab{} result.json\\ traceability model}}\\[0.8em]
+&& \(\downarrow\)\\[-0.1em]
+&&
+\fbox{\parbox{0.26\linewidth}{\centering \textbf{Evaluation}\\ BLEU\\ location metrics\\ LAURA-style judge}}
+\end{tabular}

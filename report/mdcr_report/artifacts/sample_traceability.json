@@ -1,0 +1,107 @@
+{
+  "case_id": "sample-001",
+  "dropped_findings": [],
+  "errors": [],
+  "links": [
+    {
+      "case_id": "sample-001",
+      "category": "Robustness",
+      "evidence": "The changed line assigns `value = items[0]`, which raises IndexError when `items` is empty.",
+      "exported": true,
+      "exported_index": 0,
+      "file": "src/foo.py",
+      "finding_id": "F001",
+      "hunk_header": "@@ -1,4 +1,6 @@",
+      "line": 2,
+      "problem": "The function still reads `items[0]` without handling an empty input list.",
+      "prompt_keys": [
+        "finding_prompt",
+        "review_context_prompt",
+        "self_check_prompt",
+        "target_location_prompt"
+      ],
+      "raw_output_keys": [
+        "finding",
+        "review_context",
+        "target_location"
+      ],
+      "self_check_status": "accepted",
+      "source_target": {
+        "category": "Robustness",
+        "evidence_needed": "Behavior for empty input should be defined or tested.",
+        "file": "src/foo.py",
+        "hunk_header": "@@ -1,4 +1,6 @@",
+        "line": 2,
+        "priority": "high",
+        "rationale": "The added line `value = items[0]` can raise IndexError when items is empty.",
+        "suspected_concern": "The changed code still indexes the first item without guarding empty lists.",
+        "target_id": "T001"
+      },
+      "target_id": "T001",
+      "trace_id": "TR001",
+      "validation_status": "passed"
+    }
+  ],
+  "run_mode": "model-driven",
+  "source_format": "ccrab",
+  "task_type": "agent_review",
+  "transformations": [
+    {
+      "errors": [],
+      "input_model": "c-CRAB raw case",
+      "name": "normalize_ccrab_case",
+      "output_model": "Canonical Review Case Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Canonical Review Case Model",
+      "name": "build_review_context_model",
+      "output_model": "Review Context Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Review Context Model",
+      "name": "locate_review_targets",
+      "output_model": "Review Target Location Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Review Target Location Model",
+      "name": "generate_review_findings",
+      "output_model": "Review Finding Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Review Finding Model",
+      "name": "validate_and_repair",
+      "output_model": "Validated Review Finding Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Validated Review Finding Model",
+      "name": "self_check_findings",
+      "output_model": "Self-Check Model",
+      "status": "completed",
+      "warnings": []
+    },
+    {
+      "errors": [],
+      "input_model": "Review Finding Model",
+      "name": "convert_to_ccrab_tool_result",
+      "output_model": "c-CRAB-compatible Tool Result",
+      "status": "completed",
+      "warnings": []
+    }
+  ],
+  "warnings": []
+}

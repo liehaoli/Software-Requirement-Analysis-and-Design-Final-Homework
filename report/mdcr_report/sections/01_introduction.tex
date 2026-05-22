@@ -1,0 +1,50 @@
+﻿\section{Introduction}
+
+Modern software development relies heavily on code review. Before code is merged, reviewers inspect a change, identify possible defects, ask for tests, check design consistency, and protect long-term maintainability. In industrial settings, code review is not only a defect-detection activity but also a knowledge-sharing and quality-control process. Studies of modern code review report that developers expect code review to find defects, improve code quality, transfer knowledge, and maintain team standards~\cite{bacchelli2013expectations,sadowski2018modern}. Other empirical studies show that contemporary review practices have converged across projects, that review participation and coverage are associated with software quality, and that many fixed review problems involve maintainability and evolvability rather than only crashing defects~\cite{rigby2013convergent,mcintosh2014impact,beller2014modern}. Google engineering guidance similarly emphasizes design, functionality, complexity, tests, naming, comments, documentation, and overall code health as central review concerns~\cite{googleReviewGuide,googleReviewLookingFor}.
+
+Code review is a suitable topic for a graduate software engineering project because it sits at the intersection of program comprehension, requirements reasoning, human communication, and empirical evaluation. A review comment is not useful merely because it is syntactically well formed. It must be attached to a meaningful location, grounded in a concrete code change, calibrated to the severity of the issue, and written in a way that a developer can act on. These properties are difficult to obtain from a single black-box generation step, but they are natural to express as software engineering models. This makes code review a strong testbed for asking whether intelligent model-driven methods can improve the controllability and auditability of LLM-based tools.
+
+Large language models (LLMs) make automated code review newly plausible. They can read diffs, summarize changes, produce natural-language comments, and sometimes detect subtle risks. However, a direct LLM prompt such as ``review this diff'' has three limitations. First, its intermediate reasoning is hidden: a final comment does not reveal how the model understood the pull request, why it chose a location, or how it mapped a concern to a category. Second, the output is often structurally unstable: models may invent fields, use informal labels such as ``nit'', omit line numbers, or produce comments that are stylistically fluent but not actionable. Third, evaluation is difficult: textual similarity alone is insufficient, while dynamic test-based evaluation requires substantial infrastructure.
+
+The project uses \ccrab{} to make that evaluation problem concrete. \ccrab{}, short for the Code Review Agent Benchmark, treats code review as a pull-request-level agent task: human review comments are converted into executable tests, tool findings are passed to a downstream coding agent, and the resolved patch is evaluated by those tests~\cite{ccrab2026}. That benchmark framing is useful here because it distinguishes a review finding from a final patch and requires exported findings to retain review-relevant location and description information. The full official pipeline also brings substantial Docker, repository-reconstruction, and downstream-resolution cost, so this course project adopts the \ccrab{} input and output boundary before using lighter proxy metrics for the experiment.
+
+Accordingly, \textit{\ccrab{}-style} does not mean an invented generic review dataset. It means data normalized from released \ccrab{} artifacts, or a compatible case record with the same pull-request review role, that is parsed through the defensive \ccrab{} adapter and exported as \ccrab{}-compatible tool result JSON. The distinction matters: \ccrab{} names the benchmark and its test-based evaluation idea, while \ccrab{}-style names the subset of its data interface implemented by this first agent version.
+
+This course project addresses these limitations by applying an intelligent model-driven method to code review. In classical model-driven engineering (MDE), software artifacts are represented as models, and development proceeds through model transformations, validation, traceability, and code or artifact generation~\cite{omgMDA,schmidt2006mde,selic2003pragmatics,sendall2003transformation,bezivin2005models,france2007model,mens2006taxonomy}. We reinterpret this idea for LLM-based code review. Instead of asking a model for a final answer in one step, we define explicit review models and ask the LLM to perform controlled transformations between them.
+
+The resulting system, \projectname{}, is a Python 3.11+ LangGraph agent that consumes \ccrab{}-style benchmark input and emits \ccrab{}-compatible tool result JSON. The first version deliberately avoids the full official \ccrab{} Docker evaluation pipeline. It focuses on a defensible research question:
+
+\begin{quote}
+Can a code review agent be made more auditable and experimentally controllable by representing review as a sequence of explicit model transformations rather than a single LLM prompt?
+\end{quote}
+
+The project is therefore not mainly an exercise in writing a longer prompt. \textbf{Its central design decision is to make the review process visible as data.} The raw benchmark case is first normalized into a canonical model; the agent then builds a review context, selects target locations, generates findings, validates and repairs model instances, applies self-check, exports a benchmark-compatible result, and records traceability. This design gives the report something concrete to compare against a pure-LLM baseline: two different process architectures that share the same input and output boundaries.
+
+\subsection{Course Requirement Mapping}
+
+Table~\ref{tab:course-mapping} maps the required course report contents to sections of this report. This makes the report readable as both a research paper and a course deliverable.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Mapping from course requirements to report sections.}
+  \label{tab:course-mapping}
+  \begin{tabular}{p{0.32\linewidth}p{0.58\linewidth}}
+    \toprule
+    Course requirement & Report coverage \\
+    \midrule
+    Topic selection & Sections~\ref{sec:background} and~\ref{sec:problem} explain why code review and \ccrab{} are suitable. \\
+    Intelligent model-driven solution & Section~\ref{sec:method} defines the model-driven review pipeline and transformation rules. \\
+    Technical implementation & Sections~\ref{sec:architecture},~\ref{sec:skills}, and~\ref{sec:implementation} describe LangGraph, adapters, schemas, skills, prompts, validation, self-check, traceability, and CLI. \\
+    Experimental evaluation & Sections~\ref{sec:harness} and~\ref{sec:experiments} compare model-driven mode with pure-LLM mode using a common harness and lightweight metrics. \\
+    Highlight contribution & Sections~\ref{sec:method},~\ref{sec:skills}, and~\ref{sec:traceability} emphasize the new model-driven review process and traceability model. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Contributions}
+
+This project makes four connected contributions. First, it formulates code review as a model-driven process rather than a single prompt: context understanding, target location, finding generation, validation, repair, self-check, export, and traceability are represented as explicit semantic models and transformations. Second, it implements that formulation as a LangGraph agent for the \ccrab{} review-case interface, including a defensive input adapter for \ccrab{}-style data, a canonical schema, deterministic mock model, real-model routing, prompt persistence, and \ccrab{}-compatible result export. Third, it treats skills as transformation specifications rather than prompt fragments; each skill describes its input model, output model, transformation rule, validation expectations, and failure handling. Finally, it provides a reproducible experimental harness and proxy evaluators, including BLEU, location precision, reference-location recall, and LAURA-style LLM-as-judge scores.
+
+\subsection{Report Organization}
+
+Section~\ref{sec:background} reviews code review, LLM review agents, \ccrab{}, MDE, and agent harness concepts. Section~\ref{sec:problem} defines the project problem and requirements. Section~\ref{sec:method} presents the intelligent model-driven method. Section~\ref{sec:architecture} describes the architecture. Section~\ref{sec:skills} discusses skill design. Section~\ref{sec:implementation} gives technical details. Section~\ref{sec:harness} explains the harness and evaluation design. Section~\ref{sec:experiments} reports the filtered Stage 4 experiment and model-driven versus pure-LLM comparison. The remaining sections discuss related work, threats, conclusion, and appendices.

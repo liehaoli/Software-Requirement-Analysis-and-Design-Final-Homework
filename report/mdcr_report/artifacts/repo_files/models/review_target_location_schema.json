@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review Target Location Model",
+  "type": "object",
+  "required": ["targets"],
+  "additionalProperties": false,
+  "properties": {
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "file", "category", "suspected_concern", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "target_id": {"type": "string", "minLength": 1},
+          "file": {"type": ["string", "null"]},
+          "line": {"type": ["integer", "null"], "minimum": 1},
+          "hunk_header": {"type": ["string", "null"]},
+          "category": {
+            "type": "string",
+            "enum": [
+              "Functional Correctness",
+              "Testing",
+              "Robustness",
+              "Compatibility",
+              "Documentation",
+              "Design",
+              "Error Handling",
+              "Maintainability",
+              "Efficiency",
+              "Security"
+            ]
+          },
+          "suspected_concern": {"type": ["string", "null"]},
+          "rationale": {"type": ["string", "null"]},
+          "evidence_needed": {"type": ["string", "null"]},
+          "priority": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,124 @@
+﻿\section{Intelligent Model-Driven Method}
+\label{sec:method}
+
+\subsection{Overview}
+
+The proposed method is an intelligent model-driven review pipeline. It uses LLMs as transformation engines, but the transformations are constrained by software engineering models, schemas, skills, validation, repair, and traceability. Figure~\ref{fig:pipeline} shows the conceptual flow.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/model_driven_workflow.pdf}
+  \caption{Model-driven code review pipeline.}
+  \Description{A pipeline diagram showing raw c-CRAB input transformed into canonical cases, semantic review models, validation, self-check, and c-CRAB output, with a shorter pure-LLM baseline path.}
+  \label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:model-relations} shows how the three semantic review models relate to the traceability model. The context model captures what changed, the target-location model captures where the review should attach, and the finding model captures what should be said. The traceability model then records how these model instances led to the exported result.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/model_relations.pdf}
+  \caption{Relations among semantic review models and traceability.}
+  \Description{A diagram showing the review context model, target-location model, finding model, validation and self-check steps, and their links to the traceability model.}
+  \label{fig:model-relations}
+\end{figure}
+
+\subsection{Model Transformation View}
+
+The workflow can be written as a sequence of transformations:
+
+\begin{equation}
+R_{\ccrab{}} \xrightarrow{T_0} C \xrightarrow{T_1} X \xrightarrow{T_2} L \xrightarrow{T_3} F \xrightarrow{T_4} F' \xrightarrow{T_5} O
+\end{equation}
+
+where \(R_{\ccrab{}}\) is the raw benchmark case, \(C\) is the \canonmodel{}, \(X\) is the \contextmodel{}, \(L\) is the \targetmodel{}, \(F\) is the initial \findingmodel{}, \(F'\) is the validated and self-checked finding set, and \(O\) is the exported \ccrab{} tool result. A final transformation \(T_6\) creates the \tracemodel{} by linking the intermediate models and output entries.
+
+This notation separates responsibilities. \(T_0\) is deterministic: it adapts an external \ccrab{} record into the canonical model. \(T_1\), \(T_2\), and \(T_3\) are intelligent transformations: they ask an LLM, guided by skills, to understand the change, locate review targets, and generate findings. \(T_4\) validates, repairs, and self-checks candidate model instances. \(T_5\) compresses the richer internal finding model into the \ccrab{} tool-result shape. \(T_6\) records how the intermediate artifacts led to each exported result.
+
+The pure-LLM baseline replaces \(T_1\), \(T_2\), and \(T_3\) with one direct transformation from \(C\) to \(F\). The baseline is therefore not merely a weaker prompt; it is a different process model. This makes the comparison meaningful for a software engineering course: the experiment compares two process architectures under the same input and output boundaries.
+
+\subsection{A Concrete Transformation Example}
+
+Table~\ref{tab:concrete-transformation-example} shows one actual model-driven run from the filtered \ccrab{} Stage 4 experiment. The case is \codepath{python-telegram-bot__python-telegram-bot-3514@d5c0a5c}. The patch adds an early check on \texttt{keyboard[0][0]} in \codepath{telegram/_utils/markup.py}. The human reference points out that the row type has not yet been established, so an input such as \texttt{[1]} can raise an exception. The table does not show every field; it shows the chain of runtime model instances that the harness saved.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Concrete model chain for one \ccrab{} case.}
+  \label{tab:concrete-transformation-example}
+  \begin{tabular}{p{0.19\linewidth}p{0.34\linewidth}p{0.37\linewidth}}
+    \toprule
+    Artifact & Selected content & Why it matters \\
+    \midrule
+    Raw \ccrab{} case & \texttt{instance\_id}: \codepath{python-telegram-bot-3514@d5c0a5c}; patch adds \texttt{keyboard[0][0]}; reference location is \codepath{telegram/_utils/markup.py}:44. & External benchmark fields are unstable and may use nested commit structures, so they are handled only by the adapter. \\
+    \canonmodel{} & \texttt{case\_id} is stabilized; \texttt{source\_format=ccrab}; \texttt{task\_type=agent\_review}; changed files include \codepath{telegram/_utils/markup.py} and two tests; original raw fields are preserved in metadata. & Downstream nodes see a uniform case model, not raw benchmark aliases. \\
+    \targetmodel{} & Target \texttt{T001}: file \codepath{telegram/_utils/markup.py}, line 44, category \texttt{Robustness}; concern: direct \texttt{keyboard[0][0]} indexing can fail for empty keyboards or empty first rows. & The agent first creates a review anchor before writing a final comment. This is the main difference from direct generation. \\
+    \findingmodel{} & Finding \texttt{F001}: problem is possible \texttt{IndexError}; evidence is the new indexing before row validation; fix is to iterate over rows/buttons or guard empty inputs; test suggestion covers \texttt{[]} and \texttt{[[]]}. & The finding is no longer free text only; it has separable problem, evidence, fix, test, confidence, and target linkage. \\
+    Exported result & \ccrab{} result entry: \texttt{file=telegram/\_utils/markup.py}, \texttt{line=44}, \texttt{type=Robustness}, \texttt{description=Problem + Evidence + Suggested fix + Suggested test}. & The richer internal model is compressed into the benchmark-compatible format. \\
+    \tracemodel{} & Trace \texttt{TR001} links \texttt{case\_id}, \texttt{target\_id=T001}, \texttt{finding\_id=F001}, validation status \texttt{passed}, self-check status \texttt{accepted}, and the prompt/raw-output keys. & A final review comment can be traced back to the models and prompts that produced it. This is the practical meaning of model-driven auditability. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+This example sharpens the term \textit{model-driven}. The method is not defined by the presence of JSON alone. It is defined by typed intermediate artifacts, explicit transformation boundaries, validation at each boundary, and trace links between the exported result and the model instances that produced it. A direct prompt can produce a JSON object with \texttt{file}, \texttt{line}, and \texttt{description}; it does not produce \texttt{T001}, \texttt{F001}, \texttt{TR001}, or the transformation log connecting them.
+
+\subsection{Model Invariants}
+
+The workflow maintains several invariants. The case id remains stable from normalization through export, allowing prompts, raw outputs, parsed models, traces, and result JSON files to be joined after a run. Reference comments and available tests may exist in the canonical case for evaluation, but they are not rendered into generation prompts. Exported findings should include a file and line or hunk, use an allowed category, and include code-based evidence. Failed validation, repair, self-check, or export is recorded rather than silently ignored.
+
+These invariants are implemented through schemas, prompt rendering rules, parser behavior, self-check rules, and output adapter checks. They are deliberately simple. The first version does not attempt full formal verification. Instead, it uses lightweight runtime validation to keep the agent's behavior inspectable.
+
+\subsection{Canonical Review Case Model}
+
+The \canonmodel{} is the boundary between external benchmark data and internal workflow logic. Raw \ccrab{} fields are allowed only in the adapter and normalizer. The workflow consumes only the canonical model. This design isolates field variation in benchmark files and prevents downstream nodes from depending on unstable raw schema details.
+
+The canonical model includes case identity, source format, task type, repository, pull request metadata, diff, changed files, reference comments, available tests, and metadata. Only \texttt{case\_id}, \texttt{source\_format}, \texttt{task\_type}, \texttt{diff}, and \texttt{metadata} are required. Optional fields are omitted from prompts when empty, preventing prompt pollution such as ``Pull Request Description: None''.
+
+The canonical model is intentionally permissive. Most fields are optional because real benchmark artifacts vary across preprocessing and funnel stages. For example, a stage file may contain \texttt{patch}, \texttt{diff}, \texttt{pull\_request\_diff}, or nested commit fields. The adapter maps these variants into a stable representation. Unrecognized raw fields are preserved under \texttt{metadata.original\_case}. This prevents silent information loss and allows future versions to recover additional context without changing the workflow interface.
+
+The canonical model is also an experimental boundary. It may contain reference comments for evaluation, but the prompt manager excludes them from generation prompts.
+
+\subsection{\contextmodel{}}
+
+The \contextmodel{} summarizes the review situation. It preserves trace identity, records changed files and hunk summaries, infers a review goal, and lists assumptions or unavailable context. Its purpose is not to find bugs directly. It provides a stable model for later target selection.
+
+This separation is important. A reviewer first understands a change before deciding where to comment. By making context understanding explicit, the workflow can inspect whether later findings are grounded in the right change interpretation.
+
+The context model is not expected to be exhaustive. It records what can be inferred from the diff and what cannot be known. For example, if the diff changes a parser but no call sites are available, the context model may state that caller expectations are unavailable. In practice, this reduced overconfident comments based on missing context.
+
+\subsection{\targetmodel{}}
+
+The \targetmodel{} identifies where review comments should be placed. It contains target id, file, line, hunk header, category, suspected concern, rationale, evidence needed, and priority. This model distinguishes review target location from bug localization. A review target is a comment anchor: it may be a changed line, nearby context line, or hunk.
+
+The allowed categories are \texttt{Functional Correctness}, \texttt{Testing}, \texttt{Robustness}, \texttt{Compatibility}, \texttt{Documentation}, \texttt{Design}, \texttt{Error Handling}, \texttt{Maintainability}, \texttt{Efficiency}, and \texttt{Security}. The taxonomy is intentionally small. It is broad enough to cover common code review concerns, but small enough that validation and evaluation remain tractable.
+
+Target selection is the core step that differentiates this workflow from a direct generation prompt. The target model asks the agent to decide where a comment could be useful before deciding what the final wording should be. This mirrors manual review: a reviewer usually notices a suspicious line or hunk before composing a polished comment. The target model also allows validation before text generation. A target without a file, line, hunk, rationale, or concern is weak even if a later generated comment sounds fluent.
+
+\subsection{\findingmodel{}}
+
+The \findingmodel{} turns a target into an actionable review finding. Each finding contains finding id, target id, file, line or hunk, category, severity, problem, evidence, suggested fix, suggested test, and confidence. The key requirement is code-grounded actionability. A finding should explain what is wrong or risky, where the evidence appears, and what should be done.
+
+The finding model intentionally separates \texttt{problem}, \texttt{evidence}, \texttt{suggested\_fix}, and \texttt{suggested\_test}. A single free-text comment can mix these concerns, but structured fields make quality checks easier. If the problem is specific but the suggested fix is empty, the self-check can lower confidence or drop the finding. If the evidence does not refer to code, the finding can be rejected as generic. This decomposition is one reason the project treats review as a model-driven task rather than only a natural-language generation task.
+
+\subsection{Validation and Repair}
+
+Validation uses JSON Schema to check model instances. Repair is deliberately conservative. It may extract JSON from Markdown, normalize safe field aliases, remove extra fields, map obvious category aliases, and recover line numbers from diff hunk headers. It must not invent new findings. If repair fails after retries, the workflow returns empty findings and records errors.
+
+The repair policy avoids hiding failures behind plausible output. Repairing braces or extracting a fenced JSON block is acceptable; inventing a missing file, line, problem, or evidence is not. This conservative policy partly explains the experiment's high number of zero-finding cases, but it keeps failures visible.
+
+\subsection{Self-Check}
+
+Self-check is an internal quality gate. It verifies that findings have a location, evidence, concrete fix, legal category, and exportable shape. Generic comments are rejected or dropped. This gate is not the benchmark evaluator; it is an internal model quality mechanism.
+
+Self-check is part of the agent and can affect what gets exported. The LAURA-style judge is post-hoc and cannot affect generation. Keeping those roles separate made the experiment easier to interpret.
+
+\subsection{\tracemodel{}}
+\label{sec:traceability}
+
+The \tracemodel{} records the chain from case to final exported result. For each finding it stores case id, target id, finding id, file, line, hunk, category, problem, evidence, source target, export status, self-check status, validation status, prompt keys, and raw-output keys.
+
+This is the main architectural improvement over a simple structured prompt. A final JSON comment is no longer an isolated artifact. It is linked to the model transformation sequence that produced it.
+
+\subsection{Pure-LLM Baseline}
+
+The pure-LLM baseline uses the same \canonmodel{} but skips skills and intermediate semantic models. It asks the model directly to produce review findings, then validates and converts them into the same \ccrab{} output format. It sees the same canonical diff and uses the same final adapter; what it lacks is the intermediate representation of review context, target selection, and traceability.

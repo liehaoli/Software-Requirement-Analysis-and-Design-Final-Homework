@@ -1,0 +1,268 @@
+﻿\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+The implementation runs on Python 3.11+ with LangGraph, JSON Schema, PyYAML, and pytest. Unit tests use the deterministic mock model. Real model experiments use an OpenAI-compatible profile configured through environment variables. The \ccrab{} dataset repository is cloned locally under \codepath{benchmark/ccrab_dataset/}. The final proxy-evaluation source is \codepath{results_pipeline_funnel/stage4_agent_resolved.jsonl}, because Stage 4 contains cases that survived the later \ccrab{} funnel and are closer to the official agent-resolution setting than the raw preprocessed file.
+
+Both compared agents use the same filtered input file, model profile, model name, temperature, maximum token budget, retry budget, output adapter, and evaluator. The generation model is \texttt{gpt-5.5}, temperature is 0, \texttt{max\_tokens} is 1024, and \texttt{max\_retries} is 1. The LLM judge used during dataset filtering is not used during either agent run.
+
+\subsection{Quality Filtering}
+
+The full Stage 4 file contains 184 cases and 234 reference comments. A hybrid quality filter is applied before evaluation to remove comments that are unsuitable for BLEU and location comparison. The filter keeps comments that are structurally usable, grounded near changed hunks, and judged actionable by an LLM. The command is:
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash,caption={Hybrid quality filtering for the proxy evaluation set.}]
+python -m mdcr_agent.cli filter-ccrab-quality \
+  --source benchmark/ccrab_dataset/results_pipeline_funnel/stage4_agent_resolved.jsonl \
+  --output benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --report experiments/eval_reports/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7_report.json \
+  --judge-mode hybrid \
+  --model-profile openai_compatible \
+  --model claude-opus-4-7 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1 \
+  --min-score 0.75 \
+  --min-text-tokens 8 \
+  --line-tolerance 5 \
+  --max-diff-chars 6000
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The resulting file contains 55 cases and 58 reference comments. This is the fixed evaluation set used for the model-driven and pure-LLM comparison.
+
+\subsection{Running the Two Modes}
+
+The model-driven mode is run with:
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash,caption={Batch run for model-driven mode.}]
+python -m mdcr_agent.cli batch \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --mode model-driven \
+  --tool-name model-driven-gpt-5.5-filtered-stage4 \
+  --output-dir experiments/harness_runs \
+  --model-profile openai_compatible \
+  --model gpt-5.5 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The pure-LLM baseline is run with:
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash,caption={Batch run for pure-LLM baseline.}]
+python -m mdcr_agent.cli batch \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --mode pure-llm \
+  --tool-name pure-llm-gpt-5.5-filtered-stage4 \
+  --output-dir experiments/harness_runs \
+  --model-profile openai_compatible \
+  --model gpt-5.5 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The real-model run was completed in multiple batches because external API quota was limited. The completed per-case result directories were merged into two complete run directories before evaluation: \codepath{experiments/harness_runs/merged_model-driven-gpt-5.5-filtered-stage4_20260515} for the model-driven agent and \codepath{experiments/harness_runs/merged_pure-llm-gpt-5.5-filtered-stage4_20260515} for the pure-LLM baseline. Merging was performed only after verifying that each final directory contained one result per filtered case.
+
+\subsection{Evaluation Command}
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash,caption={Lightweight BLEU and location evaluation.}]
+python -m mdcr_agent.cli eval-lightweight \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --results experiments/harness_runs/merged_model-driven-gpt-5.5-filtered-stage4_20260515 \
+  --tool-name model-driven-gpt-5.5-filtered-stage4 \
+  --output experiments/eval_reports/model-driven-gpt-5.5-filtered-stage4_merged_eval.json \
+  --line-tolerance 5
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The same command is used for the pure-LLM baseline by changing the result directory, tool name, and output report path.
+
+\subsection{Results}
+
+Table~\ref{tab:batch-results} reports the final proxy metrics defined in Section~\ref{sec:harness}. BLEU is the lexical-overlap metric, i.e., it measures n-gram similarity between generated finding descriptions and reference comments. Location precision is computed over generated findings, i.e., it asks how often exported comments are placed near a human reference location. Reference-location recall is computed over human reference comments, i.e., it asks how much of the reference review space is covered by at least one exported finding. The recall calculation deduplicates multiple predictions that match the same reference comment.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Model-driven vs pure-LLM comparison on the filtered Stage 4 proxy set.}
+  \label{tab:batch-results}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Mode & Cases & Refs & Pred. & BLEU & Loc. Prec. & Ref. Recall \\
+    \midrule
+    Model-driven & 55 & 58 & 24 & 0.0053 & 0.7500 & 0.2586 \\
+    Pure LLM & 55 & 58 & 22 & 0.0074 & 0.6364 & 0.2241 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The pure-LLM baseline obtains slightly higher BLEU. This means its generated descriptions have marginally more n-gram overlap with the human reference comments. However, the model-driven agent obtains higher location precision and reference-location recall. It exports 24 findings, 18 of which match a reference location, while the pure-LLM baseline exports 22 findings, 14 of which match a reference location. After deduplicating matched reference comments, the model-driven agent covers 15 of 58 reference locations, while the pure-LLM baseline covers 13 of 58.
+
+Figure~\ref{fig:proxy-results} visualizes the same trend. The most visible difference is location precision: the model-driven agent is more likely to place its exported findings near reference review locations. The BLEU difference is small in absolute terms and should be interpreted cautiously.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/proxy_results.pdf}
+  \caption{Lightweight proxy metrics on the filtered Stage 4 set.}
+  \Description{A bar chart comparing model-driven and pure-LLM results on BLEU, location precision, reference-location recall, and prediction coverage.}
+  \label{fig:proxy-results}
+\end{figure}
+\FloatBarrier
+
+\subsection{LAURA-Style LLM-as-Judge Results}
+
+The same completed result files were also evaluated with the LAURA-style LLM-as-judge command using \texttt{claude-opus-4-7}. The judge is post-hoc: it reads generated findings and reference comments after both agents have already finished. It does not participate in generation, filtering, repair, or self-check. The command is:
+
+\begin{mdcrlistingblock}
+\begin{lstlisting}[language=bash,caption={LAURA-style LLM-as-judge evaluation.}]
+python -m mdcr_agent.cli judge-laura \
+  --cases benchmark/ccrab_proxy_eval_filtered_stage4_hybrid_claude-opus-4-7.jsonl \
+  --results experiments/harness_runs/merged_model-driven-gpt-5.5-filtered-stage4_20260515 \
+  --tool-name model-driven-gpt-5.5-filtered-stage4 \
+  --output experiments/eval_reports/model-driven-gpt-5.5-filtered-stage4_laura_judge_claude-opus-4-7.json \
+  --model-profile openai_compatible \
+  --model claude-opus-4-7 \
+  --temperature 0 \
+  --max-tokens 1024 \
+  --max-retries 1 \
+  --max-diff-chars 6000
+\end{lstlisting}
+\end{mdcrlistingblock}
+
+The judge successfully scored 54 of 55 cases for each mode. One judge output in each mode was excluded from the mean because it omitted the \texttt{brevity} dimension. Table~\ref{tab:laura-dimensions} reports the five LAURA-style dimensions, each on a 1--5 scale.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{LAURA-style LLM-as-judge dimension scores using \texttt{claude-opus-4-7}.}
+  \label{tab:laura-dimensions}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Mode & Judged & Read. & Rel. & Brev. & Suff. & Oper. \\
+    \midrule
+    Model-driven & 54 & 2.0370 & 2.0556 & 1.6111 & 2.1667 & 2.1481 \\
+    Pure LLM & 54 & 1.9630 & 2.0185 & 1.7778 & 2.0926 & 2.0741 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:laura-usefulness} reports the judge's usefulness categories. I-Score counts Instrumental cases, IH-Score counts Instrumental or Helpful cases, and M-Score counts Misleading cases.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{LAURA-style usefulness categories and derived scores.}
+  \label{tab:laura-usefulness}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Mode & Instr. & Help. & Unc. & Mis. & I & IH & M \\
+    \midrule
+    Model-driven & 9 & 7 & 1 & 37 & 0.1667 & 0.2963 & 0.6852 \\
+    Pure LLM & 11 & 4 & 0 & 39 & 0.2037 & 0.2778 & 0.7222 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The LAURA-style results are consistent with the location metrics. The model-driven agent has slightly higher readability, relevance, sufficiency, operability, and IH-Score, and a lower M-Score. The pure-LLM baseline has slightly higher brevity and more Instrumental judgments, but it also has more Misleading judgments. This suggests that the model-driven workflow is more conservative and produces somewhat more usable review output overall, while the pure-LLM baseline occasionally produces stronger direct hits.
+
+Figure~\ref{fig:laura-results} visualizes the judge results. The absolute dimension scores are low for both methods, which reinforces that the current prototype is not yet a strong review tool. The relative pattern, however, is useful: model-driven review is slightly better on relevance, sufficiency, and operability, while pure-LLM review is slightly better on brevity and has more Instrumental but also more Misleading judgments.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/laura_judge_results.pdf}
+  \caption{LAURA-style LLM-as-judge results using \texttt{claude-opus-4-7}.}
+  \Description{A two-panel bar chart comparing model-driven and pure-LLM outputs on LAURA-style quality dimensions and usefulness categories.}
+  \label{fig:laura-results}
+\end{figure}
+\FloatBarrier
+
+\subsection{Case Studies: Process Differences}
+
+Aggregate metrics show the overall tradeoff, but they do not fully explain how the model-driven method differs from the pure-LLM tool method. This subsection inspects four representative cases. The goal is not to cherry-pick success examples, but to show different failure and success modes: model-driven advantage, pure-LLM advantage, shared success with different artifacts, and a metric limitation case.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Representative case studies from the filtered Stage 4 experiment.}
+  \label{tab:case-studies}
+  \begin{tabular}{p{0.22\linewidth}rrrrp{0.28\linewidth}}
+    \toprule
+    Case & MD pred. & MD loc. & PL pred. & PL loc. & Main observation \\
+    \midrule
+    \texttt{python-telegram-bot-3514} & 2 & 2 & 0 & 0 & Model-driven target modeling found the risky \texttt{keyboard[0][0]} access; pure-LLM output failed parsing. \\
+    \texttt{optuna-972} & 0 & 0 & 2 & 2 & Pure LLM directly identified the missing pruning calls; model-driven failed at target-location parsing. \\
+    \texttt{manim-509} & 2 & 2 & 1 & 1 & Both found the \texttt{\_\_iadd\_\_} issue, but model-driven also produced a separate testing target and traceability links. \\
+    \texttt{keep-100} & 2 & 0 & 1 & 0 & Both raised a plausible flaky-network-test concern, but the reference line was anchored elsewhere, exposing a proxy-metric limitation. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:case-study-judge} adds the post-hoc LAURA-style judge labels for the same cases. These labels are useful because they show that the cases are not all successes for one method. The selected examples include one model-driven win, one pure-LLM win, one shared success, and one proxy-metric limitation where both methods are helpful but miss the exact reference intent.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{LAURA-style judge labels for the representative cases.}
+  \label{tab:case-study-judge}
+  \begin{tabular}{p{0.25\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.21\linewidth}}
+    \toprule
+    Case & Model-driven judgment & Pure-LLM judgment & Diagnostic role \\
+    \midrule
+    \texttt{python-telegram-bot-3514} & Helpful; relevance 5, operability 5 & Misleading; no exported finding & Model-driven advantage through target modeling. \\
+    \texttt{optuna-972} & Misleading; no exported finding & Instrumental; relevance 5, operability 5 & Pure-LLM advantage through direct generation. \\
+    \texttt{manim-509} & Instrumental; relevance 5, operability 5 & Instrumental; relevance 5, operability 5 & Shared success with different artifacts. \\
+    \texttt{keep-100} & Helpful; relevance 4, operability 4 & Helpful; relevance 3, operability 4 & Proxy metric limitation and reference-anchor mismatch. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The writing style of this analysis follows the spirit of qualitative examples in recent code-review generation work such as LAURA~\cite{zhang2025laura}: each case is interpreted against the human reference intent, the generated review content, and the usefulness judgment rather than only against an aggregate score. The examples are therefore not additional metrics. They are diagnostic evidence about how the two agent designs behave.
+
+\subsubsection{Case A: Model-Driven Target Modeling Helps}
+
+In \texttt{python-telegram-bot-3514}, the patch changes keyboard validation from a list-of-lists assumption to a sequence-of-sequences assumption. The human reference comment focuses on a concrete precondition error: the new code accesses \texttt{keyboard[0][0]} before establishing that the first row is itself a sequence. For an input such as \texttt{[1]}, this can raise an exception rather than returning \texttt{False}. This is a good review target because it is local, behavioral, and testable.
+
+The model-driven path first records the relevant context: the function is a validator and therefore should fail safely on malformed inputs. It then creates a target at \codepath{telegram/_utils/markup.py}, line 44, where the new indexing expression appears. The final exported findings do not exactly repeat the human wording, but they identify two closely related risks in the same code block. The first finding explains that empty keyboards or empty first rows can trigger an \texttt{IndexError}. The second finding observes that checking only the first cell of the first row can miss nested sequences elsewhere in the keyboard. Both findings include evidence from \texttt{keyboard[0][0]} and propose concrete validation changes.
+
+The pure-LLM baseline produced no exported finding because its output could not be parsed as JSON. This is not a semantic failure of the underlying model alone; it is a tool failure caused by unstable output structure. The model-driven design handled the same case more robustly because the useful observation was captured as a target model before final comment wording. The LAURA-style judge classified the model-driven result as Helpful, with high relevance, sufficiency, and operability scores, while the pure-LLM result was classified as Misleading because it produced no usable comment.
+
+The takeaway is that explicit target modeling can preserve useful review reasoning even when the final wording is not identical to the reference. The case also illustrates why the project evaluates exportable result JSON rather than raw model text. A review agent that notices an issue but fails to serialize it cannot help a downstream benchmark or developer.
+
+\subsubsection{Case B: Pure LLM Can Be More Direct}
+
+In \texttt{optuna-972}, the patch adds a documentation example for \texttt{HyperbandPruner}. The reference comment points out that the objective function never calls \texttt{trial.report} or \texttt{trial.should\_prune}. As a result, the example claims to demonstrate pruning but never actually activates the pruner. The issue is subtle because the code looks like a normal optimization example; the missing behavior is a documentation-contract problem rather than a syntax or runtime error.
+
+The pure-LLM baseline directly identified the core issue. It produced a documentation finding at \codepath{optuna/pruners/hyperband.py}, line 61, explaining that the example objective only suggests \texttt{x} and returns \texttt{x ** 2}; it does not report intermediate values or check pruning. It also produced a secondary testing finding about an unbounded \texttt{study.optimize(objective)} call. The LAURA-style judge classified the pure-LLM result as Instrumental and gave high scores for readability, relevance, sufficiency, and operability.
+
+The model-driven run failed earlier in the pipeline: the target-location output could not be parsed as JSON, so no target survived and no finding was exported. This does not mean the model-driven method is conceptually unable to catch the issue; rather, it shows that a multi-step workflow has more possible failure points. If an early transformation fails structurally, later transformations cannot recover unless the repair policy is strong enough to repair that model instance.
+
+The takeaway is deliberately cautionary. The model-driven architecture improves auditability, but it does not eliminate brittle model outputs. In this case, the pure-LLM baseline benefits from being direct: it has fewer intermediate artifacts and therefore fewer structural gates that can stop execution. The harness makes this failure diagnosable by localizing it to \texttt{locate\_review\_targets}. A future improvement should strengthen repair and retry for target-location outputs specifically, because target parsing failures have high downstream impact.
+
+\subsubsection{Case C: Shared Success, Different Artifacts}
+
+In \texttt{manim-509}, the patch adds \texttt{ValueTracker.\_\_iadd\_\_}. The human reference comment states that the implementation creates a new \texttt{ValueTracker} rather than mutating the existing object. Existing references to the old object will not observe the update, and constructing a new object is unnecessary. The suggested repair is to use the existing increment behavior and return \texttt{self}. This reference is high quality for proxy evaluation because it is specific, code-grounded, and actionable.
+
+Both methods identify the core issue. The pure-LLM baseline produces one concise finding that closely matches the reference: \texttt{\_\_iadd\_\_} should mutate the current tracker and return \texttt{self}. This gives the pure-LLM output a relatively favorable lexical match and a high LAURA-style judgment. The model-driven path also produces the functional-correctness finding, but it additionally emits a testing finding that asks for regression coverage of in-place identity semantics.
+
+The difference is in artifact structure. The pure-LLM method is compact and directly useful. The model-driven method is more verbose, but it records more of the review process. Its target model explicitly states that the suspicious location is the new \texttt{\_\_iadd\_\_} implementation and that the expected behavior is mutation through \texttt{increment\_value} or \texttt{set\_value}. Its second target records that a public operator was added without a corresponding test. The traceability record then links both exported findings to their target ids, prompt keys, validation status, and self-check status.
+
+The takeaway is that model-driven review can produce richer review structure than a single direct comment. In a real pull request, the extra testing observation may be useful because it turns the functional bug into a regression-test requirement. In a BLEU-only evaluation, however, the additional finding can dilute average text overlap. This explains why the report does not treat BLEU as the sole metric: the model-driven output can be more auditable and still not be lexically closer to the human comment.
+
+\subsubsection{Case D: Proxy Metrics Can Miss Plausible Findings}
+
+In \texttt{keep-100}, the reference comment is unusually short: it points to \texttt{parser = Parser()} while the diff contains \texttt{self = Parser()}. The likely human intent is to flag confusing variable naming in a test, because assigning a \texttt{Parser} instance to a variable named \texttt{self} makes the test look like instance-method code even though it is a standalone test function. This is a real maintainability issue, but the reference text is minimal and therefore difficult for lexical evaluation.
+
+Both generated outputs focus on a different but plausible issue in the same test file: the test calls the public URL \url{https://ThisWebsiteDoNotExist.com} and expects a specific \texttt{ConnectionError}. This can make CI behavior depend on DNS, proxies, captive portals, or network policy. The pure-LLM baseline exports one testing finding about mocking the network call. The model-driven agent exports a similar testing finding and an additional dependency-management finding about \texttt{pyproject.toml}. The LAURA-style judge marks both outputs as Helpful because they identify legitimate engineering risks, but neither output matches the exact reference intent.
+
+The location metric gives both methods zero matches because the reference is anchored at the parser construction line, while the generated network-testing finding is anchored near the URL call. From a developer's perspective, both anchors may be defensible: the human comment focuses on variable naming, while the generated finding focuses on the behavior that makes the test flaky. From a proxy-evaluation perspective, however, only the reference anchor counts. The case therefore exposes a limitation of line-based matching.
+
+The takeaway is that proxy metrics are approximations of review usefulness. This case prevents overclaiming: a zero location score is not always the same thing as a useless review comment.
+
+\subsection{Interpretation}
+
+The result supports the central research claim in a limited but useful way. The model-driven workflow does not automatically improve textual similarity, and BLEU remains very low for both modes. However, it improves the more code-review-specific proxy signal: grounding findings at relevant locations. The LAURA-style judge further suggests modest improvements in relevance and operability. This is consistent with the architecture: the model-driven path explicitly builds a Review Target Location Model before producing final findings, while the pure-LLM baseline directly writes findings from the canonical case.
+
+The experiment also reveals a weakness. Both agents produce many zero-finding cases: 36 for model-driven and 38 for pure-LLM. The self-check and validation stages are intentionally conservative, so the model-driven agent may drop weak findings that would otherwise increase coverage. The immediate engineering issue is to improve target-location recall and repair behavior without returning to noisy review comments.
