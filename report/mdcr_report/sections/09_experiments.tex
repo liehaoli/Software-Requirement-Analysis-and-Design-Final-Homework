@@ -30,6 +30,8 @@ python -m mdcr_agent.cli filter-ccrab-quality \
 \end{lstlisting}
 \end{mdcrlistingblock}
 
+In code, the filter is implemented in \codepath{src/mdcr_agent/ccrab_quality_filter.py}. It loads the Stage 4 JSONL cases, normalizes each case, rejects diffs longer than 6000 characters, parses diff hunks, and scores each reference comment. The structural checks require enough review text, a usable file and line, a file that appears in the changed diff, and a line within five lines of a changed hunk. In hybrid mode, the structural decision is merged with an LLM judge decision; a comment is kept only when it is structurally eligible, the judge keeps it, and the judge score is at least 0.75. The generated report records both kept and rejected cases, so the 55-case set is reproducible rather than manually selected.
+
 The resulting file contains 55 cases and 58 reference comments. This is the fixed evaluation set used for the model-driven and pure-LLM comparison.
 
 \subsection{Running the Two Modes}

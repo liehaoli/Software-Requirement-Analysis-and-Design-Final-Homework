@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG_DIR = ROOT / "figures"
 
 BLUE = "#2F5597"
-TEAL = "#0E7C7B"
-ORANGE = "#D9853B"
+TEAL = "#0F766E"
+ORANGE = "#C77D1A"
 PURPLE = "#6B5B95"
 GRAY = "#5A5F66"
 LIGHT_BLUE = "#EAF1FB"
@@ -463,7 +463,7 @@ def proxy_results():
     x = range(len(metrics))
     width = 0.34
     ax.bar([i - width / 2 for i in x], model_driven, width, label="Model-driven", color=TEAL)
-    ax.bar([i + width / 2 for i in x], pure_llm, width, label="Pure LLM", color=GRAY)
+    ax.bar([i + width / 2 for i in x], pure_llm, width, label="Pure LLM", color=ORANGE)
     ax.set_ylim(0, 0.82)
     ax.set_ylabel("Score")
     ax.set_xticks(list(x), metrics)
@@ -488,7 +488,7 @@ def laura_judge_results():
     x = range(len(dimensions))
     width = 0.34
     ax1.bar([i - width / 2 for i in x], model_driven, width, label="Model-driven", color=TEAL)
-    ax1.bar([i + width / 2 for i in x], pure_llm, width, label="Pure LLM", color=GRAY)
+    ax1.bar([i + width / 2 for i in x], pure_llm, width, label="Pure LLM", color=ORANGE)
     ax1.set_ylim(0, 5)
     ax1.set_ylabel("Judge score (1-5)")
     ax1.set_xticks(list(x), dimensions)
@@ -503,7 +503,7 @@ def laura_judge_results():
     pll_counts = [11, 4, 0, 39]
     x2 = range(len(cats))
     ax2.bar([i - width / 2 for i in x2], md_counts, width, label="Model-driven", color=TEAL)
-    ax2.bar([i + width / 2 for i in x2], pll_counts, width, label="Pure LLM", color=GRAY)
+    ax2.bar([i + width / 2 for i in x2], pll_counts, width, label="Pure LLM", color=ORANGE)
     ax2.set_ylabel("Cases")
     ax2.set_xticks(list(x2), cats, rotation=18)
     ax2.set_title("Usefulness Categories", fontsize=10.2, fontweight="bold")

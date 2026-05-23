@@ -45,6 +45,10 @@ Table~\ref{tab:skill-summary} summarizes the first-version skills.
   \end{tabular}
 \end{table}
 
+\subsection{How Skills Are Used at Runtime}
+
+The model-driven graph uses skills as executable project artifacts rather than background documentation. The first node, \texttt{load\_skills}, reads every local \codepath{skills/*/SKILL.md} file through \codepath{src/mdcr_agent/skill_loader.py} and stores the parsed skill bodies in the shared agent state. Later nodes render the matching skill into the prompt through the \texttt{skills\_sections} placeholder: context, target-location, and finding nodes each receive their own transformation rule. Validation, repair, and self-check then apply the rules that those skills describe. The pure-LLM baseline intentionally skips this skill-loading path, which keeps the comparison focused on whether explicit skill-guided model transformations help.
+
 \subsection{Review Context Understanding Skill}
 
 This skill transforms the \canonmodel{} into the \contextmodel{}. It preserves identity fields, parses changed files and hunks, summarizes the behavioral meaning of the diff, infers a review goal, and records missing context. It explicitly separates facts from inferences. This reflects code review practice: before writing a comment, a reviewer must understand what changed and what context is unavailable.

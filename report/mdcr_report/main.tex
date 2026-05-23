@@ -58,6 +58,20 @@
 \def\UrlBreaks{\do\/\do-\do\_\do\.\do\:}
 \newcommand{\codepath}[1]{\path{#1}}
 
+% acmart prints the abstract in \small by default; keep it aligned with body text.
+\makeatletter
+\def\@mkabstract{\bgroup
+  \ifx\@abstract\@lempty\else
+  {\phantomsection\addcontentsline{toc}{section}{\abstractname}%
+    \if@ACM@journal
+       \everypar{\setbox\z@\lastbox\everypar{}}\normalsize
+    \else
+      \section*{\abstractname}%
+    \fi
+   \ignorespaces\@abstract\par}%
+  \fi\egroup}
+\makeatother
+
 \begin{document}
 
 \title{Model-Driven Code Review Agent: A LangGraph-Based Study of Intelligent Model-Driven Code Review}
